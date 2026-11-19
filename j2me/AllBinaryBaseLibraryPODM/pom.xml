@@ -1,0 +1,88 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryBaseLibraryPOMD</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryBaseLibraryPOMD</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <module>../CommonJavaLibraryDM</module>
+        <module>../TempBaseJavaLibraryDM</module>
+        
+        <module>../../allbinary_src/LogDM</module>
+        <module>../../allbinary_src/allbinary_src_designpatterns_srcDM</module>
+        <module>../../allbinary_src/data/BaseDataJavaLibraryDM</module>
+        <module>../../allbinary_src/cache/BaseCacheJavaLibraryDM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJavaLibraryDM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJ2MEJavaLibraryDM</module>
+
+        <module>../ExceptionHTMLJavaLibraryDM</module>
+        <module>../J2MEExceptionLibraryDM</module>
+        <module>../../allbinary_src/J2SEExceptionLibraryDM</module>
+        <module>../J2MEUtilJavaLibraryDM</module>
+        <module>../J2MEColorJavaLibraryDM</module>
+        <module>../EventJ2MELibraryDM</module>
+
+        <module>../../allbinary_src/LogNoPlatformJavaLibraryDM</module>
+        <module>../../allbinary_src/LogJ2MEJavaLibraryDM</module>
+        <module>../../allbinary_src/LogJ2SEJavaLibraryDM</module>
+        <!--<module>../../allbinary_src/LogAndroidJavaLibraryDM</module>-->
+        <module>../logging/LoggingNoneDM</module>
+        <module>../logging/LoggingJ2MEAllDM</module>
+        <module>../logging/LoggingJ2MEExceptionDM</module>
+        <!--<module>../logging/LoggingAndroidAllDM</module>-->
+        <!--
+        //While it is a possible dependency option it really does not fit here
+        //as such it is actually build in the final POM builds instead
+        <module>../logging/LoggingRemoteExceptionDM</module>  
+        -->
+        
+        <module>../J2MEWindowingJavaLibraryDM</module>
+        
+        <module>../lib/BaseMathLibraryDM</module>
+        <module>../lib/BasicMathLibraryDM</module>
+        
+        <module>../../allbinary_src/ThreadLibraryDM</module>
+        <!--<module>../../allbinary_src/ThreadHTMLLibraryDM</module>-->
+        <module>../../replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryDM</module>
+        <module>../../allbinary_src/ThreadJ2MELibraryDM</module>
+        <module>../time/TimeJavaLibraryDM</module>
+
+        <module>../statistics/ApplicationStatisticsJ2SELibraryDM</module>
+        <module>../statistics/ApplicationStatisticsJ2MELibraryDM</module>
+        <module>../statistics/ApplicationStatisticsJavaLibraryDM</module>
+
+        <module>../../allbinary_src/logging/BasicLogConfigTypeJavaLibraryDM</module>
+        <module>../../allbinary_src/logging/LogConfigTypeGameClientJavaLibraryDM</module>
+
+        <module>../../allbinary_src/hardware/HardwareLibraryPODM</module>
+
+        <module>../lib/TrigBaseLibraryDM</module>
+
+    </modules>
+
+</project>
+

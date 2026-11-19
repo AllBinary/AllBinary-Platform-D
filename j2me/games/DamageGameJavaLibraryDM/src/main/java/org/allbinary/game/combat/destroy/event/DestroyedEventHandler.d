@@ -1,0 +1,116 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+module org_allbinary_game_combat_destroy_event_DestroyedEventHandler;
+
+import jall;
+static import org_allbinary_game_layer_special_CollidableDestroyableDamageableLayer;
+static import org_allbinary_logic_util_event_AllBinaryEventObject;
+static import org_allbinary_logic_util_event_EventListenerInterface;
+static import org_allbinary_logic_util_event_EventStrings;
+static import org_allbinary_logic_util_event_handler_BasicEventHandler;
+static import org_allbinary_util_BasicArrayList;
+static import org_allbinary_util_BasicArrayListD;
+static import org_allbinary_game_combat_destroy_event_DestroyedEvent;
+static import org_allbinary_game_combat_destroy_event_DestroyedEventListenerInterface;
+
+class DestroyedEventHandler : org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler
+{
+    alias CollidableDestroyableDamageableLayer = org_allbinary_game_layer_special_CollidableDestroyableDamageableLayer.CollidableDestroyableDamageableLayer;
+    alias AllBinaryEventObject = org_allbinary_logic_util_event_AllBinaryEventObject.AllBinaryEventObject;
+    alias EventListenerInterface = org_allbinary_logic_util_event_EventListenerInterface.EventListenerInterface;
+    alias EventStrings = org_allbinary_logic_util_event_EventStrings.EventStrings;
+    alias BasicEventHandler = org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler;
+    alias BasicArrayList = org_allbinary_util_BasicArrayList.BasicArrayList;
+    alias BasicArrayListD = org_allbinary_util_BasicArrayListD.BasicArrayListD;
+    alias DestroyedEvent = org_allbinary_game_combat_destroy_event_DestroyedEvent.DestroyedEvent;
+    alias DestroyedEventListenerInterface = org_allbinary_game_combat_destroy_event_DestroyedEventListenerInterface.DestroyedEventListenerInterface;
+    private BasicArrayList list;
+    private static __gshared DestroyedEventHandler jcell_instance;
+    private static ref DestroyedEventHandler instance() { jclinit(); return jcell_instance; }
+private static __gshared bool jclinitDone;
+static void jclinit()
+{
+    if (jclinitDone) { return; }
+    jclinitDone = true;
+    jcell_instance = new DestroyedEventHandler();
+}
+
+// Java field initializers and instance initializer blocks run after the super constructor
+private void jfields_DestroyedEventHandler()
+{
+    this.list = new BasicArrayListD();
+}
+    static if (__traits(hasMember, org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler, "removeAllListeners")) alias removeAllListeners = org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler.removeAllListeners;
+    static if (__traits(hasMember, org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler, "removeListener")) alias removeListener = org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler.removeListener;
+    static if (__traits(hasMember, org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler, "fireEvent")) alias fireEvent = org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler.fireEvent;
+    static if (__traits(hasMember, org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler, "process")) alias process = org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler.process;
+    
+
+    static DestroyedEventHandler getInstance()
+    {
+        return DestroyedEventHandler.instance;
+    }
+    
+
+    this()
+    {
+        this.jfields_DestroyedEventHandler();
+    }
+    
+
+    void addListener(CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer)
+    {
+        if (!this.list.contains(collidableDestroyableDamageableLayer)) {
+            this.list.add(collidableDestroyableDamageableLayer);
+        }
+    }
+    
+
+    override void removeAllListeners()
+    {
+        this.list.clear();
+        super.removeAllListeners();
+    }
+    
+
+    override void removeListener(EventListenerInterface eventListenerInterface)
+    {
+        this.list.remove(eventListenerInterface);
+        super.removeListener(eventListenerInterface);
+    }
+    
+
+    override void fireEvent(AllBinaryEventObject eventObject)
+    {
+        for (int index = this.list.size(); --index >= 0; ) {
+            try {
+                CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer = jcast!(CollidableDestroyableDamageableLayer)(this.list.objectArray[index]);
+                collidableDestroyableDamageableLayer.onDestroyed(jcast!(DestroyedEvent)(eventObject));
+            } catch (JException e) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e);
+            }
+        }
+        super.fireEvent(eventObject);
+    }
+    
+
+    override void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface)
+    {
+        DestroyedEventListenerInterface destroyedEventListenerInterface = jcast!(DestroyedEventListenerInterface)(eventListenerInterface);
+        destroyedEventListenerInterface.onDestroyed(jcast!(DestroyedEvent)(eventObject));
+    }
+}
+

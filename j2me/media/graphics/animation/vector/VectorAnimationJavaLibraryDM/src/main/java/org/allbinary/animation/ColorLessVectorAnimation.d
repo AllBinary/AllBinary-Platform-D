@@ -1,0 +1,44 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+module org_allbinary_animation_ColorLessVectorAnimation;
+
+import jall;
+static import javax_microedition_lcdui_Graphics;
+static import org_allbinary_graphics_color_BasicColorFactory;
+static import org_allbinary_animation_VectorAnimation;
+static import org_allbinary_animation_AnimationBehavior;
+
+class ColorLessVectorAnimation : org_allbinary_animation_VectorAnimation.VectorAnimation
+{
+    alias Graphics = javax_microedition_lcdui_Graphics.Graphics;
+    alias BasicColorFactory = org_allbinary_graphics_color_BasicColorFactory.BasicColorFactory;
+    alias VectorAnimation = org_allbinary_animation_VectorAnimation.VectorAnimation;
+    alias AnimationBehavior = org_allbinary_animation_AnimationBehavior.AnimationBehavior;
+    static if (__traits(hasMember, org_allbinary_animation_VectorAnimation.VectorAnimation, "paintXY")) alias paintXY = org_allbinary_animation_VectorAnimation.VectorAnimation.paintXY;
+    
+
+    this(int[][][] currentPoints, AnimationBehavior animationBehavior)
+    {
+        super(currentPoints, BasicColorFactory.getInstance().WHITE, animationBehavior);
+    }
+    
+
+    override void paintXY(Graphics graphics, int x, int y)
+    {
+        this.paintVectors(graphics, x, y);
+    }
+}
+

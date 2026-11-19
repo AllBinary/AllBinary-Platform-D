@@ -1,0 +1,134 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+module org_allbinary_game_input_event_UpGameKeyEventHandlerBase;
+
+import jall;
+static import org_allbinary_game_input_PlayerGameInput;
+static import org_allbinary_logic_string_StringMaker;
+static import org_allbinary_logic_util_event_AllBinaryEventObject;
+static import org_allbinary_logic_util_event_EventListenerInterface;
+static import org_allbinary_logic_util_event_EventStrings;
+static import org_allbinary_logic_util_event_handler_BasicEventHandler;
+static import org_allbinary_util_BasicArrayList;
+static import org_allbinary_util_BasicArrayListD;
+static import org_allbinary_game_input_event_GameKeyEvent;
+static import org_allbinary_game_input_event_UpGameKeyEventListenerInterface;
+
+class UpGameKeyEventHandlerBase : org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler
+{
+    alias PlayerGameInput = org_allbinary_game_input_PlayerGameInput.PlayerGameInput;
+    alias StringMaker = org_allbinary_logic_string_StringMaker.StringMaker;
+    alias AllBinaryEventObject = org_allbinary_logic_util_event_AllBinaryEventObject.AllBinaryEventObject;
+    alias EventListenerInterface = org_allbinary_logic_util_event_EventListenerInterface.EventListenerInterface;
+    alias EventStrings = org_allbinary_logic_util_event_EventStrings.EventStrings;
+    alias BasicEventHandler = org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler;
+    alias BasicArrayList = org_allbinary_util_BasicArrayList.BasicArrayList;
+    alias BasicArrayListD = org_allbinary_util_BasicArrayListD.BasicArrayListD;
+    alias GameKeyEvent = org_allbinary_game_input_event_GameKeyEvent.GameKeyEvent;
+    alias UpGameKeyEventListenerInterface = org_allbinary_game_input_event_UpGameKeyEventListenerInterface.UpGameKeyEventListenerInterface;
+    private BasicArrayList list;
+    enum string TOTAL_LISTENERS = " Total PlayerGameInput Listeners: ";
+    enum string LISTENER_LABEL = " PlayerGameInput Listener: ";
+
+// Java field initializers and instance initializer blocks run after the super constructor
+private void jfields_UpGameKeyEventHandlerBase()
+{
+    this.list = new BasicArrayListD();
+}
+    static if (__traits(hasMember, org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler, "removeAllListeners")) alias removeAllListeners = org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler.removeAllListeners;
+    static if (__traits(hasMember, org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler, "removeListenerSingleThreaded")) alias removeListenerSingleThreaded = org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler.removeListenerSingleThreaded;
+    static if (__traits(hasMember, org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler, "removeListener")) alias removeListener = org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler.removeListener;
+    static if (__traits(hasMember, org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler, "fireEvent")) alias fireEvent = org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler.fireEvent;
+    static if (__traits(hasMember, org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler, "process")) alias process = org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler.process;
+    static if (__traits(hasMember, org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler, "toString")) alias toString = org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler.toString;
+    
+
+    this()
+    {
+        this.jfields_UpGameKeyEventHandlerBase();
+    }
+    
+
+    void addListener(PlayerGameInput playerGameInput)
+    {
+        if (!this.list.contains(playerGameInput)) {
+            this.list.add(playerGameInput);
+        }
+    }
+    
+
+    override void removeAllListeners()
+    {
+        this.list.clear();
+        super.removeAllListeners();
+    }
+    
+
+    override void removeListenerSingleThreaded(EventListenerInterface eventListenerInterface)
+    {
+        this.list.remove(eventListenerInterface);
+        super.removeListenerSingleThreaded(eventListenerInterface);
+    }
+    
+
+    override void removeListener(EventListenerInterface eventListenerInterface)
+    {
+        this.list.remove(eventListenerInterface);
+        super.removeListener(eventListenerInterface);
+    }
+    
+
+    override void fireEvent(AllBinaryEventObject eventObject)
+    {
+        for (int index = this.list.size(); --index >= 0; ) {
+            try {
+                PlayerGameInput playerGameInput = jcast!(PlayerGameInput)(this.list.objectArray[index]);
+                playerGameInput.onUpGameKeyEvent(jcast!(GameKeyEvent)(eventObject));
+            } catch (JException e) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e);
+            }
+        }
+        super.fireEvent(eventObject);
+    }
+    
+
+    override void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface)
+    {
+        UpGameKeyEventListenerInterface upGameKeyEventListenerInterface = jcast!(UpGameKeyEventListenerInterface)(eventListenerInterface);
+        upGameKeyEventListenerInterface.onUpGameKeyEvent(jcast!(GameKeyEvent)(eventObject));
+    }
+    
+
+    override string toString()
+    {
+        StringMaker stringBuffer = new StringMaker();
+        int size = this.list.size();
+        stringBuffer.append(super.toString());
+        stringBuffer.append(UpGameKeyEventHandlerBase.TOTAL_LISTENERS);
+        stringBuffer.appendint(size);
+        for (int index = 0; index < size; index++) {
+            try {
+                EventListenerInterface eventListenerInterface = jcast!(EventListenerInterface)(this.list.get(index));
+                stringBuffer.append(UpGameKeyEventHandlerBase.LISTENER_LABEL);
+                stringBuffer.append(jstr(eventListenerInterface));
+            } catch (JException e) {
+                this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.TOSTRING, e);
+            }
+        }
+        return jstr(stringBuffer);
+    }
+}
+

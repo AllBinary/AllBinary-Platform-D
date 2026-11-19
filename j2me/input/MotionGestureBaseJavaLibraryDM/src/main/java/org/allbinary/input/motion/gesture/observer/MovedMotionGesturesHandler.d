@@ -1,0 +1,61 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+module org_allbinary_input_motion_gesture_observer_MovedMotionGesturesHandler;
+
+import jall;
+static import org_allbinary_logic_util_event_AllBinaryEventObject;
+static import org_allbinary_logic_util_event_EventListenerInterface;
+static import org_allbinary_logic_util_event_handler_BasicEventHandler;
+static import org_allbinary_input_motion_gesture_observer_BaseMotionGestureEventListener;
+static import org_allbinary_input_motion_gesture_observer_MotionGestureEvent;
+
+class MovedMotionGesturesHandler : org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler
+{
+    alias AllBinaryEventObject = org_allbinary_logic_util_event_AllBinaryEventObject.AllBinaryEventObject;
+    alias EventListenerInterface = org_allbinary_logic_util_event_EventListenerInterface.EventListenerInterface;
+    alias BasicEventHandler = org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler;
+    alias BaseMotionGestureEventListener = org_allbinary_input_motion_gesture_observer_BaseMotionGestureEventListener.BaseMotionGestureEventListener;
+    alias MotionGestureEvent = org_allbinary_input_motion_gesture_observer_MotionGestureEvent.MotionGestureEvent;
+    private static __gshared MovedMotionGesturesHandler jcell_SINGLETON;
+    private static ref MovedMotionGesturesHandler SINGLETON() { jclinit(); return jcell_SINGLETON; }
+private static __gshared bool jclinitDone;
+static void jclinit()
+{
+    if (jclinitDone) { return; }
+    jclinitDone = true;
+    jcell_SINGLETON = new MovedMotionGesturesHandler();
+}
+    static if (__traits(hasMember, org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler, "process")) alias process = org_allbinary_logic_util_event_handler_BasicEventHandler.BasicEventHandler.process;
+    
+
+    static MovedMotionGesturesHandler getInstance()
+    {
+        return MovedMotionGesturesHandler.SINGLETON;
+    }
+    
+
+    this()
+    {
+    }
+    
+
+    override void process(AllBinaryEventObject eventObject, EventListenerInterface eventListenerInterface)
+    {
+        BaseMotionGestureEventListener baseMotionGestureEventListener = jcast!(BaseMotionGestureEventListener)(eventListenerInterface);
+        baseMotionGestureEventListener.onMotionGestureEvent(jcast!(MotionGestureEvent)(eventObject));
+    }
+}
+

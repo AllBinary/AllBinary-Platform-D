@@ -1,0 +1,20 @@
+// Generated Code Do Not Modify
+module org_allbinary_view_AllBinaryMidletViewInterface;
+
+import jall;
+static import org_allbinary_game_configuration_event_GameInitializedListenerInterface;
+static import org_allbinary_game_midlet_DemoGameMidletEventListener;
+static import org_allbinary_midlet_MidletCompositeInterface;
+static import org_allbinary_view_EmulatorViewInterface;
+
+interface AllBinaryMidletViewInterface : JObject, org_allbinary_midlet_MidletCompositeInterface.MidletCompositeInterface, org_allbinary_view_EmulatorViewInterface.EmulatorViewInterface, org_allbinary_game_midlet_DemoGameMidletEventListener.DemoGameMidletEventListener, org_allbinary_game_configuration_event_GameInitializedListenerInterface.GameInitializedListenerInterface
+{
+    alias GameInitializedListenerInterface = org_allbinary_game_configuration_event_GameInitializedListenerInterface.GameInitializedListenerInterface;
+    alias DemoGameMidletEventListener = org_allbinary_game_midlet_DemoGameMidletEventListener.DemoGameMidletEventListener;
+    alias MidletCompositeInterface = org_allbinary_midlet_MidletCompositeInterface.MidletCompositeInterface;
+    alias EmulatorViewInterface = org_allbinary_view_EmulatorViewInterface.EmulatorViewInterface;
+    void onResume();
+    void onPause();
+    void onDestroy();
+}
+

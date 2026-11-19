@@ -1,0 +1,82 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+module org_allbinary_game_midlet_CreateGameRunnable;
+
+import jall;
+static import org_allbinary_graphics_canvas_transition_progress_ProgressCanvas;
+static import org_allbinary_graphics_canvas_transition_progress_ProgressCanvasFactory;
+static import org_allbinary_graphics_displayable_command_MyCommandsFactory;
+static import org_allbinary_logic_communication_log_LogUtil;
+static import org_allbinary_string_CommonStrings;
+static import org_allbinary_util_ABHashtable;
+static import org_allbinary_game_midlet_DemoGameMidlet;
+static import org_allbinary_game_midlet_DemoGameMidletEvent;
+static import org_allbinary_game_midlet_DemoGameMidletStateFactory;
+static import org_allbinary_game_midlet_DemoGameMidletEventHandler;
+
+class CreateGameRunnable : JObjectBase, Runnable
+{
+    alias ProgressCanvas = org_allbinary_graphics_canvas_transition_progress_ProgressCanvas.ProgressCanvas;
+    alias ProgressCanvasFactory = org_allbinary_graphics_canvas_transition_progress_ProgressCanvasFactory.ProgressCanvasFactory;
+    alias MyCommandsFactory = org_allbinary_graphics_displayable_command_MyCommandsFactory.MyCommandsFactory;
+    alias LogUtil = org_allbinary_logic_communication_log_LogUtil.LogUtil;
+    alias CommonStrings = org_allbinary_string_CommonStrings.CommonStrings;
+    alias ABHashtable = org_allbinary_util_ABHashtable.ABHashtable;
+    alias DemoGameMidlet = org_allbinary_game_midlet_DemoGameMidlet.DemoGameMidlet;
+    alias DemoGameMidletEvent = org_allbinary_game_midlet_DemoGameMidletEvent.DemoGameMidletEvent;
+    alias DemoGameMidletStateFactory = org_allbinary_game_midlet_DemoGameMidletStateFactory.DemoGameMidletStateFactory;
+    alias DemoGameMidletEventHandler = org_allbinary_game_midlet_DemoGameMidletEventHandler.DemoGameMidletEventHandler;
+    LogUtil logUtil;
+    CommonStrings commonStrings;
+    private DemoGameMidlet demoGameMidlet;
+    private ABHashtable hashtable;
+    private DemoGameMidletEvent startGameMidletEvent;
+
+// Java field initializers and instance initializer blocks run after the super constructor
+private void jfields_CreateGameRunnable()
+{
+    this.logUtil = LogUtil.getInstance();
+    this.commonStrings = CommonStrings.getInstance();
+}
+    
+
+    this(DemoGameMidlet demoGameMidlet, ABHashtable hashtable)
+    {
+        this.jfields_CreateGameRunnable();
+        this.demoGameMidlet = demoGameMidlet;
+        this.hashtable = hashtable;
+        this.startGameMidletEvent = new DemoGameMidletEvent(this, DemoGameMidletStateFactory.getInstance().START_GAME);
+    }
+    
+
+    void run()
+    {
+        try {
+            this.logUtil.putF(this.commonStrings.START_RUNNABLE, this, this.commonStrings.RUN);
+            ProgressCanvas progressCanvas = ProgressCanvasFactory.getInstance();
+            this.demoGameMidlet.commandAction(MyCommandsFactory.getInstance().SET_DISPLAYABLE, progressCanvas);
+            this.demoGameMidlet.stopGameCanvasRunnableInterface();
+            this.demoGameMidlet.setGameCanvasRunnableInterface(this.demoGameMidlet.createGameCanvasRunnableInterface());
+            this.demoGameMidlet.getGameCanvasRunnableInterface().setLoadStateHashtable(this.hashtable);
+            this.demoGameMidlet.startGameCanvasRunnableInterface();
+            DemoGameMidletEventHandler.getInstance().fireEvent(this.startGameMidletEvent);
+            this.logUtil.putF(this.commonStrings.END_RUNNABLE, this, this.commonStrings.RUN);
+        } catch (JException e) {
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e);
+        }
+    }
+}
+
