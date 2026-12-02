@@ -59,8 +59,8 @@ private void jfields_VectorToImageArrayRotationAnimationFactory()
 {
     this.imageArray = NullImage.NULL_IMAGE_ARRAY;
 }
-    static if (__traits(hasMember, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance")) alias getInstance = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory.getInstance;
-    static if (__traits(hasMember, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "setInitialScale")) alias setInitialScale = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory.setInitialScale;
+    static if (__traits(hasMember, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance") && __traits(getOverloads, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance").length > 0) alias getInstance = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory.getInstance;
+    static if (__traits(hasMember, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "setInitialScale") && __traits(getOverloads, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "setInitialScale").length > 0) alias setInitialScale = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory.setInitialScale;
     
 
     this(VectorInfo vectorInfo, BasicColor basicColor, AnimationBehaviorFactory animationBehaviorFactory)

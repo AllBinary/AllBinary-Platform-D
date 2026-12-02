@@ -21,7 +21,7 @@ static import org_allbinary_canvas_Processor;
 class GyroSensorUpdateProcessor : org_allbinary_canvas_Processor.Processor
 {
     alias Processor = org_allbinary_canvas_Processor.Processor;
-    static if (__traits(hasMember, org_allbinary_canvas_Processor.Processor, "process")) alias process = org_allbinary_canvas_Processor.Processor.process;
+    static if (__traits(hasMember, org_allbinary_canvas_Processor.Processor, "process") && __traits(getOverloads, org_allbinary_canvas_Processor.Processor, "process").length > 0) alias process = org_allbinary_canvas_Processor.Processor.process;
     
 
     override void process()

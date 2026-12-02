@@ -30,7 +30,7 @@ static void jclinit()
     jclinitDone = true;
     jcell_instance = new NullABRunnable();
 }
-    static if (__traits(hasMember, org_allbinary_thread_ABRunnable.ABRunnable, "isRunning")) alias isRunning = org_allbinary_thread_ABRunnable.ABRunnable.isRunning;
+    static if (__traits(hasMember, org_allbinary_thread_ABRunnable.ABRunnable, "isRunning") && __traits(getOverloads, org_allbinary_thread_ABRunnable.ABRunnable, "isRunning").length > 0) alias isRunning = org_allbinary_thread_ABRunnable.ABRunnable.isRunning;
     
 
     static NullABRunnable getInstance()

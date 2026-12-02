@@ -32,6 +32,10 @@ static void jclinit()
     jclinitDone = true;
     jcell_NULL_READER = new NullReader();
 }
+    static if (__traits(hasMember, java_io_Reader.Reader, "read") && __traits(getOverloads, java_io_Reader.Reader, "read").length > 0) alias read = java_io_Reader.Reader.read;
+    static if (__traits(hasMember, java_io_Reader.Reader, "ready") && __traits(getOverloads, java_io_Reader.Reader, "ready").length > 0) alias ready = java_io_Reader.Reader.ready;
+    static if (__traits(hasMember, java_io_Reader.Reader, "skip") && __traits(getOverloads, java_io_Reader.Reader, "skip").length > 0) alias skip = java_io_Reader.Reader.skip;
+    static if (__traits(hasMember, java_io_Reader.Reader, "close") && __traits(getOverloads, java_io_Reader.Reader, "close").length > 0) alias close = java_io_Reader.Reader.close;
     
 
     override int read()

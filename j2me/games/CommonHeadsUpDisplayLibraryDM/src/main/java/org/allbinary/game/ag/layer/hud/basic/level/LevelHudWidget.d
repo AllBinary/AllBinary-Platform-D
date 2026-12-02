@@ -46,7 +46,7 @@ private void jfields_LevelHudWidget()
 {
     this.levelNumberCharArray = NullUtil.getInstance().NULL_CHAR_ARRAY;
 }
-    static if (__traits(hasMember, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "updateMeasurement")) alias updateMeasurement = org_allbinary_game_graphics_hud_BasicHud.BasicHud.updateMeasurement;
+    static if (__traits(hasMember, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "updateMeasurement") && __traits(getOverloads, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "updateMeasurement").length > 0) alias updateMeasurement = org_allbinary_game_graphics_hud_BasicHud.BasicHud.updateMeasurement;
     
 
     static LevelHudWidget createHud(int maxlevel, int location, int direction)

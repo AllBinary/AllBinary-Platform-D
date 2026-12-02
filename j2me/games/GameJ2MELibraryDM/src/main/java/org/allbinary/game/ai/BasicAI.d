@@ -69,7 +69,7 @@ private void jfields_BasicAI()
     this.commonStrings = CommonStrings.getInstance();
     this.gameKeyEventFactory = GameKeyEventFactory.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_ai_ArtificialIntelligence.ArtificialIntelligence, "processAI")) alias processAI = org_allbinary_ai_ArtificialIntelligence.ArtificialIntelligence.processAI;
+    static if (__traits(hasMember, org_allbinary_ai_ArtificialIntelligence.ArtificialIntelligence, "processAI") && __traits(getOverloads, org_allbinary_ai_ArtificialIntelligence.ArtificialIntelligence, "processAI").length > 0) alias processAI = org_allbinary_ai_ArtificialIntelligence.ArtificialIntelligence.processAI;
     
 
     this(AllBinaryLayer ownerLayerInterface, GameInput gameInput)

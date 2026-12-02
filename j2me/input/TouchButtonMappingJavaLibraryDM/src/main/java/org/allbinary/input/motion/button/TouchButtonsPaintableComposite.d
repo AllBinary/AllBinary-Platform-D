@@ -75,7 +75,7 @@ private void jfields_TouchButtonsPaintableComposite()
     this.commonStrings = CommonStrings.getInstance();
     this.timeHelper = new TimeDelayHelper(250);
 }
-    static if (__traits(hasMember, org_allbinary_graphics_paint_ProcessPaintable.ProcessPaintable, "process")) alias process = org_allbinary_graphics_paint_ProcessPaintable.ProcessPaintable.process;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_ProcessPaintable.ProcessPaintable, "process") && __traits(getOverloads, org_allbinary_graphics_paint_ProcessPaintable.ProcessPaintable, "process").length > 0) alias process = org_allbinary_graphics_paint_ProcessPaintable.ProcessPaintable.process;
     
 
     this(InputMappingInterface inputMappingInterface, BasicColor basicColor)

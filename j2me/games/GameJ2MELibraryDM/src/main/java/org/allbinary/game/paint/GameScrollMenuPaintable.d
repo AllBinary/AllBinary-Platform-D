@@ -41,7 +41,7 @@ class GameScrollMenuPaintable : org_allbinary_game_paint_BasicGameDemoPaintable.
     alias AllBinaryEventObject = org_allbinary_logic_util_event_AllBinaryEventObject.AllBinaryEventObject;
     alias BasicGameDemoPaintable = org_allbinary_game_paint_BasicGameDemoPaintable.BasicGameDemoPaintable;
     alias MainGameDemoStatePaintable = org_allbinary_game_paint_MainGameDemoStatePaintable.MainGameDemoStatePaintable;
-    static if (__traits(hasMember, org_allbinary_game_paint_BasicGameDemoPaintable.BasicGameDemoPaintable, "setState")) alias setState = org_allbinary_game_paint_BasicGameDemoPaintable.BasicGameDemoPaintable.setState;
+    static if (__traits(hasMember, org_allbinary_game_paint_BasicGameDemoPaintable.BasicGameDemoPaintable, "setState") && __traits(getOverloads, org_allbinary_game_paint_BasicGameDemoPaintable.BasicGameDemoPaintable, "setState").length > 0) alias setState = org_allbinary_game_paint_BasicGameDemoPaintable.BasicGameDemoPaintable.setState;
     
 
     this(Paintable mainDemoStatePaintable, Paintable ownershipPaintable, Paintable helpPaintableInterface, BasicColor basicColor)

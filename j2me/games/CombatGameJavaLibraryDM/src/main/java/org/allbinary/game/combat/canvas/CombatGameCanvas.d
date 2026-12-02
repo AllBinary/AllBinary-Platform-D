@@ -58,9 +58,9 @@ static void jclinit()
     jclinitDone = true;
     jcell_basicLayerProcessor = new BasicLayerProcessor[](0);
 }
-    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas, "initApp")) alias initApp = org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas.initApp;
-    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas, "processPlayingGame")) alias processPlayingGame = org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas.processPlayingGame;
-    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas, "cleanupGame")) alias cleanupGame = org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas.cleanupGame;
+    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas, "initApp") && __traits(getOverloads, org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas, "initApp").length > 0) alias initApp = org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas.initApp;
+    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas, "processPlayingGame") && __traits(getOverloads, org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas, "processPlayingGame").length > 0) alias processPlayingGame = org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas.processPlayingGame;
+    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas, "cleanupGame") && __traits(getOverloads, org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas, "cleanupGame").length > 0) alias cleanupGame = org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas.cleanupGame;
     
 
     this(CommandListener cmdListener, AllBinaryGameLayerManager gameLayerManager, HighScoresFactoryInterface highScoresFactoryInterface, BasicBuildGameInitializerFactory gameInitializationInterfaceFactoryInterface, bool buffered)

@@ -37,7 +37,7 @@ this()
 {
     this.jfields_KeyFactoryInitializer();
 }
-    static if (__traits(hasMember, org_allbinary_init_Init.Init, "init_")) alias init_ = org_allbinary_init_Init.Init.init_;
+    static if (__traits(hasMember, org_allbinary_init_Init.Init, "init_") && __traits(getOverloads, org_allbinary_init_Init.Init, "init_").length > 0) alias init_ = org_allbinary_init_Init.Init.init_;
     
 
     override void init_()

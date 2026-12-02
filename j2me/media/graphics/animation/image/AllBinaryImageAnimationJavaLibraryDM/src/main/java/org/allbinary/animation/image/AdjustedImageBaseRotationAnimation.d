@@ -31,7 +31,7 @@ class AdjustedImageBaseRotationAnimation : org_allbinary_animation_image_ImageBa
     alias ImageBaseRotationAnimation = org_allbinary_animation_image_ImageBaseRotationAnimation.ImageBaseRotationAnimation;
     private int dx;
     private int dy;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageBaseRotationAnimation.ImageBaseRotationAnimation, "paintXY")) alias paintXY = org_allbinary_animation_image_ImageBaseRotationAnimation.ImageBaseRotationAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageBaseRotationAnimation.ImageBaseRotationAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_image_ImageBaseRotationAnimation.ImageBaseRotationAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_image_ImageBaseRotationAnimation.ImageBaseRotationAnimation.paintXY;
     
 
     this(Image image, AngleInfo angleInfo, short totalAngle, int dx, int dy, AnimationBehavior animationBehavior)

@@ -42,8 +42,8 @@ class PlayerGameInputGameLayer : org_allbinary_game_layer_AllBinaryGameLayer.All
     alias StaticViewPosition = org_allbinary_view_StaticViewPosition.StaticViewPosition;
     alias AllBinaryGameLayer = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer;
     private PlayerGameInput playerGameInput;
-    static if (__traits(hasMember, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "processInput")) alias processInput = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer.processInput;
-    static if (__traits(hasMember, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "paint")) alias paint = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer.paint;
+    static if (__traits(hasMember, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "processInput") && __traits(getOverloads, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "processInput").length > 0) alias processInput = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer.processInput;
+    static if (__traits(hasMember, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "paint") && __traits(getOverloads, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "paint").length > 0) alias paint = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer.paint;
     
 
     this(int playerInputId)

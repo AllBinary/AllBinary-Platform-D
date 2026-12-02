@@ -27,7 +27,7 @@ class SpecialAnalogRightTriggerGameInputProcessor : org_allbinary_game_layer_spe
     alias AllBinaryLayerManager = org_allbinary_layer_AllBinaryLayerManager.AllBinaryLayerManager;
     alias SpecialGameInputProcessor = org_allbinary_game_layer_special_SpecialGameInputProcessor.SpecialGameInputProcessor;
     alias CollidableDestroyableDamageableLayer = org_allbinary_game_layer_special_CollidableDestroyableDamageableLayer.CollidableDestroyableDamageableLayer;
-    static if (__traits(hasMember, org_allbinary_game_layer_special_SpecialGameInputProcessor.SpecialGameInputProcessor, "processAnalog")) alias processAnalog = org_allbinary_game_layer_special_SpecialGameInputProcessor.SpecialGameInputProcessor.processAnalog;
+    static if (__traits(hasMember, org_allbinary_game_layer_special_SpecialGameInputProcessor.SpecialGameInputProcessor, "processAnalog") && __traits(getOverloads, org_allbinary_game_layer_special_SpecialGameInputProcessor.SpecialGameInputProcessor, "processAnalog").length > 0) alias processAnalog = org_allbinary_game_layer_special_SpecialGameInputProcessor.SpecialGameInputProcessor.processAnalog;
     
 
     this(CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer)

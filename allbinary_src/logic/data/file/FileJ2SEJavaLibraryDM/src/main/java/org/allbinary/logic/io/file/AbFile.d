@@ -105,7 +105,7 @@ static void jclinit()
 
     JObject getParentFile()
     {
-        return this.file.getParentFile();
+        return jbox(this.file.getParentFile());
     }
     
 
@@ -129,7 +129,7 @@ static void jclinit()
 
     JObject getAbsoluteFile()
     {
-        return this.file.getAbsoluteFile();
+        return jbox(this.file.getAbsoluteFile());
     }
     
 
@@ -141,7 +141,7 @@ static void jclinit()
 
     JObject getCanonicalFile()
     {
-        return this.file.getCanonicalFile();
+        return jbox(this.file.getCanonicalFile());
     }
     
 

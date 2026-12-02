@@ -55,14 +55,14 @@ private void jfields_ImageArrayBaseRotationAnimation()
     this.imageArray = NullImage.NULL_IMAGE_ARRAY;
     this.anchor = Anchor.TOP_LEFT;
 }
-    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "getAnimationSize")) alias getAnimationSize = org_allbinary_animation_RotationAnimation.RotationAnimation.getAnimationSize;
-    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "setAlpha")) alias setAlpha = org_allbinary_animation_RotationAnimation.RotationAnimation.setAlpha;
-    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "nextRotation")) alias nextRotation = org_allbinary_animation_RotationAnimation.RotationAnimation.nextRotation;
-    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "previousRotation")) alias previousRotation = org_allbinary_animation_RotationAnimation.RotationAnimation.previousRotation;
-    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "setFrame")) alias setFrame = org_allbinary_animation_RotationAnimation.RotationAnimation.setFrame;
-    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "setSequence")) alias setSequence = org_allbinary_animation_RotationAnimation.RotationAnimation.setSequence;
-    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "getSequence")) alias getSequence = org_allbinary_animation_RotationAnimation.RotationAnimation.getSequence;
-    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "paintXY")) alias paintXY = org_allbinary_animation_RotationAnimation.RotationAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "getAnimationSize") && __traits(getOverloads, org_allbinary_animation_RotationAnimation.RotationAnimation, "getAnimationSize").length > 0) alias getAnimationSize = org_allbinary_animation_RotationAnimation.RotationAnimation.getAnimationSize;
+    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "setAlpha") && __traits(getOverloads, org_allbinary_animation_RotationAnimation.RotationAnimation, "setAlpha").length > 0) alias setAlpha = org_allbinary_animation_RotationAnimation.RotationAnimation.setAlpha;
+    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "nextRotation") && __traits(getOverloads, org_allbinary_animation_RotationAnimation.RotationAnimation, "nextRotation").length > 0) alias nextRotation = org_allbinary_animation_RotationAnimation.RotationAnimation.nextRotation;
+    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "previousRotation") && __traits(getOverloads, org_allbinary_animation_RotationAnimation.RotationAnimation, "previousRotation").length > 0) alias previousRotation = org_allbinary_animation_RotationAnimation.RotationAnimation.previousRotation;
+    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "setFrame") && __traits(getOverloads, org_allbinary_animation_RotationAnimation.RotationAnimation, "setFrame").length > 0) alias setFrame = org_allbinary_animation_RotationAnimation.RotationAnimation.setFrame;
+    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "setSequence") && __traits(getOverloads, org_allbinary_animation_RotationAnimation.RotationAnimation, "setSequence").length > 0) alias setSequence = org_allbinary_animation_RotationAnimation.RotationAnimation.setSequence;
+    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "getSequence") && __traits(getOverloads, org_allbinary_animation_RotationAnimation.RotationAnimation, "getSequence").length > 0) alias getSequence = org_allbinary_animation_RotationAnimation.RotationAnimation.getSequence;
+    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_RotationAnimation.RotationAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_RotationAnimation.RotationAnimation.paintXY;
     
 
     this(Image[] originalImageArray, AngleInfo angleInfo, AnimationBehavior animationBehavior)

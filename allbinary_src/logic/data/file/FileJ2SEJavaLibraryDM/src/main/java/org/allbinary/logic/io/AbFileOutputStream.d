@@ -25,6 +25,10 @@ class AbFileOutputStream : java_io_FileOutputStream.FileOutputStream
     alias JFileNotFoundException = java_io_FileNotFoundException.JFileNotFoundException;
     alias FileOutputStream = java_io_FileOutputStream.FileOutputStream;
     alias AbFile = org_allbinary_logic_io_file_AbFile.AbFile;
+    static if (__traits(hasMember, java_io_FileOutputStream.FileOutputStream, "createFromAbFile") && __traits(getOverloads, java_io_FileOutputStream.FileOutputStream, "createFromAbFile").length > 0) alias createFromAbFile = java_io_FileOutputStream.FileOutputStream.createFromAbFile;
+    static if (__traits(hasMember, java_io_FileOutputStream.FileOutputStream, "createFromAbFileAppend") && __traits(getOverloads, java_io_FileOutputStream.FileOutputStream, "createFromAbFileAppend").length > 0) alias createFromAbFileAppend = java_io_FileOutputStream.FileOutputStream.createFromAbFileAppend;
+    static if (__traits(hasMember, java_io_FileOutputStream.FileOutputStream, "createFromFilePath") && __traits(getOverloads, java_io_FileOutputStream.FileOutputStream, "createFromFilePath").length > 0) alias createFromFilePath = java_io_FileOutputStream.FileOutputStream.createFromFilePath;
+    static if (__traits(hasMember, java_io_FileOutputStream.FileOutputStream, "createFromFilePathAppend") && __traits(getOverloads, java_io_FileOutputStream.FileOutputStream, "createFromFilePathAppend").length > 0) alias createFromFilePathAppend = java_io_FileOutputStream.FileOutputStream.createFromFilePathAppend;
     
 
     static AbFileOutputStream createFromAbFile(AbFile file)

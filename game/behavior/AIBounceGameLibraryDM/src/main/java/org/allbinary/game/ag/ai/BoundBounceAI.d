@@ -38,7 +38,7 @@ class BoundBounceAI : org_allbinary_game_ai_BasicAI.BasicAI
     int currentRelativeAngle = 0;
     private LayerBounds layerBounds;
     private BoundsVisitorInterface boundsVisitorInterface;
-    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "processAI")) alias processAI = org_allbinary_game_ai_BasicAI.BasicAI.processAI;
+    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "processAI") && __traits(getOverloads, org_allbinary_game_ai_BasicAI.BasicAI, "processAI").length > 0) alias processAI = org_allbinary_game_ai_BasicAI.BasicAI.processAI;
     
 
     this(AllBinaryLayer ownerLayerInterface, GameInput gameInput, LayerBounds layerBounds, BoundsVisitorInterface boundsVisitorInterface)

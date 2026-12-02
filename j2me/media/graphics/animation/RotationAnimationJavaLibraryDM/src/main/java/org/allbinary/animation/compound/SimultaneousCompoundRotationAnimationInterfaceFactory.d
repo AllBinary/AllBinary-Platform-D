@@ -33,8 +33,8 @@ class SimultaneousCompoundRotationAnimationInterfaceFactory : org_allbinary_anim
     alias ForcedLogUtil = org_allbinary_logic_communication_log_ForcedLogUtil.ForcedLogUtil;
     alias CompoundAnimationInterfaceFactory = org_allbinary_animation_compound_CompoundAnimationInterfaceFactory.CompoundAnimationInterfaceFactory;
     alias SimultaneousCompoundRotationAnimation = org_allbinary_animation_compound_SimultaneousCompoundRotationAnimation.SimultaneousCompoundRotationAnimation;
-    static if (__traits(hasMember, org_allbinary_animation_compound_CompoundAnimationInterfaceFactory.CompoundAnimationInterfaceFactory, "createArray")) alias createArray = org_allbinary_animation_compound_CompoundAnimationInterfaceFactory.CompoundAnimationInterfaceFactory.createArray;
-    static if (__traits(hasMember, org_allbinary_animation_compound_CompoundAnimationInterfaceFactory.CompoundAnimationInterfaceFactory, "createAnimation")) alias createAnimation = org_allbinary_animation_compound_CompoundAnimationInterfaceFactory.CompoundAnimationInterfaceFactory.createAnimation;
+    static if (__traits(hasMember, org_allbinary_animation_compound_CompoundAnimationInterfaceFactory.CompoundAnimationInterfaceFactory, "createArray") && __traits(getOverloads, org_allbinary_animation_compound_CompoundAnimationInterfaceFactory.CompoundAnimationInterfaceFactory, "createArray").length > 0) alias createArray = org_allbinary_animation_compound_CompoundAnimationInterfaceFactory.CompoundAnimationInterfaceFactory.createArray;
+    static if (__traits(hasMember, org_allbinary_animation_compound_CompoundAnimationInterfaceFactory.CompoundAnimationInterfaceFactory, "createAnimation") && __traits(getOverloads, org_allbinary_animation_compound_CompoundAnimationInterfaceFactory.CompoundAnimationInterfaceFactory, "createAnimation").length > 0) alias createAnimation = org_allbinary_animation_compound_CompoundAnimationInterfaceFactory.CompoundAnimationInterfaceFactory.createAnimation;
     
 
     this(AnimationInterfaceFactoryInterface[] basicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory animationBehaviorFactory)

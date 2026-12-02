@@ -25,7 +25,7 @@ class MainGameDemoStatePaintable : org_allbinary_graphics_paint_Paintable.Painta
     alias Paintable = org_allbinary_graphics_paint_Paintable.Paintable;
     private Paintable ownershipPaintableInterface;
     private Paintable menuPaintableInterface;
-    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint")) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint") && __traits(getOverloads, org_allbinary_graphics_paint_Paintable.Paintable, "paint").length > 0) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
     
 
     this(Paintable ownershipPaintableInterface, Paintable menuPaintableInterface)

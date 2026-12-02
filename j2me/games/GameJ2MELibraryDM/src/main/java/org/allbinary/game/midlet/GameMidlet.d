@@ -255,12 +255,12 @@ private void jfields_GameMidlet()
     this.allbinaryGameCanvasRunnableInterface = NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE;
     this.thread = NullThread.NULL_THREAD;
 }
-    static if (__traits(hasMember, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "pauseApp")) alias pauseApp = org_allbinary_midlet_ProgressMidlet.ProgressMidlet.pauseApp;
-    static if (__traits(hasMember, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "destroyAppInRunnable")) alias destroyAppInRunnable = org_allbinary_midlet_ProgressMidlet.ProgressMidlet.destroyAppInRunnable;
-    static if (__traits(hasMember, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "destroyApp")) alias destroyApp = org_allbinary_midlet_ProgressMidlet.ProgressMidlet.destroyApp;
-    static if (__traits(hasMember, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "startApp")) alias startApp = org_allbinary_midlet_ProgressMidlet.ProgressMidlet.startApp;
-    static if (__traits(hasMember, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "commandAction")) alias commandAction = org_allbinary_midlet_ProgressMidlet.ProgressMidlet.commandAction;
-    static if (__traits(hasMember, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "getCurrentStateHashtable")) alias getCurrentStateHashtable = org_allbinary_midlet_ProgressMidlet.ProgressMidlet.getCurrentStateHashtable;
+    static if (__traits(hasMember, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "pauseApp") && __traits(getOverloads, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "pauseApp").length > 0) alias pauseApp = org_allbinary_midlet_ProgressMidlet.ProgressMidlet.pauseApp;
+    static if (__traits(hasMember, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "destroyAppInRunnable") && __traits(getOverloads, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "destroyAppInRunnable").length > 0) alias destroyAppInRunnable = org_allbinary_midlet_ProgressMidlet.ProgressMidlet.destroyAppInRunnable;
+    static if (__traits(hasMember, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "destroyApp") && __traits(getOverloads, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "destroyApp").length > 0) alias destroyApp = org_allbinary_midlet_ProgressMidlet.ProgressMidlet.destroyApp;
+    static if (__traits(hasMember, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "startApp") && __traits(getOverloads, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "startApp").length > 0) alias startApp = org_allbinary_midlet_ProgressMidlet.ProgressMidlet.startApp;
+    static if (__traits(hasMember, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "commandAction") && __traits(getOverloads, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "commandAction").length > 0) alias commandAction = org_allbinary_midlet_ProgressMidlet.ProgressMidlet.commandAction;
+    static if (__traits(hasMember, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "getCurrentStateHashtable") && __traits(getOverloads, org_allbinary_midlet_ProgressMidlet.ProgressMidlet, "getCurrentStateHashtable").length > 0) alias getCurrentStateHashtable = org_allbinary_midlet_ProgressMidlet.ProgressMidlet.getCurrentStateHashtable;
     
 
     this(ClientInformationFactory clientInformationFactory)
@@ -544,7 +544,7 @@ private void jfields_GameMidlet()
                 AllBinaryGameLayerManager layerManager = this.createGameLayerManager();
                 InGameOptionsFormFactory inGameOptionsFormFactory = InGameOptionsFormFactory.getInstance();
                 inGameOptionsFormFactory.init_(this, new InGameFeatures(), "Options In Game", layerManager.getBackgroundBasicColor(), layerManager.getForegroundBasicColor());
-                CommandForm inGameOptionsForm = inGameOptionsFormFactory.get();
+                CommandForm inGameOptionsForm = jcast!(CommandForm)(inGameOptionsFormFactory.get());
                 inGameOptionsForm.setItemStateListener(allbinaryGameCanvasRunnableInterface);
                 this.commandAction(gameCommandsFactory.SET_MENU_DISPLAYABLE, inGameOptionsForm);
             } else if (command is InGameOptionsForm.DEFAULT) {

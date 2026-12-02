@@ -32,6 +32,8 @@ static void jclinit()
     jclinitDone = true;
     jcell_NULL_OUTPUT_STREAM = new NullOutputStream();
 }
+    static if (__traits(hasMember, java_io_OutputStream.OutputStream, "write") && __traits(getOverloads, java_io_OutputStream.OutputStream, "write").length > 0) alias write = java_io_OutputStream.OutputStream.write;
+    static if (__traits(hasMember, java_io_OutputStream.OutputStream, "close") && __traits(getOverloads, java_io_OutputStream.OutputStream, "close").length > 0) alias close = java_io_OutputStream.OutputStream.close;
     
 
     override void write(int b)

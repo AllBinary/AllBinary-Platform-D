@@ -13,7 +13,7 @@ class AppNameLicensingAdConfiguration : org_allbinary_business_advertisement_AdC
 
     this()
     {
-        super(cast(JObject[])[StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING]);
+        super(jobjects(StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING));
     }
 }
 

@@ -45,12 +45,12 @@ private void jfields_ImageBaseRotationAnimation()
 {
     this.anchor = Anchor.TOP_LEFT;
 }
-    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "getAnimationSize")) alias getAnimationSize = org_allbinary_animation_RotationAnimation.RotationAnimation.getAnimationSize;
-    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "setSequence")) alias setSequence = org_allbinary_animation_RotationAnimation.RotationAnimation.setSequence;
-    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "getSequence")) alias getSequence = org_allbinary_animation_RotationAnimation.RotationAnimation.getSequence;
-    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "paintXY")) alias paintXY = org_allbinary_animation_RotationAnimation.RotationAnimation.paintXY;
-    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "getWidth")) alias getWidth = org_allbinary_animation_RotationAnimation.RotationAnimation.getWidth;
-    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "getHeight")) alias getHeight = org_allbinary_animation_RotationAnimation.RotationAnimation.getHeight;
+    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "getAnimationSize") && __traits(getOverloads, org_allbinary_animation_RotationAnimation.RotationAnimation, "getAnimationSize").length > 0) alias getAnimationSize = org_allbinary_animation_RotationAnimation.RotationAnimation.getAnimationSize;
+    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "setSequence") && __traits(getOverloads, org_allbinary_animation_RotationAnimation.RotationAnimation, "setSequence").length > 0) alias setSequence = org_allbinary_animation_RotationAnimation.RotationAnimation.setSequence;
+    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "getSequence") && __traits(getOverloads, org_allbinary_animation_RotationAnimation.RotationAnimation, "getSequence").length > 0) alias getSequence = org_allbinary_animation_RotationAnimation.RotationAnimation.getSequence;
+    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_RotationAnimation.RotationAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_RotationAnimation.RotationAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "getWidth") && __traits(getOverloads, org_allbinary_animation_RotationAnimation.RotationAnimation, "getWidth").length > 0) alias getWidth = org_allbinary_animation_RotationAnimation.RotationAnimation.getWidth;
+    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "getHeight") && __traits(getOverloads, org_allbinary_animation_RotationAnimation.RotationAnimation, "getHeight").length > 0) alias getHeight = org_allbinary_animation_RotationAnimation.RotationAnimation.getHeight;
     
 
     this(Image image, AngleInfo angleInfo, short totalAngle, AnimationBehavior animationBehavior)

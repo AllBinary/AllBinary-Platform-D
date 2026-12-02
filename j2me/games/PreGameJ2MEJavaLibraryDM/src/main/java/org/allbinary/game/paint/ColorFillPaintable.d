@@ -34,7 +34,7 @@ private void jfields_ColorFillPaintable()
 {
     this.displayInfoSingleton = DisplayInfoSingleton.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_game_paint_ColorFillBasePaintable.ColorFillBasePaintable, "paint")) alias paint = org_allbinary_game_paint_ColorFillBasePaintable.ColorFillBasePaintable.paint;
+    static if (__traits(hasMember, org_allbinary_game_paint_ColorFillBasePaintable.ColorFillBasePaintable, "paint") && __traits(getOverloads, org_allbinary_game_paint_ColorFillBasePaintable.ColorFillBasePaintable, "paint").length > 0) alias paint = org_allbinary_game_paint_ColorFillBasePaintable.ColorFillBasePaintable.paint;
     
 
     this(BasicColor basicColor)

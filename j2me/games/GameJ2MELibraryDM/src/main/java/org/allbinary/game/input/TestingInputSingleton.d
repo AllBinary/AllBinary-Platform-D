@@ -69,9 +69,9 @@ private void jfields_TestingInputSingleton()
     this.inputProcessorArray = new GameInputProcessor[](InputFactory.getInstance().MAX);
     this.testInputPaintable = NullPaintable.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "processInput")) alias processInput = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer.processInput;
-    static if (__traits(hasMember, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "paint")) alias paint = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer.paint;
-    static if (__traits(hasMember, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "implmentsGameInputInterface")) alias implmentsGameInputInterface = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer.implmentsGameInputInterface;
+    static if (__traits(hasMember, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "processInput") && __traits(getOverloads, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "processInput").length > 0) alias processInput = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer.processInput;
+    static if (__traits(hasMember, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "paint") && __traits(getOverloads, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "paint").length > 0) alias paint = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer.paint;
+    static if (__traits(hasMember, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "implmentsGameInputInterface") && __traits(getOverloads, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "implmentsGameInputInterface").length > 0) alias implmentsGameInputInterface = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer.implmentsGameInputInterface;
     
 
     static TestingInputSingleton getInstance()

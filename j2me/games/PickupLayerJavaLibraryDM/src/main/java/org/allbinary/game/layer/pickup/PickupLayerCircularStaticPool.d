@@ -36,6 +36,7 @@ static void jclinit()
     jclinitDone = true;
     jcell_SINGLETON = new PickupLayerCircularStaticPool();
 }
+    static if (__traits(hasMember, org_allbinary_layer_AllBinaryLayerCircularPool.AllBinaryLayerCircularPool, "getInstance") && __traits(getOverloads, org_allbinary_layer_AllBinaryLayerCircularPool.AllBinaryLayerCircularPool, "getInstance").length > 0) alias getInstance = org_allbinary_layer_AllBinaryLayerCircularPool.AllBinaryLayerCircularPool.getInstance;
     
 
     this()

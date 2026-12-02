@@ -27,7 +27,7 @@ class Special5GameInputProcessor : org_allbinary_game_layer_special_SpecialGameI
     alias AllBinaryLayerManager = org_allbinary_layer_AllBinaryLayerManager.AllBinaryLayerManager;
     alias SpecialGameInputProcessor = org_allbinary_game_layer_special_SpecialGameInputProcessor.SpecialGameInputProcessor;
     alias CollidableDestroyableDamageableLayer = org_allbinary_game_layer_special_CollidableDestroyableDamageableLayer.CollidableDestroyableDamageableLayer;
-    static if (__traits(hasMember, org_allbinary_game_layer_special_SpecialGameInputProcessor.SpecialGameInputProcessor, "processEvent")) alias processEvent = org_allbinary_game_layer_special_SpecialGameInputProcessor.SpecialGameInputProcessor.processEvent;
+    static if (__traits(hasMember, org_allbinary_game_layer_special_SpecialGameInputProcessor.SpecialGameInputProcessor, "processEvent") && __traits(getOverloads, org_allbinary_game_layer_special_SpecialGameInputProcessor.SpecialGameInputProcessor, "processEvent").length > 0) alias processEvent = org_allbinary_game_layer_special_SpecialGameInputProcessor.SpecialGameInputProcessor.processEvent;
     
 
     this(CollidableDestroyableDamageableLayer collidableDestroyableDamageableLayer)

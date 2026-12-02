@@ -51,7 +51,7 @@ static void jclinit()
     }
     
 
-    private static void add(string name, Feature gameFeature)
+    static void add(string name, Feature gameFeature)
     {
         Feature.hashtable.put(name, gameFeature);
     }

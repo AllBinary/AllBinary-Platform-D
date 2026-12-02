@@ -24,9 +24,9 @@ class ImmutableBasicArrayList : org_allbinary_util_BasicArrayListS.BasicArrayLis
     alias ForcedLogUtil = org_allbinary_logic_communication_log_ForcedLogUtil.ForcedLogUtil;
     alias BasicArrayListS = org_allbinary_util_BasicArrayListS.BasicArrayListS;
     private string name;
-    static if (__traits(hasMember, org_allbinary_util_BasicArrayListS.BasicArrayListS, "add")) alias add = org_allbinary_util_BasicArrayListS.BasicArrayListS.add;
-    static if (__traits(hasMember, org_allbinary_util_BasicArrayListS.BasicArrayListS, "addAt")) alias addAt = org_allbinary_util_BasicArrayListS.BasicArrayListS.addAt;
-    static if (__traits(hasMember, org_allbinary_util_BasicArrayListS.BasicArrayListS, "toString")) alias toString = org_allbinary_util_BasicArrayListS.BasicArrayListS.toString;
+    static if (__traits(hasMember, org_allbinary_util_BasicArrayListS.BasicArrayListS, "add") && __traits(getOverloads, org_allbinary_util_BasicArrayListS.BasicArrayListS, "add").length > 0) alias add = org_allbinary_util_BasicArrayListS.BasicArrayListS.add;
+    static if (__traits(hasMember, org_allbinary_util_BasicArrayListS.BasicArrayListS, "addAt") && __traits(getOverloads, org_allbinary_util_BasicArrayListS.BasicArrayListS, "addAt").length > 0) alias addAt = org_allbinary_util_BasicArrayListS.BasicArrayListS.addAt;
+    static if (__traits(hasMember, org_allbinary_util_BasicArrayListS.BasicArrayListS, "toString") && __traits(getOverloads, org_allbinary_util_BasicArrayListS.BasicArrayListS, "toString").length > 0) alias toString = org_allbinary_util_BasicArrayListS.BasicArrayListS.toString;
     
 
     this(string name, int size)

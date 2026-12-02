@@ -37,8 +37,8 @@ private void jfields_SecretComposite()
 {
     this.byteUtil = ByteUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_logic_system_security_crypt_jcehelper_BaseSecretComposite.BaseSecretComposite, "encrypt")) alias encrypt = org_allbinary_logic_system_security_crypt_jcehelper_BaseSecretComposite.BaseSecretComposite.encrypt;
-    static if (__traits(hasMember, org_allbinary_logic_system_security_crypt_jcehelper_BaseSecretComposite.BaseSecretComposite, "decrypt")) alias decrypt = org_allbinary_logic_system_security_crypt_jcehelper_BaseSecretComposite.BaseSecretComposite.decrypt;
+    static if (__traits(hasMember, org_allbinary_logic_system_security_crypt_jcehelper_BaseSecretComposite.BaseSecretComposite, "encrypt") && __traits(getOverloads, org_allbinary_logic_system_security_crypt_jcehelper_BaseSecretComposite.BaseSecretComposite, "encrypt").length > 0) alias encrypt = org_allbinary_logic_system_security_crypt_jcehelper_BaseSecretComposite.BaseSecretComposite.encrypt;
+    static if (__traits(hasMember, org_allbinary_logic_system_security_crypt_jcehelper_BaseSecretComposite.BaseSecretComposite, "decrypt") && __traits(getOverloads, org_allbinary_logic_system_security_crypt_jcehelper_BaseSecretComposite.BaseSecretComposite, "decrypt").length > 0) alias decrypt = org_allbinary_logic_system_security_crypt_jcehelper_BaseSecretComposite.BaseSecretComposite.decrypt;
     
 
     this(SecretKey secretKey, Cipher cipher, byte[] key)

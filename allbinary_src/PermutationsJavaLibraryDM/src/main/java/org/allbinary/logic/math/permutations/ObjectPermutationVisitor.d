@@ -23,7 +23,7 @@ private void jfields_ObjectPermutationVisitor()
 {
     this.stringBuilder = new StringMaker();
 }
-    static if (__traits(hasMember, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit")) alias visit = org_allbinary_logic_util_visitor_Visitor.Visitor.visit;
+    static if (__traits(hasMember, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit") && __traits(getOverloads, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit").length > 0) alias visit = org_allbinary_logic_util_visitor_Visitor.Visitor.visit;
     
 
     this(JObject[] data)
@@ -37,7 +37,7 @@ private void jfields_ObjectPermutationVisitor()
     {
         this.stringBuilder.delete_(0, stringBuilder.length());
         this.print(this.data, stringBuilder);
-        return NullUtil.getInstance().NULL_OBJECT;
+        return jboxAny(NullUtil.getInstance().NULL_OBJECT);
     }
     
 

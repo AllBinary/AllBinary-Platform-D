@@ -44,6 +44,7 @@ private void jfields_PooledThread()
     this.commonStrings = CommonStrings.getInstance();
     this.threadObjectUtil = ThreadObjectUtil.getInstance();
 }
+    static if (__traits(hasMember, Thread, "run") && __traits(getOverloads, Thread, "run").length > 0) alias run = Thread.run;
     
 
     this(ThreadPool threadPool)

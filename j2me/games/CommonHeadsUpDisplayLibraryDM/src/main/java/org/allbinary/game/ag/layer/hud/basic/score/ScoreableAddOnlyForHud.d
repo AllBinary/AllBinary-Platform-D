@@ -24,8 +24,8 @@ class ScoreableAddOnlyForHud : org_allbinary_game_score_Scoreable.Scoreable
     alias Scoreable = org_allbinary_game_score_Scoreable.Scoreable;
     alias ScoreHudWidget = org_allbinary_game_ag_layer_hud_basic_score_ScoreHudWidget.ScoreHudWidget;
     private ScoreHudWidget scoreHudWidget;
-    static if (__traits(hasMember, org_allbinary_game_score_Scoreable.Scoreable, "removePoints")) alias removePoints = org_allbinary_game_score_Scoreable.Scoreable.removePoints;
-    static if (__traits(hasMember, org_allbinary_game_score_Scoreable.Scoreable, "addPoints")) alias addPoints = org_allbinary_game_score_Scoreable.Scoreable.addPoints;
+    static if (__traits(hasMember, org_allbinary_game_score_Scoreable.Scoreable, "removePoints") && __traits(getOverloads, org_allbinary_game_score_Scoreable.Scoreable, "removePoints").length > 0) alias removePoints = org_allbinary_game_score_Scoreable.Scoreable.removePoints;
+    static if (__traits(hasMember, org_allbinary_game_score_Scoreable.Scoreable, "addPoints") && __traits(getOverloads, org_allbinary_game_score_Scoreable.Scoreable, "addPoints").length > 0) alias addPoints = org_allbinary_game_score_Scoreable.Scoreable.addPoints;
     
 
     this(ScoreHudWidget scoreVectorGraphic)

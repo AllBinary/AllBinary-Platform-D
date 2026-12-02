@@ -55,11 +55,11 @@ private void jfields_AboutPaintable()
 {
     this.displayInfoSingleton = DisplayInfoSingleton.getInstance();
     this.ABOUT = CanvasStrings.getInstance().ABOUT;
-    this.paintableArray = cast(Paintable[])[this];
+    this.paintableArray = jtyped(cast(Paintable[])[this]);
     this.myFontProcessor = new UpdateMyFontProcessor(this);
     this.anchor = Anchor.TOP_LEFT;
 }
-    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint")) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint") && __traits(getOverloads, org_allbinary_graphics_paint_Paintable.Paintable, "paint").length > 0) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
     
 
     static AboutPaintable getInstance(string[] info, string[] developers)

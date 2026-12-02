@@ -31,8 +31,8 @@ class PopupCommandFormInputProcessor : org_allbinary_game_displayable_canvas_Com
     alias BasicArrayList = org_allbinary_util_BasicArrayList.BasicArrayList;
     alias CommandFormInputProcessor = org_allbinary_game_displayable_canvas_CommandFormInputProcessor.CommandFormInputProcessor;
     alias PopupMenuInputProcessor = org_allbinary_game_displayable_canvas_PopupMenuInputProcessor.PopupMenuInputProcessor;
-    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_CommandFormInputProcessor.CommandFormInputProcessor, "processInput")) alias processInput = org_allbinary_game_displayable_canvas_CommandFormInputProcessor.CommandFormInputProcessor.processInput;
-    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_CommandFormInputProcessor.CommandFormInputProcessor, "processMotionInput")) alias processMotionInput = org_allbinary_game_displayable_canvas_CommandFormInputProcessor.CommandFormInputProcessor.processMotionInput;
+    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_CommandFormInputProcessor.CommandFormInputProcessor, "processInput") && __traits(getOverloads, org_allbinary_game_displayable_canvas_CommandFormInputProcessor.CommandFormInputProcessor, "processInput").length > 0) alias processInput = org_allbinary_game_displayable_canvas_CommandFormInputProcessor.CommandFormInputProcessor.processInput;
+    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_CommandFormInputProcessor.CommandFormInputProcessor, "processMotionInput") && __traits(getOverloads, org_allbinary_game_displayable_canvas_CommandFormInputProcessor.CommandFormInputProcessor, "processMotionInput").length > 0) alias processMotionInput = org_allbinary_game_displayable_canvas_CommandFormInputProcessor.CommandFormInputProcessor.processMotionInput;
     
 
     this(BasicArrayList gameKeyEventList, int playerInputId, MyCanvas gameCanvas, ScrollSelectionForm form, PopupMenuInputProcessor popupMenuInputProcessor)

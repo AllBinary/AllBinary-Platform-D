@@ -53,7 +53,7 @@ private void jfields_TouchButtonsMappingPaintable()
     this.paintableTable = new Paintable[][](0, 0);
     this.touchButtonLocationHelper = new TouchButtonLocationHelper();
 }
-    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint")) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint") && __traits(getOverloads, org_allbinary_graphics_paint_Paintable.Paintable, "paint").length > 0) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
     
 
     this(BasicColor basicColor)

@@ -46,7 +46,7 @@ private void jfields_OneRowSpriteIndexedAnimationFactory()
 {
     this.animationFactorySpriteScaleUtil = AnimationFactorySpriteScaleUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance")) alias getInstance = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory.getInstance;
+    static if (__traits(hasMember, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance") && __traits(getOverloads, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance").length > 0) alias getInstance = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory.getInstance;
     
 
     static OneRowSpriteIndexedAnimationFactory createFactoryDX(Image image, int dx, AnimationBehaviorFactory animationBehaviorFactory)

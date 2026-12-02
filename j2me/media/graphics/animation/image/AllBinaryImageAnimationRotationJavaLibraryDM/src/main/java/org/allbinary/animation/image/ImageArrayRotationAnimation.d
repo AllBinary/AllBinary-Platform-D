@@ -30,7 +30,7 @@ class ImageArrayRotationAnimation : org_allbinary_animation_image_ImageArrayBase
     alias ImageArrayBaseRotationAnimation = org_allbinary_animation_image_ImageArrayBaseRotationAnimation.ImageArrayBaseRotationAnimation;
     alias ImageArrayRotationAnimationInfo = org_allbinary_animation_image_ImageArrayRotationAnimationInfo.ImageArrayRotationAnimationInfo;
     private int expectedTotalFrames;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayBaseRotationAnimation.ImageArrayBaseRotationAnimation, "setImageArray")) alias setImageArray = org_allbinary_animation_image_ImageArrayBaseRotationAnimation.ImageArrayBaseRotationAnimation.setImageArray;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayBaseRotationAnimation.ImageArrayBaseRotationAnimation, "setImageArray") && __traits(getOverloads, org_allbinary_animation_image_ImageArrayBaseRotationAnimation.ImageArrayBaseRotationAnimation, "setImageArray").length > 0) alias setImageArray = org_allbinary_animation_image_ImageArrayBaseRotationAnimation.ImageArrayBaseRotationAnimation.setImageArray;
     
 
     static ImageArrayRotationAnimation createAnimation(JObject anyType, AnimationBehavior animationBehavior)

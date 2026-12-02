@@ -42,7 +42,7 @@ this()
 {
     this.jfields_OpenGLBitmapFactory();
 }
-    static if (__traits(hasMember, org_allbinary_platform_graphics_PlatformBitmapBaseFactory.PlatformBitmapBaseFactory, "createBitmap")) alias createBitmap = org_allbinary_platform_graphics_PlatformBitmapBaseFactory.PlatformBitmapBaseFactory.createBitmap;
+    static if (__traits(hasMember, org_allbinary_platform_graphics_PlatformBitmapBaseFactory.PlatformBitmapBaseFactory, "createBitmap") && __traits(getOverloads, org_allbinary_platform_graphics_PlatformBitmapBaseFactory.PlatformBitmapBaseFactory, "createBitmap").length > 0) alias createBitmap = org_allbinary_platform_graphics_PlatformBitmapBaseFactory.PlatformBitmapBaseFactory.createBitmap;
     
 
     static OpenGLBitmapFactory getInstance()

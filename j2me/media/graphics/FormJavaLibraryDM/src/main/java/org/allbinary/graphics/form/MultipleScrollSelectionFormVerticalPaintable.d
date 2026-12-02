@@ -28,7 +28,7 @@ class MultipleScrollSelectionFormVerticalPaintable : org_allbinary_graphics_form
     alias ItemIndexPaintable = org_allbinary_graphics_form_ItemIndexPaintable.ItemIndexPaintable;
     alias MultipleScrollSelectionHorizontalForm = org_allbinary_graphics_form_MultipleScrollSelectionHorizontalForm.MultipleScrollSelectionHorizontalForm;
     private MultipleScrollSelectionHorizontalForm multipleScrollSelectionForm;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ItemIndexPaintable.ItemIndexPaintable, "paint")) alias paint = org_allbinary_graphics_form_ItemIndexPaintable.ItemIndexPaintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ItemIndexPaintable.ItemIndexPaintable, "paint") && __traits(getOverloads, org_allbinary_graphics_form_ItemIndexPaintable.ItemIndexPaintable, "paint").length > 0) alias paint = org_allbinary_graphics_form_ItemIndexPaintable.ItemIndexPaintable.paint;
     
 
     this(MultipleScrollSelectionHorizontalForm multipleScrollSelectionForm)

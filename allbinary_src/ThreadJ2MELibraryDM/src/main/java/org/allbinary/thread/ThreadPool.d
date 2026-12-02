@@ -54,14 +54,14 @@ class ThreadPool : JObjectBase
     private int numThreads;
     bool runningTask;
     enum string ROOT_NAME = "-PooledThread-";
-    private static __gshared int jcell_NORMAL_PRIORITY;
-    static ref int NORMAL_PRIORITY() { jclinit(); return jcell_NORMAL_PRIORITY; }
+    static if (__traits(compiles, { enum int jconst_ = Thread.NORM_PRIORITY; })) enum int NORMAL_PRIORITY = Thread.NORM_PRIORITY; else {private static __gshared int jcell_NORMAL_PRIORITY;
+    static ref int NORMAL_PRIORITY() { jclinit(); return jcell_NORMAL_PRIORITY; } }
 private static __gshared bool jclinitDone;
 static void jclinit()
 {
     if (jclinitDone) { return; }
     jclinitDone = true;
-    jcell_NORMAL_PRIORITY = Thread.NORM_PRIORITY;
+    static if (is(typeof(jcell_NORMAL_PRIORITY))) jcell_NORMAL_PRIORITY = Thread.NORM_PRIORITY;
 }
 
 // Java field initializers and instance initializer blocks run after the super constructor

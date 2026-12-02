@@ -51,7 +51,7 @@ private void jfields_ReleaseTouchInputToGameKeyEventAction()
 {
     this.NONE = GameKeyFactory.getInstance().NONE;
 }
-    static if (__traits(hasMember, org_allbinary_game_input_motion_action_GameKeyCompleteMotionGestureInputEvent.GameKeyCompleteMotionGestureInputEvent, "update")) alias update = org_allbinary_game_input_motion_action_GameKeyCompleteMotionGestureInputEvent.GameKeyCompleteMotionGestureInputEvent.update;
+    static if (__traits(hasMember, org_allbinary_game_input_motion_action_GameKeyCompleteMotionGestureInputEvent.GameKeyCompleteMotionGestureInputEvent, "update") && __traits(getOverloads, org_allbinary_game_input_motion_action_GameKeyCompleteMotionGestureInputEvent.GameKeyCompleteMotionGestureInputEvent, "update").length > 0) alias update = org_allbinary_game_input_motion_action_GameKeyCompleteMotionGestureInputEvent.GameKeyCompleteMotionGestureInputEvent.update;
     
 
     static GameKeyCompleteMotionGestureInputEvent getInstance()

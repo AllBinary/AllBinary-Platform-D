@@ -45,8 +45,8 @@ static void jclinit()
     jclinitDone = true;
     jcell_NULL_ICON_LAYER = new IconLayer(NullAnimationFactory.getFactoryInstance().getInstance(0), 0, 0);
 }
-    static if (__traits(hasMember, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "paint")) alias paint = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer.paint;
-    static if (__traits(hasMember, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "paintThreed")) alias paintThreed = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer.paintThreed;
+    static if (__traits(hasMember, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "paint") && __traits(getOverloads, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "paint").length > 0) alias paint = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer.paint;
+    static if (__traits(hasMember, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "paintThreed") && __traits(getOverloads, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "paintThreed").length > 0) alias paintThreed = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer.paintThreed;
     
 
     this(Animation animationInterface, int width, int height)

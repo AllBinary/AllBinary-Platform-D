@@ -58,7 +58,7 @@ private void jfields_GameNotificationHud()
 {
     this.lastGameNotificationEvent = GameNotification.NULL_GAME_NOTIFICATION_EVENT;
 }
-    static if (__traits(hasMember, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "onEvent")) alias onEvent = org_allbinary_game_graphics_hud_BasicHud.BasicHud.onEvent;
+    static if (__traits(hasMember, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "onEvent") && __traits(getOverloads, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "onEvent").length > 0) alias onEvent = org_allbinary_game_graphics_hud_BasicHud.BasicHud.onEvent;
     
 
     this(int location, int direction, int bufferZone, BasicColor basicColor)

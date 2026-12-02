@@ -30,7 +30,7 @@ class SingleAnalogControllerVisitor : org_allbinary_android_input_motion_AnalogC
     alias AnalogControllerVisitor = org_allbinary_android_input_motion_AnalogControllerVisitor.AnalogControllerVisitor;
     alias AnalogLocationInputProcessor = org_allbinary_android_input_motion_AnalogLocationInputProcessor.AnalogLocationInputProcessor;
     private int playerInputId;
-    static if (__traits(hasMember, org_allbinary_android_input_motion_AnalogControllerVisitor.AnalogControllerVisitor, "process")) alias process = org_allbinary_android_input_motion_AnalogControllerVisitor.AnalogControllerVisitor.process;
+    static if (__traits(hasMember, org_allbinary_android_input_motion_AnalogControllerVisitor.AnalogControllerVisitor, "process") && __traits(getOverloads, org_allbinary_android_input_motion_AnalogControllerVisitor.AnalogControllerVisitor, "process").length > 0) alias process = org_allbinary_android_input_motion_AnalogControllerVisitor.AnalogControllerVisitor.process;
     
 
     this(int playerInputId)

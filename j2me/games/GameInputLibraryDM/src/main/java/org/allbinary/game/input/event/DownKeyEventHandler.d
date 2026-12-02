@@ -36,7 +36,7 @@ static void jclinit()
     if (jclinitDone) { return; }
     jclinitDone = true;
     jcell_instance = new DownKeyEventHandler();
-    jcell_instanceArray = cast(DownKeyEventHandlerBase[])[new DownKeyEventHandlerBase(), new DownKeyEventHandlerBase(), new DownKeyEventHandlerBase(), new DownKeyEventHandlerBase(), new DownKeyEventHandlerBase(), new DownKeyEventHandlerBase()];
+    jcell_instanceArray = jtyped(cast(DownKeyEventHandlerBase[])[new DownKeyEventHandlerBase(), new DownKeyEventHandlerBase(), new DownKeyEventHandlerBase(), new DownKeyEventHandlerBase(), new DownKeyEventHandlerBase(), new DownKeyEventHandlerBase()]);
 }
 
 // Java field initializers and instance initializer blocks run after the super constructor
@@ -44,9 +44,9 @@ private void jfields_DownKeyEventHandler()
 {
     this.playerInputIdFactory = LocalPlayerInputIdFactory.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_game_input_event_DownKeyEventHandlerBase.DownKeyEventHandlerBase, "removeAllListeners")) alias removeAllListeners = org_allbinary_game_input_event_DownKeyEventHandlerBase.DownKeyEventHandlerBase.removeAllListeners;
-    static if (__traits(hasMember, org_allbinary_game_input_event_DownKeyEventHandlerBase.DownKeyEventHandlerBase, "removeListenerSingleThreaded")) alias removeListenerSingleThreaded = org_allbinary_game_input_event_DownKeyEventHandlerBase.DownKeyEventHandlerBase.removeListenerSingleThreaded;
-    static if (__traits(hasMember, org_allbinary_game_input_event_DownKeyEventHandlerBase.DownKeyEventHandlerBase, "removeListener")) alias removeListener = org_allbinary_game_input_event_DownKeyEventHandlerBase.DownKeyEventHandlerBase.removeListener;
+    static if (__traits(hasMember, org_allbinary_game_input_event_DownKeyEventHandlerBase.DownKeyEventHandlerBase, "removeAllListeners") && __traits(getOverloads, org_allbinary_game_input_event_DownKeyEventHandlerBase.DownKeyEventHandlerBase, "removeAllListeners").length > 0) alias removeAllListeners = org_allbinary_game_input_event_DownKeyEventHandlerBase.DownKeyEventHandlerBase.removeAllListeners;
+    static if (__traits(hasMember, org_allbinary_game_input_event_DownKeyEventHandlerBase.DownKeyEventHandlerBase, "removeListenerSingleThreaded") && __traits(getOverloads, org_allbinary_game_input_event_DownKeyEventHandlerBase.DownKeyEventHandlerBase, "removeListenerSingleThreaded").length > 0) alias removeListenerSingleThreaded = org_allbinary_game_input_event_DownKeyEventHandlerBase.DownKeyEventHandlerBase.removeListenerSingleThreaded;
+    static if (__traits(hasMember, org_allbinary_game_input_event_DownKeyEventHandlerBase.DownKeyEventHandlerBase, "removeListener") && __traits(getOverloads, org_allbinary_game_input_event_DownKeyEventHandlerBase.DownKeyEventHandlerBase, "removeListener").length > 0) alias removeListener = org_allbinary_game_input_event_DownKeyEventHandlerBase.DownKeyEventHandlerBase.removeListener;
     
 
     static DownKeyEventHandler getInstance()

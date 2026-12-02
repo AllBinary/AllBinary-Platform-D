@@ -38,8 +38,8 @@ class FallingPickupLayer : org_allbinary_game_layer_pickup_PickupLayer.PickupLay
     alias AllBinaryLayerManager = org_allbinary_layer_AllBinaryLayerManager.AllBinaryLayerManager;
     alias ViewPosition = org_allbinary_view_ViewPosition.ViewPosition;
     enum string NAME = "FallingPickupLayer";
-    static if (__traits(hasMember, org_allbinary_game_layer_pickup_PickupLayer.PickupLayer, "processTick")) alias processTick = org_allbinary_game_layer_pickup_PickupLayer.PickupLayer.processTick;
-    static if (__traits(hasMember, org_allbinary_game_layer_pickup_PickupLayer.PickupLayer, "implmentsTickableInterface")) alias implmentsTickableInterface = org_allbinary_game_layer_pickup_PickupLayer.PickupLayer.implmentsTickableInterface;
+    static if (__traits(hasMember, org_allbinary_game_layer_pickup_PickupLayer.PickupLayer, "processTick") && __traits(getOverloads, org_allbinary_game_layer_pickup_PickupLayer.PickupLayer, "processTick").length > 0) alias processTick = org_allbinary_game_layer_pickup_PickupLayer.PickupLayer.processTick;
+    static if (__traits(hasMember, org_allbinary_game_layer_pickup_PickupLayer.PickupLayer, "implmentsTickableInterface") && __traits(getOverloads, org_allbinary_game_layer_pickup_PickupLayer.PickupLayer, "implmentsTickableInterface").length > 0) alias implmentsTickableInterface = org_allbinary_game_layer_pickup_PickupLayer.PickupLayer.implmentsTickableInterface;
     
 
     this(RemoteInfo remoteInfo)

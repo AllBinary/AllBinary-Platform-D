@@ -18,8 +18,8 @@ class ABTextFieldItem : org_allbinary_graphics_form_item_ABTextItem.ABTextItem
     alias Visitor = org_allbinary_logic_util_visitor_Visitor.Visitor;
     alias ABTextItem = org_allbinary_graphics_form_item_ABTextItem.ABTextItem;
     private Font font;
-    static if (__traits(hasMember, org_allbinary_graphics_form_item_ABTextItem.ABTextItem, "getLabel")) alias getLabel = org_allbinary_graphics_form_item_ABTextItem.ABTextItem.getLabel;
-    static if (__traits(hasMember, org_allbinary_graphics_form_item_ABTextItem.ABTextItem, "setLabel")) alias setLabel = org_allbinary_graphics_form_item_ABTextItem.ABTextItem.setLabel;
+    static if (__traits(hasMember, org_allbinary_graphics_form_item_ABTextItem.ABTextItem, "getLabel") && __traits(getOverloads, org_allbinary_graphics_form_item_ABTextItem.ABTextItem, "getLabel").length > 0) alias getLabel = org_allbinary_graphics_form_item_ABTextItem.ABTextItem.getLabel;
+    static if (__traits(hasMember, org_allbinary_graphics_form_item_ABTextItem.ABTextItem, "setLabel") && __traits(getOverloads, org_allbinary_graphics_form_item_ABTextItem.ABTextItem, "setLabel").length > 0) alias setLabel = org_allbinary_graphics_form_item_ABTextItem.ABTextItem.setLabel;
     
 
     this(Canvas canvas, Visitor visitor, string label, string value, int maxSize, int layout, string altText, Font font, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)

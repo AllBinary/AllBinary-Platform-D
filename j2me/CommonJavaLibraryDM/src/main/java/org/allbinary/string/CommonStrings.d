@@ -84,7 +84,7 @@ static void jclinit()
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_CommonStrings()
 {
-    this.DIRECTION_NAME = cast(string[])[this.DOWN, this.LEFT, this.RIGHT, this.UP];
+    this.DIRECTION_NAME = jtyped(cast(string[])[this.DOWN, this.LEFT, this.RIGHT, this.UP]);
     this.START_METHOD_NAME = this.START;
 }
 

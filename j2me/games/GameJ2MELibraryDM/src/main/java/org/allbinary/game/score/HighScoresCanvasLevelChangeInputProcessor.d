@@ -58,10 +58,10 @@ private void jfields_HighScoresCanvasLevelChangeInputProcessor()
     this.myFontProcessor = new UpdateMyFontProcessor(this);
     this.anchor = Anchor.TOP_LEFT;
 }
-    static if (__traits(hasMember, org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor, "open")) alias open = org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor.open;
-    static if (__traits(hasMember, org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor, "close")) alias close = org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor.close;
-    static if (__traits(hasMember, org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor, "update")) alias update = org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor.update;
-    static if (__traits(hasMember, org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor, "paint")) alias paint = org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor.paint;
+    static if (__traits(hasMember, org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor, "open") && __traits(getOverloads, org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor, "open").length > 0) alias open = org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor.open;
+    static if (__traits(hasMember, org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor, "close") && __traits(getOverloads, org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor, "close").length > 0) alias close = org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor.close;
+    static if (__traits(hasMember, org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor, "update") && __traits(getOverloads, org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor, "update").length > 0) alias update = org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor.update;
+    static if (__traits(hasMember, org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor, "paint") && __traits(getOverloads, org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor, "paint").length > 0) alias paint = org_allbinary_game_score_HighScoresCanvasInputProcessor.HighScoresCanvasInputProcessor.paint;
     
 
     this(HighScoresCanvas highScoresCanvas)

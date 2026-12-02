@@ -37,7 +37,7 @@ class SpinnerAIFactory : JObjectBase, org_allbinary_game_ai_ArtificialIntelligen
 
     ArtificialIntelligenceInterface getInstance(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput)
     {
-        int[] direction = cast(int[])[Canvas.LEFT];
+        int[] direction = jtyped(cast(int[])[Canvas.LEFT]);
         return new SpinnerAI(direction, ownerLayerInterface, gameInput);
     }
 }

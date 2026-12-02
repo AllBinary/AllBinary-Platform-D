@@ -91,8 +91,8 @@ private void jfields_InputMappingHelpPaintable()
     this.inputBasicColorArray = new BasicColor[][](0, 0);
     this.updateMyFontProperties = new UpdateMyFontProperties();
 }
-    static if (__traits(hasMember, org_allbinary_game_paint_help_HelpPaintable.HelpPaintable, "updateMeasurement")) alias updateMeasurement = org_allbinary_game_paint_help_HelpPaintable.HelpPaintable.updateMeasurement;
-    static if (__traits(hasMember, org_allbinary_game_paint_help_HelpPaintable.HelpPaintable, "paint")) alias paint = org_allbinary_game_paint_help_HelpPaintable.HelpPaintable.paint;
+    static if (__traits(hasMember, org_allbinary_game_paint_help_HelpPaintable.HelpPaintable, "updateMeasurement") && __traits(getOverloads, org_allbinary_game_paint_help_HelpPaintable.HelpPaintable, "updateMeasurement").length > 0) alias updateMeasurement = org_allbinary_game_paint_help_HelpPaintable.HelpPaintable.updateMeasurement;
+    static if (__traits(hasMember, org_allbinary_game_paint_help_HelpPaintable.HelpPaintable, "paint") && __traits(getOverloads, org_allbinary_game_paint_help_HelpPaintable.HelpPaintable, "paint").length > 0) alias paint = org_allbinary_game_paint_help_HelpPaintable.HelpPaintable.paint;
     
 
     this(GameInputMapping[] gameInputMappingArray, BasicColor backgroundBasicColor, BasicColor basicColor)

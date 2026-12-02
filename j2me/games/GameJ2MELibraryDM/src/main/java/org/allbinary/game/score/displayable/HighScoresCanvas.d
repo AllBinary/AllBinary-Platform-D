@@ -93,10 +93,10 @@ private void jfields_HighScoresCanvas()
     this.highScoresHelper = new HighScoresHelperBase();
     this.currentCommand = this.highScoreCommandsFactory.HIGH_SCORE_COMMANDS[0];
 }
-    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas, "initCommands")) alias initCommands = org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas.initCommands;
-    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas, "open")) alias open = org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas.open;
-    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas, "close")) alias close = org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas.close;
-    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas, "paint")) alias paint = org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas.paint;
+    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas, "initCommands") && __traits(getOverloads, org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas, "initCommands").length > 0) alias initCommands = org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas.initCommands;
+    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas, "open") && __traits(getOverloads, org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas, "open").length > 0) alias open = org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas.open;
+    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas, "close") && __traits(getOverloads, org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas, "close").length > 0) alias close = org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas.close;
+    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas, "paint") && __traits(getOverloads, org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas, "paint").length > 0) alias paint = org_allbinary_game_displayable_canvas_GameCommandCanvas.GameCommandCanvas.paint;
     
 
     this(CommandListener commandListener, AllBinaryGameLayerManager allBinaryGameLayerManager, GameInfo gameInfo, HighScoresPaintable paintable, HighScoresFactoryInterface highScoresFactoryInterface, HighScoresCanvasInputProcessorFactoryInterface highScoresCanvasInputProcessorFactoryInterface)

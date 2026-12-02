@@ -25,9 +25,9 @@ class OnlyTouchButtonRecognizer : org_allbinary_input_motion_MotionRecognizer.Mo
     alias MotionRecognizer = org_allbinary_input_motion_MotionRecognizer.MotionRecognizer;
     private TouchButtonRecognizer touchButtonRecognizer;
     private bool touchButtonProcessing = false;
-    static if (__traits(hasMember, org_allbinary_input_motion_MotionRecognizer.MotionRecognizer, "processStartMotionEvent")) alias processStartMotionEvent = org_allbinary_input_motion_MotionRecognizer.MotionRecognizer.processStartMotionEvent;
-    static if (__traits(hasMember, org_allbinary_input_motion_MotionRecognizer.MotionRecognizer, "processEndMotionEvent")) alias processEndMotionEvent = org_allbinary_input_motion_MotionRecognizer.MotionRecognizer.processEndMotionEvent;
-    static if (__traits(hasMember, org_allbinary_input_motion_MotionRecognizer.MotionRecognizer, "processDraggedMotionEvent")) alias processDraggedMotionEvent = org_allbinary_input_motion_MotionRecognizer.MotionRecognizer.processDraggedMotionEvent;
+    static if (__traits(hasMember, org_allbinary_input_motion_MotionRecognizer.MotionRecognizer, "processStartMotionEvent") && __traits(getOverloads, org_allbinary_input_motion_MotionRecognizer.MotionRecognizer, "processStartMotionEvent").length > 0) alias processStartMotionEvent = org_allbinary_input_motion_MotionRecognizer.MotionRecognizer.processStartMotionEvent;
+    static if (__traits(hasMember, org_allbinary_input_motion_MotionRecognizer.MotionRecognizer, "processEndMotionEvent") && __traits(getOverloads, org_allbinary_input_motion_MotionRecognizer.MotionRecognizer, "processEndMotionEvent").length > 0) alias processEndMotionEvent = org_allbinary_input_motion_MotionRecognizer.MotionRecognizer.processEndMotionEvent;
+    static if (__traits(hasMember, org_allbinary_input_motion_MotionRecognizer.MotionRecognizer, "processDraggedMotionEvent") && __traits(getOverloads, org_allbinary_input_motion_MotionRecognizer.MotionRecognizer, "processDraggedMotionEvent").length > 0) alias processDraggedMotionEvent = org_allbinary_input_motion_MotionRecognizer.MotionRecognizer.processDraggedMotionEvent;
     
 
     this()

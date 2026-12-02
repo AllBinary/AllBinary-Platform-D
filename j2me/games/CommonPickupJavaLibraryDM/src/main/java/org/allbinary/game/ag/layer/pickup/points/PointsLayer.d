@@ -34,7 +34,7 @@ class PointsLayer : org_allbinary_layer_AllBinaryLayer.AllBinaryLayer
     alias StringUtil = org_allbinary_logic_string_StringUtil.StringUtil;
     alias ViewPosition = org_allbinary_view_ViewPosition.ViewPosition;
     private int points;
-    static if (__traits(hasMember, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "paint")) alias paint = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer.paint;
+    static if (__traits(hasMember, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "paint") && __traits(getOverloads, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "paint").length > 0) alias paint = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer.paint;
     
 
     this(int points)

@@ -29,7 +29,7 @@ static void jclinit()
     jclinitDone = true;
     jcell_instance = new TsUtil();
 }
-    static if (__traits(hasMember, JObjectBase, "hashCode")) alias hashCode = JObjectBase.hashCode;
+    static if (__traits(hasMember, JObjectBase, "hashCode") && __traits(getOverloads, JObjectBase, "hashCode").length > 0) alias hashCode = JObjectBase.hashCode;
     
 
     static TsUtil getInstance()

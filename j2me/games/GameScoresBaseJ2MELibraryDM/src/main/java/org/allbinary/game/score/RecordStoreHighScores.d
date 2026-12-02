@@ -102,9 +102,9 @@ private void jfields_RecordStoreHighScores()
     this.platformRecordIdUtil = PlatformRecordIdUtil.getInstance();
     this.tsUtil = TsUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_game_score_HighScores.HighScores, "addHighScore")) alias addHighScore = org_allbinary_game_score_HighScores.HighScores.addHighScore;
-    static if (__traits(hasMember, org_allbinary_game_score_HighScores.HighScores, "isBestScore")) alias isBestScore = org_allbinary_game_score_HighScores.HighScores.isBestScore;
-    static if (__traits(hasMember, org_allbinary_game_score_HighScores.HighScores, "toString")) alias toString = org_allbinary_game_score_HighScores.HighScores.toString;
+    static if (__traits(hasMember, org_allbinary_game_score_HighScores.HighScores, "addHighScore") && __traits(getOverloads, org_allbinary_game_score_HighScores.HighScores, "addHighScore").length > 0) alias addHighScore = org_allbinary_game_score_HighScores.HighScores.addHighScore;
+    static if (__traits(hasMember, org_allbinary_game_score_HighScores.HighScores, "isBestScore") && __traits(getOverloads, org_allbinary_game_score_HighScores.HighScores, "isBestScore").length > 0) alias isBestScore = org_allbinary_game_score_HighScores.HighScores.isBestScore;
+    static if (__traits(hasMember, org_allbinary_game_score_HighScores.HighScores, "toString") && __traits(getOverloads, org_allbinary_game_score_HighScores.HighScores, "toString").length > 0) alias toString = org_allbinary_game_score_HighScores.HighScores.toString;
     
 
     this(AbeClientInformationInterface abeClientInformation, GameInfo gameInfo, string name, string heading, string columnTwoHeading, RecordComparator recordComparatorInterface)
@@ -155,7 +155,7 @@ private void jfields_RecordStoreHighScores()
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.ADD, e);
         } catch (JException e) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.ADD, e);
-        } finally {
+        } finally { (){
             try {
                 if (recordStore !is null) {
                     PreLogUtil.put("Closing RecordStore", this, this.commonStrings.ADD);
@@ -163,7 +163,7 @@ private void jfields_RecordStoreHighScores()
                 }
             } catch (RecordStoreException e) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.ADD, e);
-            }
+            } }();
         }
     }
     
@@ -201,7 +201,7 @@ private void jfields_RecordStoreHighScores()
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "removeLowestHighScore", e);
         } catch (JException e) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "removeLowestHighScore", e);
-        } finally {
+        } finally { (){
             try {
                 if (recordStore !is null) {
                     PreLogUtil.put("Closing RecordStore", this, "removeLowestHighScore");
@@ -209,7 +209,7 @@ private void jfields_RecordStoreHighScores()
                 }
             } catch (RecordStoreException e) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "removeLowestHighScore", e);
-            }
+            } }();
         }
     }
     
@@ -259,7 +259,7 @@ private void jfields_RecordStoreHighScores()
             this.logUtil.put(this.commonStrings.UNKNOWN, this, this.commonStrings.LOAD, e);
         } catch (JException e) {
             this.logUtil.put(this.commonStrings.UNKNOWN, this, this.commonStrings.LOAD, e);
-        } finally {
+        } finally { (){
             try {
                 if (recordStore !is null) {
                     PreLogUtil.put("Closing RecordStore", this, this.commonStrings.LOAD);
@@ -267,7 +267,7 @@ private void jfields_RecordStoreHighScores()
                 }
             } catch (RecordStoreException e) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.LOAD, e);
-            }
+            } }();
         }
     }
     

@@ -128,7 +128,7 @@ this()
             gameConfigurationCentral.SPEED_CHALLENGE_LEVEL.setValue(gameConfiguration.getValue());
             int size = gameOptionsForm.size();
             for (int index = 0; index < size; index++) {
-                Item item = gameOptionsForm.get(index);
+                Item item = jcast!(Item)(gameOptionsForm.get(index));
                 if ((jcast!(GameConfigurationGauge)(item) !is null)) {
                     GameConfigurationGauge gauge = jcast!(GameConfigurationGauge)(item);
                     string name = item.getLabel();

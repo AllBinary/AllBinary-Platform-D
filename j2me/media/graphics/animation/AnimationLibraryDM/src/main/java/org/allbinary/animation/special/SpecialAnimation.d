@@ -36,7 +36,7 @@ static void jclinit()
     jclinitDone = true;
     jcell_NULL_SPECIAL_ANIMATION = new SpecialAnimation(new IndexedAnimationBehavior(1, 250));
 }
-    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "nextFrame")) alias nextFrame = org_allbinary_animation_IndexedAnimation.IndexedAnimation.nextFrame;
+    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "nextFrame") && __traits(getOverloads, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "nextFrame").length > 0) alias nextFrame = org_allbinary_animation_IndexedAnimation.IndexedAnimation.nextFrame;
     
 
     static SpecialAnimation getInstance()

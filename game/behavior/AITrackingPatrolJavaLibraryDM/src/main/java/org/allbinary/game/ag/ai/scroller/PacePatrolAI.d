@@ -58,8 +58,8 @@ class PacePatrolAI : org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI
     private BasicArrayList trackingList;
     private int firingDistance;
     bool isFollowLimitedByTerrain = false;
-    static if (__traits(hasMember, org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI, "processAI")) alias processAI = org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI.processAI;
-    static if (__traits(hasMember, org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI, "disable")) alias disable = org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI.disable;
+    static if (__traits(hasMember, org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI, "processAI") && __traits(getOverloads, org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI, "processAI").length > 0) alias processAI = org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI.processAI;
+    static if (__traits(hasMember, org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI, "disable") && __traits(getOverloads, org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI, "disable").length > 0) alias disable = org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI.disable;
     
 
     this(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput)

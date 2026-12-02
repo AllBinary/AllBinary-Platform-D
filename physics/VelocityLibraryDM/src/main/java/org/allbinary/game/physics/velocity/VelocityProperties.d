@@ -34,8 +34,8 @@ static void jclinit()
     jclinitDone = true;
     jcell_NULL_VELOCITY_PROPERTIES = new VelocityProperties(0, 0);
 }
-    static if (__traits(hasMember, org_allbinary_game_physics_velocity_BasicVelocityProperties.BasicVelocityProperties, "setVelocityi")) alias setVelocityi = org_allbinary_game_physics_velocity_BasicVelocityProperties.BasicVelocityProperties.setVelocityi;
-    static if (__traits(hasMember, org_allbinary_game_physics_velocity_BasicVelocityProperties.BasicVelocityProperties, "addVelocityi")) alias addVelocityi = org_allbinary_game_physics_velocity_BasicVelocityProperties.BasicVelocityProperties.addVelocityi;
+    static if (__traits(hasMember, org_allbinary_game_physics_velocity_BasicVelocityProperties.BasicVelocityProperties, "setVelocityi") && __traits(getOverloads, org_allbinary_game_physics_velocity_BasicVelocityProperties.BasicVelocityProperties, "setVelocityi").length > 0) alias setVelocityi = org_allbinary_game_physics_velocity_BasicVelocityProperties.BasicVelocityProperties.setVelocityi;
+    static if (__traits(hasMember, org_allbinary_game_physics_velocity_BasicVelocityProperties.BasicVelocityProperties, "addVelocityi") && __traits(getOverloads, org_allbinary_game_physics_velocity_BasicVelocityProperties.BasicVelocityProperties, "addVelocityi").length > 0) alias addVelocityi = org_allbinary_game_physics_velocity_BasicVelocityProperties.BasicVelocityProperties.addVelocityi;
     
 
     this(int maxForwardVelocity, int maxReverseVelocity)

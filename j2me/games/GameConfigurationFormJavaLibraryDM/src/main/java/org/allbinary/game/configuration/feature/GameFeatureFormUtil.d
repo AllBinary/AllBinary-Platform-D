@@ -125,7 +125,7 @@ this()
     {
         int size = form.size();
         for (int index = 0; index < size; index++) {
-            Item item = form.get(index);
+            Item item = jcast!(Item)(form.get(index));
             if ((jcast!(GameConfigurationGauge)(item) !is null)) {
                 GameConfigurationUtil.getInstance().setDefault(jcast!(GameConfigurationGauge)(item));
             } else if ((jcast!(ChoiceGroup)(item) !is null)) {

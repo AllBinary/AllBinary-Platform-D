@@ -48,7 +48,7 @@ class GamePerformanceInitUpdatePaintable : org_allbinary_graphics_paint_InitUpda
 private void jfields_GamePerformanceInitUpdatePaintable()
 {
     this.halfHeight = DisplayInfoSingleton.getInstance().getLastHalfHeight();
-    this.yArray = cast(int[])[this.halfHeight + 30, this.halfHeight + 30, this.halfHeight + 30 + 15, this.halfHeight + 30 + 15, this.halfHeight + 30 + 30, this.halfHeight + 30 + 30, this.halfHeight + 30 + 45, this.halfHeight + 30 + 45];
+    this.yArray = jtyped(cast(int[])[this.halfHeight + 30, this.halfHeight + 30, this.halfHeight + 30 + 15, this.halfHeight + 30 + 15, this.halfHeight + 30 + 30, this.halfHeight + 30 + 30, this.halfHeight + 30 + 45, this.halfHeight + 30 + 45]);
     this.myFontProcessor = new UpdateMyFontProcessor(this);
     this.baseRefreshHelperCharArray = jnewArray!(wchar[][])(0, 0);
     this.RED = BasicColorFactory.getInstance().RED.intValue();
@@ -58,9 +58,9 @@ this()
 {
     this.jfields_GamePerformanceInitUpdatePaintable();
 }
-    static if (__traits(hasMember, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "init_")) alias init_ = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable.init_;
-    static if (__traits(hasMember, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "update")) alias update = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable.update;
-    static if (__traits(hasMember, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "paint")) alias paint = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "init_") && __traits(getOverloads, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "init_").length > 0) alias init_ = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable.init_;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "update") && __traits(getOverloads, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "update").length > 0) alias update = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable.update;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "paint") && __traits(getOverloads, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "paint").length > 0) alias paint = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable.paint;
     
 
     void updateMeasurement(Graphics graphics)

@@ -64,9 +64,10 @@ private void jfields_MultipleScrollSelectionHorizontalForm()
     this.backgroundColor = BasicColorFactory.getInstance().TRANSPARENT_GREY.intValue();
     this.myFontProcessor = new UpdateMyFontProcessor(this);
 }
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "init_")) alias init_ = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.init_;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "getStartIndex")) alias getStartIndex = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.getStartIndex;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "paint")) alias paint = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "createForm") && __traits(getOverloads, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "createForm").length > 0) alias createForm = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.createForm;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "init_") && __traits(getOverloads, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "init_").length > 0) alias init_ = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.init_;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "getStartIndex") && __traits(getOverloads, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "getStartIndex").length > 0) alias getStartIndex = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.getStartIndex;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "paint") && __traits(getOverloads, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "paint").length > 0) alias paint = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.paint;
     
 
     static ScrollSelectionForm createForm(string title, ABCustomItem[] items, Rectangle rectangle, FormType formType, int border, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
@@ -153,7 +154,7 @@ private void jfields_MultipleScrollSelectionHorizontalForm()
             graphics.drawString(this.getTitle(), this.x, this.y - this.fontHeight, 0);
             ABCustomItem item;
             for (int index = start; index < size; index++) {
-                item = this.get(index);
+                item = jcast!(ABCustomItem)(this.get(index));
                 if (dx >= this.rectangle.getMaxX()) {
                     if (this.logged) {
                     } else {

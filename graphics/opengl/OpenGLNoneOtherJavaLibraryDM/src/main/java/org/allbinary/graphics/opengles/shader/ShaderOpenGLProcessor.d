@@ -9,7 +9,7 @@ class ShaderOpenGLProcessor : org_allbinary_graphics_opengles_OpenGLProcessor.Op
 {
     alias GL10 = javax_microedition_khronos_opengles_GL10.GL10;
     alias OpenGLProcessor = org_allbinary_graphics_opengles_OpenGLProcessor.OpenGLProcessor;
-    static if (__traits(hasMember, org_allbinary_graphics_opengles_OpenGLProcessor.OpenGLProcessor, "process")) alias process = org_allbinary_graphics_opengles_OpenGLProcessor.OpenGLProcessor.process;
+    static if (__traits(hasMember, org_allbinary_graphics_opengles_OpenGLProcessor.OpenGLProcessor, "process") && __traits(getOverloads, org_allbinary_graphics_opengles_OpenGLProcessor.OpenGLProcessor, "process").length > 0) alias process = org_allbinary_graphics_opengles_OpenGLProcessor.OpenGLProcessor.process;
     
 
     this()

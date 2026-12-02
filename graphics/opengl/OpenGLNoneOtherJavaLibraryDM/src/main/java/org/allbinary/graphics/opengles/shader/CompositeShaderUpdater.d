@@ -47,7 +47,8 @@ private void jfields_CompositeShaderUpdater()
 {
     this.commonSeps = CommonSeps.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_graphics_opengles_shader_ShaderUpdater.ShaderUpdater, "onSurfaceCreated")) alias onSurfaceCreated = org_allbinary_graphics_opengles_shader_ShaderUpdater.ShaderUpdater.onSurfaceCreated;
+    static if (__traits(hasMember, org_allbinary_graphics_opengles_shader_ShaderUpdater.ShaderUpdater, "getInstance") && __traits(getOverloads, org_allbinary_graphics_opengles_shader_ShaderUpdater.ShaderUpdater, "getInstance").length > 0) alias getInstance = org_allbinary_graphics_opengles_shader_ShaderUpdater.ShaderUpdater.getInstance;
+    static if (__traits(hasMember, org_allbinary_graphics_opengles_shader_ShaderUpdater.ShaderUpdater, "onSurfaceCreated") && __traits(getOverloads, org_allbinary_graphics_opengles_shader_ShaderUpdater.ShaderUpdater, "onSurfaceCreated").length > 0) alias onSurfaceCreated = org_allbinary_graphics_opengles_shader_ShaderUpdater.ShaderUpdater.onSurfaceCreated;
     
 
     static CompositeShaderUpdater getInstance()

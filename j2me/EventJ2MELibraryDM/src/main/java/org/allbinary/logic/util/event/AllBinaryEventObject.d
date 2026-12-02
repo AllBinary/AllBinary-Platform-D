@@ -41,7 +41,7 @@ static void jclinit()
 
     JObject getSource()
     {
-        return this.source;
+        return jboxAny(this.source);
     }
     
 

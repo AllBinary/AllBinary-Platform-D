@@ -29,7 +29,7 @@ class SingleLayerLayerProcessor : org_allbinary_layer_LayerProcessor.LayerProces
     alias LayerManager = org_allbinary_layer_LayerManager.LayerManager;
     alias AllBinaryLayer = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer;
     alias AllBinaryLayerManager = org_allbinary_layer_AllBinaryLayerManager.AllBinaryLayerManager;
-    static if (__traits(hasMember, org_allbinary_layer_LayerProcessor.LayerProcessor, "process")) alias process = org_allbinary_layer_LayerProcessor.LayerProcessor.process;
+    static if (__traits(hasMember, org_allbinary_layer_LayerProcessor.LayerProcessor, "process") && __traits(getOverloads, org_allbinary_layer_LayerProcessor.LayerProcessor, "process").length > 0) alias process = org_allbinary_layer_LayerProcessor.LayerProcessor.process;
     
 
     this()

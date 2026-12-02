@@ -39,9 +39,9 @@ class SequenceAI : org_allbinary_game_ag_ai_ArrayAI.ArrayAI
     alias StringUtil = org_allbinary_logic_string_StringUtil.StringUtil;
     private int index;
     enum string SEQUENCE_AI = "Sequence AI";
-    static if (__traits(hasMember, org_allbinary_game_ag_ai_ArrayAI.ArrayAI, "processAI")) alias processAI = org_allbinary_game_ag_ai_ArrayAI.ArrayAI.processAI;
-    static if (__traits(hasMember, org_allbinary_game_ag_ai_ArrayAI.ArrayAI, "getName")) alias getName = org_allbinary_game_ag_ai_ArrayAI.ArrayAI.getName;
-    static if (__traits(hasMember, org_allbinary_game_ag_ai_ArrayAI.ArrayAI, "toString")) alias toString = org_allbinary_game_ag_ai_ArrayAI.ArrayAI.toString;
+    static if (__traits(hasMember, org_allbinary_game_ag_ai_ArrayAI.ArrayAI, "processAI") && __traits(getOverloads, org_allbinary_game_ag_ai_ArrayAI.ArrayAI, "processAI").length > 0) alias processAI = org_allbinary_game_ag_ai_ArrayAI.ArrayAI.processAI;
+    static if (__traits(hasMember, org_allbinary_game_ag_ai_ArrayAI.ArrayAI, "getName") && __traits(getOverloads, org_allbinary_game_ag_ai_ArrayAI.ArrayAI, "getName").length > 0) alias getName = org_allbinary_game_ag_ai_ArrayAI.ArrayAI.getName;
+    static if (__traits(hasMember, org_allbinary_game_ag_ai_ArrayAI.ArrayAI, "toString") && __traits(getOverloads, org_allbinary_game_ag_ai_ArrayAI.ArrayAI, "toString").length > 0) alias toString = org_allbinary_game_ag_ai_ArrayAI.ArrayAI.toString;
     
 
     this(ArtificialIntelligenceInterface[] artificialIntelligenceInterfaceArray, AllBinaryLayer ownerLayerInterface, GameInput gameInput)

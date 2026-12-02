@@ -51,7 +51,7 @@ private void jfields_PaintableForm()
     this.rectangle = RectangleFactory.SINGLETON;
     this.formType = FormTypeFactory.getInstance().NULL_FORM_TYPE;
 }
-    static if (__traits(hasMember, org_allbinary_graphics_form_ABCustomForm.ABCustomForm, "getWidth")) alias getWidth = org_allbinary_graphics_form_ABCustomForm.ABCustomForm.getWidth;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ABCustomForm.ABCustomForm, "getWidth") && __traits(getOverloads, org_allbinary_graphics_form_ABCustomForm.ABCustomForm, "getWidth").length > 0) alias getWidth = org_allbinary_graphics_form_ABCustomForm.ABCustomForm.getWidth;
     
 
     static PaintableForm getNullPaintableForm()

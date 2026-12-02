@@ -50,7 +50,7 @@ private void jfields_StraightMultiProjectileWeaponPart()
 {
     this.noDecimalTrigTable = NoDecimalTrigTable.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_game_part_weapon_BasicWeaponPart.BasicWeaponPart, "processScore")) alias processScore = org_allbinary_game_part_weapon_BasicWeaponPart.BasicWeaponPart.processScore;
+    static if (__traits(hasMember, org_allbinary_game_part_weapon_BasicWeaponPart.BasicWeaponPart, "processScore") && __traits(getOverloads, org_allbinary_game_part_weapon_BasicWeaponPart.BasicWeaponPart, "processScore").length > 0) alias processScore = org_allbinary_game_part_weapon_BasicWeaponPart.BasicWeaponPart.processScore;
     
 
     static StraightMultiProjectileWeaponPart createStraightMultiProjectileWeaponPart(Animation animationInterface, WeaponLayerCircularPool weaponLayerCircularStaticPool)

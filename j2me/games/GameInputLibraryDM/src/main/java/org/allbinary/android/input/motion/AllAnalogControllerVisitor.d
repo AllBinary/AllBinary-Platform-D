@@ -31,7 +31,7 @@ class AllAnalogControllerVisitor : org_allbinary_android_input_motion_AnalogCont
     alias BasicArrayList = org_allbinary_util_BasicArrayList.BasicArrayList;
     alias AnalogControllerVisitor = org_allbinary_android_input_motion_AnalogControllerVisitor.AnalogControllerVisitor;
     alias AnalogLocationInputProcessor = org_allbinary_android_input_motion_AnalogLocationInputProcessor.AnalogLocationInputProcessor;
-    static if (__traits(hasMember, org_allbinary_android_input_motion_AnalogControllerVisitor.AnalogControllerVisitor, "process")) alias process = org_allbinary_android_input_motion_AnalogControllerVisitor.AnalogControllerVisitor.process;
+    static if (__traits(hasMember, org_allbinary_android_input_motion_AnalogControllerVisitor.AnalogControllerVisitor, "process") && __traits(getOverloads, org_allbinary_android_input_motion_AnalogControllerVisitor.AnalogControllerVisitor, "process").length > 0) alias process = org_allbinary_android_input_motion_AnalogControllerVisitor.AnalogControllerVisitor.process;
     
 
     override void process(AllBinaryLayerManager allbinaryLayerManager, AnalogLocationInputProcessor analogLocationInputProcessor)

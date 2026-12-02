@@ -13,8 +13,8 @@ class ARectangleFilledAnimation : org_allbinary_animation_vector_RectangleFilled
     alias RectangleFilledAnimation = org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation;
     int x;
     int y;
-    static if (__traits(hasMember, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "nextFrame")) alias nextFrame = org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation.nextFrame;
-    static if (__traits(hasMember, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "paintXY")) alias paintXY = org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "nextFrame") && __traits(getOverloads, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "nextFrame").length > 0) alias nextFrame = org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation.nextFrame;
+    static if (__traits(hasMember, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation.paintXY;
     
 
     this()

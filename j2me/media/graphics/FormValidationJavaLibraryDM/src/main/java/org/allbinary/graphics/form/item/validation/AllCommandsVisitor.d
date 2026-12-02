@@ -23,7 +23,7 @@ class AllCommandsVisitor : org_allbinary_logic_util_visitor_Visitor.Visitor
 {
     alias BooleanFactory = org_allbinary_logic_java_bool_BooleanFactory.BooleanFactory;
     alias Visitor = org_allbinary_logic_util_visitor_Visitor.Visitor;
-    static if (__traits(hasMember, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit")) alias visit = org_allbinary_logic_util_visitor_Visitor.Visitor.visit;
+    static if (__traits(hasMember, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit") && __traits(getOverloads, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit").length > 0) alias visit = org_allbinary_logic_util_visitor_Visitor.Visitor.visit;
     
 
     this()
@@ -33,7 +33,7 @@ class AllCommandsVisitor : org_allbinary_logic_util_visitor_Visitor.Visitor
 
     override JObject visit(JObject anyType)
     {
-        return BooleanFactory.getInstance().TRUE;
+        return jboxAny(BooleanFactory.getInstance().TRUE);
     }
 }
 

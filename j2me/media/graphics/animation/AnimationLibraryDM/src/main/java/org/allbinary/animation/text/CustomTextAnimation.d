@@ -48,12 +48,12 @@ private void jfields_CustomTextAnimation()
     this.fontDebugFactory = FontDebugFactory.getInstance();
     this.lastText = StringUtil.getInstance().INIT_STRING;
 }
-    static if (__traits(hasMember, org_allbinary_animation_text_TextAnimation.TextAnimation, "paintXY")) alias paintXY = org_allbinary_animation_text_TextAnimation.TextAnimation.paintXY;
-    static if (__traits(hasMember, org_allbinary_animation_text_TextAnimation.TextAnimation, "setScale")) alias setScale = org_allbinary_animation_text_TextAnimation.TextAnimation.setScale;
-    static if (__traits(hasMember, org_allbinary_animation_text_TextAnimation.TextAnimation, "setTextWithOnMeasure")) alias setTextWithOnMeasure = org_allbinary_animation_text_TextAnimation.TextAnimation.setTextWithOnMeasure;
-    static if (__traits(hasMember, org_allbinary_animation_text_TextAnimation.TextAnimation, "setText")) alias setText = org_allbinary_animation_text_TextAnimation.TextAnimation.setText;
-    static if (__traits(hasMember, org_allbinary_animation_text_TextAnimation.TextAnimation, "getWidth")) alias getWidth = org_allbinary_animation_text_TextAnimation.TextAnimation.getWidth;
-    static if (__traits(hasMember, org_allbinary_animation_text_TextAnimation.TextAnimation, "getFontHeight")) alias getFontHeight = org_allbinary_animation_text_TextAnimation.TextAnimation.getFontHeight;
+    static if (__traits(hasMember, org_allbinary_animation_text_TextAnimation.TextAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_text_TextAnimation.TextAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_text_TextAnimation.TextAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_text_TextAnimation.TextAnimation, "setScale") && __traits(getOverloads, org_allbinary_animation_text_TextAnimation.TextAnimation, "setScale").length > 0) alias setScale = org_allbinary_animation_text_TextAnimation.TextAnimation.setScale;
+    static if (__traits(hasMember, org_allbinary_animation_text_TextAnimation.TextAnimation, "setTextWithOnMeasure") && __traits(getOverloads, org_allbinary_animation_text_TextAnimation.TextAnimation, "setTextWithOnMeasure").length > 0) alias setTextWithOnMeasure = org_allbinary_animation_text_TextAnimation.TextAnimation.setTextWithOnMeasure;
+    static if (__traits(hasMember, org_allbinary_animation_text_TextAnimation.TextAnimation, "setText") && __traits(getOverloads, org_allbinary_animation_text_TextAnimation.TextAnimation, "setText").length > 0) alias setText = org_allbinary_animation_text_TextAnimation.TextAnimation.setText;
+    static if (__traits(hasMember, org_allbinary_animation_text_TextAnimation.TextAnimation, "getWidth") && __traits(getOverloads, org_allbinary_animation_text_TextAnimation.TextAnimation, "getWidth").length > 0) alias getWidth = org_allbinary_animation_text_TextAnimation.TextAnimation.getWidth;
+    static if (__traits(hasMember, org_allbinary_animation_text_TextAnimation.TextAnimation, "getFontHeight") && __traits(getOverloads, org_allbinary_animation_text_TextAnimation.TextAnimation, "getFontHeight").length > 0) alias getFontHeight = org_allbinary_animation_text_TextAnimation.TextAnimation.getFontHeight;
     
 
     this(string text, int fontSize, AnimationBehavior animationBehavior)

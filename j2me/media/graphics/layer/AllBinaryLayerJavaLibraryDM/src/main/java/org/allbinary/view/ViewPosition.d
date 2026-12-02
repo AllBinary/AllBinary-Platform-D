@@ -30,13 +30,13 @@ private void jfields_ViewPosition()
 {
     this.allbinaryLayer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
 }
-    static if (__traits(hasMember, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getX")) alias getX = org_allbinary_view_ViewPositionBase.ViewPositionBase.getX;
-    static if (__traits(hasMember, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getY")) alias getY = org_allbinary_view_ViewPositionBase.ViewPositionBase.getY;
-    static if (__traits(hasMember, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getZ")) alias getZ = org_allbinary_view_ViewPositionBase.ViewPositionBase.getZ;
-    static if (__traits(hasMember, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getX2")) alias getX2 = org_allbinary_view_ViewPositionBase.ViewPositionBase.getX2;
-    static if (__traits(hasMember, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getY2")) alias getY2 = org_allbinary_view_ViewPositionBase.ViewPositionBase.getY2;
-    static if (__traits(hasMember, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getZ2")) alias getZ2 = org_allbinary_view_ViewPositionBase.ViewPositionBase.getZ2;
-    static if (__traits(hasMember, org_allbinary_view_ViewPositionBase.ViewPositionBase, "setAllbinaryLayer")) alias setAllbinaryLayer = org_allbinary_view_ViewPositionBase.ViewPositionBase.setAllbinaryLayer;
+    static if (__traits(hasMember, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getX") && __traits(getOverloads, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getX").length > 0) alias getX = org_allbinary_view_ViewPositionBase.ViewPositionBase.getX;
+    static if (__traits(hasMember, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getY") && __traits(getOverloads, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getY").length > 0) alias getY = org_allbinary_view_ViewPositionBase.ViewPositionBase.getY;
+    static if (__traits(hasMember, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getZ") && __traits(getOverloads, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getZ").length > 0) alias getZ = org_allbinary_view_ViewPositionBase.ViewPositionBase.getZ;
+    static if (__traits(hasMember, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getX2") && __traits(getOverloads, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getX2").length > 0) alias getX2 = org_allbinary_view_ViewPositionBase.ViewPositionBase.getX2;
+    static if (__traits(hasMember, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getY2") && __traits(getOverloads, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getY2").length > 0) alias getY2 = org_allbinary_view_ViewPositionBase.ViewPositionBase.getY2;
+    static if (__traits(hasMember, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getZ2") && __traits(getOverloads, org_allbinary_view_ViewPositionBase.ViewPositionBase, "getZ2").length > 0) alias getZ2 = org_allbinary_view_ViewPositionBase.ViewPositionBase.getZ2;
+    static if (__traits(hasMember, org_allbinary_view_ViewPositionBase.ViewPositionBase, "setAllbinaryLayer") && __traits(getOverloads, org_allbinary_view_ViewPositionBase.ViewPositionBase, "setAllbinaryLayer").length > 0) alias setAllbinaryLayer = org_allbinary_view_ViewPositionBase.ViewPositionBase.setAllbinaryLayer;
     
 
     static ViewPosition getInstanceD()

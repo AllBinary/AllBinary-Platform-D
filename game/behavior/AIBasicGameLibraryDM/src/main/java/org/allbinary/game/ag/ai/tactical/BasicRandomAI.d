@@ -46,10 +46,10 @@ class BasicRandomAI : org_allbinary_game_ai_BasicAI.BasicAI
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_BasicRandomAI()
 {
-    this.keyArray = cast(int[])[Canvas.UP, Canvas.DOWN, Canvas.LEFT, Canvas.RIGHT, Canvas.KEY_NUM1, Canvas.KEY_NUM7, Canvas.KEY_NUM9];
+    this.keyArray = jtyped(cast(int[])[Canvas.UP, Canvas.DOWN, Canvas.LEFT, Canvas.RIGHT, Canvas.KEY_NUM1, Canvas.KEY_NUM7, Canvas.KEY_NUM9]);
     this.myRandomFactory = MyRandomFactory.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "processAI")) alias processAI = org_allbinary_game_ai_BasicAI.BasicAI.processAI;
+    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "processAI") && __traits(getOverloads, org_allbinary_game_ai_BasicAI.BasicAI, "processAI").length > 0) alias processAI = org_allbinary_game_ai_BasicAI.BasicAI.processAI;
     
 
     this(AllBinaryLayer ownerLayerInterface, GameInput gameInput, InputProbability inputProbability, Visitor visitor)

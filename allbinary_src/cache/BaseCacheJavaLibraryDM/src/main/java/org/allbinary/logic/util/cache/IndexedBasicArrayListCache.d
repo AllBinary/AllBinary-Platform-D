@@ -66,7 +66,7 @@ private void jfields_IndexedBasicArrayListCache()
 
     JObject getAt(int index)
     {
-        return this.list.objectArray[index];
+        return jboxAny(this.list.objectArray[index]);
     }
     
 

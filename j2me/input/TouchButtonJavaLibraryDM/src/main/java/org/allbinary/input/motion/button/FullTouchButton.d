@@ -37,7 +37,8 @@ class FullTouchButton : org_allbinary_input_motion_button_TouchButton.TouchButto
     alias TouchButton = org_allbinary_input_motion_button_TouchButton.TouchButton;
     alias TouchButtonInput = org_allbinary_input_motion_button_TouchButtonInput.TouchButtonInput;
     alias TouchButtonResource = org_allbinary_input_motion_button_TouchButtonResource.TouchButtonResource;
-    static if (__traits(hasMember, org_allbinary_input_motion_button_TouchButton.TouchButton, "updateRectangle")) alias updateRectangle = org_allbinary_input_motion_button_TouchButton.TouchButton.updateRectangle;
+    static if (__traits(hasMember, org_allbinary_input_motion_button_TouchButton.TouchButton, "createButton") && __traits(getOverloads, org_allbinary_input_motion_button_TouchButton.TouchButton, "createButton").length > 0) alias createButton = org_allbinary_input_motion_button_TouchButton.TouchButton.createButton;
+    static if (__traits(hasMember, org_allbinary_input_motion_button_TouchButton.TouchButton, "updateRectangle") && __traits(getOverloads, org_allbinary_input_motion_button_TouchButton.TouchButton, "updateRectangle").length > 0) alias updateRectangle = org_allbinary_input_motion_button_TouchButton.TouchButton.updateRectangle;
     
 
     static FullTouchButton createButton(TouchButtonInput touchButtonInput, TouchButtonResource touchButtonResource, Rectangle rawRectangle, CellPosition cellPosition, int xBorder, int yBorder)

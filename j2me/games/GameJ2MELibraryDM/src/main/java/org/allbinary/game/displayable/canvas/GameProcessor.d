@@ -24,7 +24,7 @@ class GameProcessor : org_allbinary_canvas_Processor.Processor
     alias Processor = org_allbinary_canvas_Processor.Processor;
     alias AllBinaryGameCanvas = org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas;
     private AllBinaryGameCanvas gameCanvas;
-    static if (__traits(hasMember, org_allbinary_canvas_Processor.Processor, "process")) alias process = org_allbinary_canvas_Processor.Processor.process;
+    static if (__traits(hasMember, org_allbinary_canvas_Processor.Processor, "process") && __traits(getOverloads, org_allbinary_canvas_Processor.Processor, "process").length > 0) alias process = org_allbinary_canvas_Processor.Processor.process;
     
 
     this(AllBinaryGameCanvas gameCanvas)

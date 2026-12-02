@@ -19,6 +19,7 @@ import jall;
 
 class ABCharacter : JObjectBase
 {
+    static if (__traits(hasMember, JObjectBase, "toString") && __traits(getOverloads, JObjectBase, "toString").length > 0) alias toString = JObjectBase.toString;
     
 
     static string toString(wchar ch)

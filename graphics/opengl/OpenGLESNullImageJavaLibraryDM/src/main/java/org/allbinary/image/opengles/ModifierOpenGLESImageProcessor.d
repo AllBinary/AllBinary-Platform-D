@@ -30,6 +30,7 @@ static void jclinit()
     jclinitDone = true;
     jcell_instanceC = new ModifierOpenGLESImageProcessor();
 }
+    static if (__traits(hasMember, org_allbinary_image_opengles_OpenGLESImageProcessor.OpenGLESImageProcessor, "getInstance") && __traits(getOverloads, org_allbinary_image_opengles_OpenGLESImageProcessor.OpenGLESImageProcessor, "getInstance").length > 0) alias getInstance = org_allbinary_image_opengles_OpenGLESImageProcessor.OpenGLESImageProcessor.getInstance;
     
 
     static ModifierOpenGLESImageProcessor getInstance()

@@ -75,8 +75,8 @@ private void jfields_FormInputProcessor()
     this.inputFactory = InputFactory.getInstance();
     this.platformKeyFactory = PlatformKeyFactory.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_game_input_InputProcessor.InputProcessor, "keyPressedByDevice")) alias keyPressedByDevice = org_allbinary_game_input_InputProcessor.InputProcessor.keyPressedByDevice;
-    static if (__traits(hasMember, org_allbinary_game_input_InputProcessor.InputProcessor, "keyReleasedByDevice")) alias keyReleasedByDevice = org_allbinary_game_input_InputProcessor.InputProcessor.keyReleasedByDevice;
+    static if (__traits(hasMember, org_allbinary_game_input_InputProcessor.InputProcessor, "keyPressedByDevice") && __traits(getOverloads, org_allbinary_game_input_InputProcessor.InputProcessor, "keyPressedByDevice").length > 0) alias keyPressedByDevice = org_allbinary_game_input_InputProcessor.InputProcessor.keyPressedByDevice;
+    static if (__traits(hasMember, org_allbinary_game_input_InputProcessor.InputProcessor, "keyReleasedByDevice") && __traits(getOverloads, org_allbinary_game_input_InputProcessor.InputProcessor, "keyReleasedByDevice").length > 0) alias keyReleasedByDevice = org_allbinary_game_input_InputProcessor.InputProcessor.keyReleasedByDevice;
     
 
     this(AllBinaryGameCanvas allBinaryGameCanvas)

@@ -25,7 +25,7 @@ class RectangleLayerBounds : org_allbinary_bounds_LayerBounds.LayerBounds
     alias Rectangle = org_allbinary_graphics_Rectangle.Rectangle;
     alias LayerBounds = org_allbinary_bounds_LayerBounds.LayerBounds;
     alias BoundsVisitorInterface = org_allbinary_bounds_BoundsVisitorInterface.BoundsVisitorInterface;
-    static if (__traits(hasMember, org_allbinary_bounds_LayerBounds.LayerBounds, "visit")) alias visit = org_allbinary_bounds_LayerBounds.LayerBounds.visit;
+    static if (__traits(hasMember, org_allbinary_bounds_LayerBounds.LayerBounds, "visit") && __traits(getOverloads, org_allbinary_bounds_LayerBounds.LayerBounds, "visit").length > 0) alias visit = org_allbinary_bounds_LayerBounds.LayerBounds.visit;
     
 
     this(Rectangle rectangle)

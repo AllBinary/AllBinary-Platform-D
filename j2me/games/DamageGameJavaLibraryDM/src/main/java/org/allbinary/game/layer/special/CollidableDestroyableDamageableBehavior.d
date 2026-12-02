@@ -38,10 +38,10 @@ private void jfields_CollidableDestroyableDamageableBehavior()
 {
     this.damageUtil = DamageUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "isCollision")) alias isCollision = org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior.isCollision;
-    static if (__traits(hasMember, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "collide")) alias collide = org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior.collide;
-    static if (__traits(hasMember, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "isCollisionInterface")) alias isCollisionInterface = org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior.isCollisionInterface;
-    static if (__traits(hasMember, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "collideInterface")) alias collideInterface = org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior.collideInterface;
+    static if (__traits(hasMember, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "isCollision") && __traits(getOverloads, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "isCollision").length > 0) alias isCollision = org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior.isCollision;
+    static if (__traits(hasMember, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "collide") && __traits(getOverloads, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "collide").length > 0) alias collide = org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior.collide;
+    static if (__traits(hasMember, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "isCollisionInterface") && __traits(getOverloads, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "isCollisionInterface").length > 0) alias isCollisionInterface = org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior.isCollisionInterface;
+    static if (__traits(hasMember, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "collideInterface") && __traits(getOverloads, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "collideInterface").length > 0) alias collideInterface = org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior.collideInterface;
     
 
     this(bool collidable)

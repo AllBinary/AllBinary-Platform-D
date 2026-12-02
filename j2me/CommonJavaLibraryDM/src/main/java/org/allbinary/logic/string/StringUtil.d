@@ -39,11 +39,11 @@ static void jclinit()
 private void jfields_StringUtil()
 {
     this.INIT_STRING = JString.newString("");
-    this.ONE_EMPTY_STRING_ARRAY = cast(string[])[this.EMPTY_STRING];
+    this.ONE_EMPTY_STRING_ARRAY = jtyped(cast(string[])[this.EMPTY_STRING]);
     this.ONE_EMPTY_STRING_ARRAY_OF_ARRAYS = new string[][](0, 0);
     this.stringArray = new string[](0);
 }
-    static if (__traits(hasMember, JObjectBase, "toString")) alias toString = JObjectBase.toString;
+    static if (__traits(hasMember, JObjectBase, "toString") && __traits(getOverloads, JObjectBase, "toString").length > 0) alias toString = JObjectBase.toString;
     
 
     static StringUtil getInstance()

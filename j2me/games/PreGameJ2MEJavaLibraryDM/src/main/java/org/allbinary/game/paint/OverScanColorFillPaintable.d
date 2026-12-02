@@ -25,7 +25,7 @@ class OverScanColorFillPaintable : org_allbinary_game_paint_ColorFillPaintable.C
     alias Graphics = javax_microedition_lcdui_Graphics.Graphics;
     alias BasicColor = org_allbinary_graphics_color_BasicColor.BasicColor;
     alias ColorFillPaintable = org_allbinary_game_paint_ColorFillPaintable.ColorFillPaintable;
-    static if (__traits(hasMember, org_allbinary_game_paint_ColorFillPaintable.ColorFillPaintable, "paint")) alias paint = org_allbinary_game_paint_ColorFillPaintable.ColorFillPaintable.paint;
+    static if (__traits(hasMember, org_allbinary_game_paint_ColorFillPaintable.ColorFillPaintable, "paint") && __traits(getOverloads, org_allbinary_game_paint_ColorFillPaintable.ColorFillPaintable, "paint").length > 0) alias paint = org_allbinary_game_paint_ColorFillPaintable.ColorFillPaintable.paint;
     
 
     this(BasicColor basicColor)

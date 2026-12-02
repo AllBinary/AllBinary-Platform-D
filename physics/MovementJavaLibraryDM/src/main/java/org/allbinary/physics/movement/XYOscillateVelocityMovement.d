@@ -31,7 +31,7 @@ class XYOscillateVelocityMovement : org_allbinary_physics_movement_BasicConstant
     private int oscillateMax;
     private int oscillate;
     private bool oscillatePositive;
-    static if (__traits(hasMember, org_allbinary_physics_movement_BasicConstantVelocityMovement.BasicConstantVelocityMovement, "process")) alias process = org_allbinary_physics_movement_BasicConstantVelocityMovement.BasicConstantVelocityMovement.process;
+    static if (__traits(hasMember, org_allbinary_physics_movement_BasicConstantVelocityMovement.BasicConstantVelocityMovement, "process") && __traits(getOverloads, org_allbinary_physics_movement_BasicConstantVelocityMovement.BasicConstantVelocityMovement, "process").length > 0) alias process = org_allbinary_physics_movement_BasicConstantVelocityMovement.BasicConstantVelocityMovement.process;
     
 
     this(BasicDecimal speedBasicDecimal, int oscillateMin, int oscillateMax)

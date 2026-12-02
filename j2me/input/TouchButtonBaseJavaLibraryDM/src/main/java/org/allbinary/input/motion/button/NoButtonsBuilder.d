@@ -39,7 +39,7 @@ this()
 {
     this.jfields_NoButtonsBuilder();
 }
-    static if (__traits(hasMember, org_allbinary_input_motion_button_BaseTouchInput.BaseTouchInput, "getList")) alias getList = org_allbinary_input_motion_button_BaseTouchInput.BaseTouchInput.getList;
+    static if (__traits(hasMember, org_allbinary_input_motion_button_BaseTouchInput.BaseTouchInput, "getList") && __traits(getOverloads, org_allbinary_input_motion_button_BaseTouchInput.BaseTouchInput, "getList").length > 0) alias getList = org_allbinary_input_motion_button_BaseTouchInput.BaseTouchInput.getList;
     
 
     override BasicArrayList getList()

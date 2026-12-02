@@ -50,10 +50,10 @@ private void jfields_BasicGroupFactory()
     this.ENEMY = new Group("Bad Guys", cast(short) (1));
     this.ENEMY_ON_LEVEL = new Group("Bad Guys on Level", cast(short) (2));
     this.NONE = new Group("Not On A Team", cast(short) (3));
-    this.GOOD_ARRAY = cast(Group[])[this.GOOD];
-    this.ENEMY_ARRAY = cast(Group[])[this.ENEMY];
-    this.ENEMY_ON_LEVEL_ARRAY = cast(Group[])[this.ENEMY, this.ENEMY_ON_LEVEL];
-    this.NONE_ARRAY = cast(Group[])[this.NONE];
+    this.GOOD_ARRAY = jtyped(cast(Group[])[this.GOOD]);
+    this.ENEMY_ARRAY = jtyped(cast(Group[])[this.ENEMY]);
+    this.ENEMY_ON_LEVEL_ARRAY = jtyped(cast(Group[])[this.ENEMY, this.ENEMY_ON_LEVEL]);
+    this.NONE_ARRAY = jtyped(cast(Group[])[this.NONE]);
 }
 
 this()

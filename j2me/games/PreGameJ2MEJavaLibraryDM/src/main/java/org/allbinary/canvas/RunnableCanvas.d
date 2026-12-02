@@ -91,7 +91,7 @@ private void jfields_RunnableCanvas()
     this.commonLabels = CommonLabels.getInstance();
     this.threadObjectUtil = ThreadObjectUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "showNotify")) alias showNotify = org_allbinary_graphics_displayable_MyCanvas.MyCanvas.showNotify;
+    static if (__traits(hasMember, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "showNotify") && __traits(getOverloads, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "showNotify").length > 0) alias showNotify = org_allbinary_graphics_displayable_MyCanvas.MyCanvas.showNotify;
     
 
     this(CommandListener commandListener, BasicArrayList childNameList, bool hasParam)

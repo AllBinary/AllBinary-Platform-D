@@ -35,9 +35,9 @@ class PCGameInputMapping : org_allbinary_game_input_mapping_PersistentInputMappi
     alias AbeClientInformationInterface = org_allbinary_logic_system_security_licensing_AbeClientInformationInterface.AbeClientInformationInterface;
     alias PCKeyFactory = org_allbinary_game_input_PCKeyFactory.PCKeyFactory;
     alias Input = org_allbinary_game_input_Input.Input;
-    static if (__traits(hasMember, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "init_")) alias init_ = org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping.init_;
-    static if (__traits(hasMember, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "isDelete")) alias isDelete = org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping.isDelete;
-    static if (__traits(hasMember, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "isSystemInput")) alias isSystemInput = org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping.isSystemInput;
+    static if (__traits(hasMember, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "init_") && __traits(getOverloads, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "init_").length > 0) alias init_ = org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping.init_;
+    static if (__traits(hasMember, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "isDelete") && __traits(getOverloads, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "isDelete").length > 0) alias isDelete = org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping.isDelete;
+    static if (__traits(hasMember, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "isSystemInput") && __traits(getOverloads, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "isSystemInput").length > 0) alias isSystemInput = org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping.isSystemInput;
     
 
     this()

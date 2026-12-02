@@ -36,9 +36,9 @@ class LivesHudWidget : org_allbinary_game_graphics_hud_BasicHud.BasicHud, org_al
     private Life lifeInterface;
     private int[] xArray;
     private Animation animationInterface;
-    static if (__traits(hasMember, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "updateMeasurement")) alias updateMeasurement = org_allbinary_game_graphics_hud_BasicHud.BasicHud.updateMeasurement;
-    static if (__traits(hasMember, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "onDisplayChangeEvent")) alias onDisplayChangeEvent = org_allbinary_game_graphics_hud_BasicHud.BasicHud.onDisplayChangeEvent;
-    static if (__traits(hasMember, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "setX")) alias setX = org_allbinary_game_graphics_hud_BasicHud.BasicHud.setX;
+    static if (__traits(hasMember, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "updateMeasurement") && __traits(getOverloads, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "updateMeasurement").length > 0) alias updateMeasurement = org_allbinary_game_graphics_hud_BasicHud.BasicHud.updateMeasurement;
+    static if (__traits(hasMember, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "onDisplayChangeEvent") && __traits(getOverloads, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "onDisplayChangeEvent").length > 0) alias onDisplayChangeEvent = org_allbinary_game_graphics_hud_BasicHud.BasicHud.onDisplayChangeEvent;
+    static if (__traits(hasMember, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "setX") && __traits(getOverloads, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "setX").length > 0) alias setX = org_allbinary_game_graphics_hud_BasicHud.BasicHud.setX;
     
 
     this(Animation animationInterface, Life lifeInterface, int location, int direction)

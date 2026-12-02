@@ -32,7 +32,8 @@ static void jclinit()
     jclinitDone = true;
     jcell_instanceR = new SWTRunnableProcessor();
 }
-    static if (__traits(hasMember, org_allbinary_emulator_swt_SWTProcessor.SWTProcessor, "process")) alias process = org_allbinary_emulator_swt_SWTProcessor.SWTProcessor.process;
+    static if (__traits(hasMember, org_allbinary_emulator_swt_SWTProcessor.SWTProcessor, "getInstance") && __traits(getOverloads, org_allbinary_emulator_swt_SWTProcessor.SWTProcessor, "getInstance").length > 0) alias getInstance = org_allbinary_emulator_swt_SWTProcessor.SWTProcessor.getInstance;
+    static if (__traits(hasMember, org_allbinary_emulator_swt_SWTProcessor.SWTProcessor, "process") && __traits(getOverloads, org_allbinary_emulator_swt_SWTProcessor.SWTProcessor, "process").length > 0) alias process = org_allbinary_emulator_swt_SWTProcessor.SWTProcessor.process;
     
 
     static SWTRunnableProcessor getInstance()

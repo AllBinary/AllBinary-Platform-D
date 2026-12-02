@@ -65,14 +65,14 @@ static void jclinit()
 private void jfields_InputToGameKeyMapping()
 {
     this.gameKeyFactory = GameKeyFactory.getInstance();
-    this.mappedGameKeys = cast(GameKey[])[this.gameKeyFactory.UP, this.gameKeyFactory.DOWN, this.gameKeyFactory.LEFT, this.gameKeyFactory.RIGHT];
+    this.mappedGameKeys = jtyped(cast(GameKey[])[this.gameKeyFactory.UP, this.gameKeyFactory.DOWN, this.gameKeyFactory.LEFT, this.gameKeyFactory.RIGHT]);
     this.platformToGameKeyMapping = new GameKey[](InputFactory.getInstance().MAX);
     this.negativePlatformToGameKeyMapping = new GameKey[](0);
 }
-    static if (__traits(hasMember, org_allbinary_game_input_mapping_InputMapping.InputMapping, "removeAll")) alias removeAll = org_allbinary_game_input_mapping_InputMapping.InputMapping.removeAll;
-    static if (__traits(hasMember, org_allbinary_game_input_mapping_InputMapping.InputMapping, "addMapping")) alias addMapping = org_allbinary_game_input_mapping_InputMapping.InputMapping.addMapping;
-    static if (__traits(hasMember, org_allbinary_game_input_mapping_InputMapping.InputMapping, "add")) alias add = org_allbinary_game_input_mapping_InputMapping.InputMapping.add;
-    static if (__traits(hasMember, org_allbinary_game_input_mapping_InputMapping.InputMapping, "remove")) alias remove = org_allbinary_game_input_mapping_InputMapping.InputMapping.remove;
+    static if (__traits(hasMember, org_allbinary_game_input_mapping_InputMapping.InputMapping, "removeAll") && __traits(getOverloads, org_allbinary_game_input_mapping_InputMapping.InputMapping, "removeAll").length > 0) alias removeAll = org_allbinary_game_input_mapping_InputMapping.InputMapping.removeAll;
+    static if (__traits(hasMember, org_allbinary_game_input_mapping_InputMapping.InputMapping, "addMapping") && __traits(getOverloads, org_allbinary_game_input_mapping_InputMapping.InputMapping, "addMapping").length > 0) alias addMapping = org_allbinary_game_input_mapping_InputMapping.InputMapping.addMapping;
+    static if (__traits(hasMember, org_allbinary_game_input_mapping_InputMapping.InputMapping, "add") && __traits(getOverloads, org_allbinary_game_input_mapping_InputMapping.InputMapping, "add").length > 0) alias add = org_allbinary_game_input_mapping_InputMapping.InputMapping.add;
+    static if (__traits(hasMember, org_allbinary_game_input_mapping_InputMapping.InputMapping, "remove") && __traits(getOverloads, org_allbinary_game_input_mapping_InputMapping.InputMapping, "remove").length > 0) alias remove = org_allbinary_game_input_mapping_InputMapping.InputMapping.remove;
     
 
     static InputToGameKeyMapping getNullInstance()

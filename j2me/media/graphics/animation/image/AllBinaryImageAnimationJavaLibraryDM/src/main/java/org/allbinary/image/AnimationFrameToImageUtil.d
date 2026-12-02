@@ -46,7 +46,7 @@ static void jclinit()
 
     Image getInstanceTranslate(int width, int height, Animation animationInterface)
     {
-        Image image = GameFeatureImageCacheFactory.getInstance().get(jclassName(AnimationFrameToImageUtil.instance), ((width * 3) >> 1), ((height * 3) >> 1));
+        Image image = jcast!(Image)(GameFeatureImageCacheFactory.getInstance().get(jclassName(AnimationFrameToImageUtil.instance), ((width * 3) >> 1), ((height * 3) >> 1)));
         Graphics graphics = image.getGraphics();
         int tranlateX = (width >> 2);
         int tranlateY = (height >> 2);
@@ -59,7 +59,7 @@ static void jclinit()
 
     Image getInstanceWH(int width, int height, Animation animationInterface)
     {
-        Image image = GameFeatureImageCacheFactory.getInstance().get(jclassName(AnimationFrameToImageUtil.instance), width, height);
+        Image image = jcast!(Image)(GameFeatureImageCacheFactory.getInstance().get(jclassName(AnimationFrameToImageUtil.instance), width, height));
         Graphics graphics = image.getGraphics();
         animationInterface.paintXY(graphics, 0, 0);
         return image;

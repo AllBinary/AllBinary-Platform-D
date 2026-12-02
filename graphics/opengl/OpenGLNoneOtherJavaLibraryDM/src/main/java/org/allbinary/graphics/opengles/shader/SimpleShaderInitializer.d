@@ -30,6 +30,7 @@ static void jclinit()
     jclinitDone = true;
     jcell_instanceC = new SimpleShaderInitializer();
 }
+    static if (__traits(hasMember, org_allbinary_graphics_opengles_shader_ShaderInitializer.ShaderInitializer, "getInstance") && __traits(getOverloads, org_allbinary_graphics_opengles_shader_ShaderInitializer.ShaderInitializer, "getInstance").length > 0) alias getInstance = org_allbinary_graphics_opengles_shader_ShaderInitializer.ShaderInitializer.getInstance;
     
 
     static SimpleShaderInitializer getInstance()

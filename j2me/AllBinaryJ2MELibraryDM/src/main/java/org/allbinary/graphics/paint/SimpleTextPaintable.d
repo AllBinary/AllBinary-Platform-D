@@ -54,8 +54,8 @@ private void jfields_SimpleTextPaintable()
     this.myFontProcessor = this.updateMyFontProcessor;
     this.anchor = Anchor.TOP_LEFT;
 }
-    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint")) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
-    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "setBasicColorP")) alias setBasicColorP = org_allbinary_graphics_paint_Paintable.Paintable.setBasicColorP;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint") && __traits(getOverloads, org_allbinary_graphics_paint_Paintable.Paintable, "paint").length > 0) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "setBasicColorP") && __traits(getOverloads, org_allbinary_graphics_paint_Paintable.Paintable, "setBasicColorP").length > 0) alias setBasicColorP = org_allbinary_graphics_paint_Paintable.Paintable.setBasicColorP;
     
 
     this(string text, BasicColor basicColor)

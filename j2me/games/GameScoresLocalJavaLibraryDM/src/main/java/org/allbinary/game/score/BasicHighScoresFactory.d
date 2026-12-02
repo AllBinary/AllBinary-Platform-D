@@ -41,9 +41,9 @@ private void jfields_BasicHighScoresFactory()
     this.logUtil = LogUtil.getInstance();
     this.highScoresArray = new HighScores[](1);
 }
-    static if (__traits(hasMember, org_allbinary_game_score_HighScoresBase.HighScoresBase, "fetchHighScores")) alias fetchHighScores = org_allbinary_game_score_HighScoresBase.HighScoresBase.fetchHighScores;
-    static if (__traits(hasMember, org_allbinary_game_score_HighScoresBase.HighScoresBase, "fetchHighScoresPreload")) alias fetchHighScoresPreload = org_allbinary_game_score_HighScoresBase.HighScoresBase.fetchHighScoresPreload;
-    static if (__traits(hasMember, org_allbinary_game_score_HighScoresBase.HighScoresBase, "createHighScoresHelper")) alias createHighScoresHelper = org_allbinary_game_score_HighScoresBase.HighScoresBase.createHighScoresHelper;
+    static if (__traits(hasMember, org_allbinary_game_score_HighScoresBase.HighScoresBase, "fetchHighScores") && __traits(getOverloads, org_allbinary_game_score_HighScoresBase.HighScoresBase, "fetchHighScores").length > 0) alias fetchHighScores = org_allbinary_game_score_HighScoresBase.HighScoresBase.fetchHighScores;
+    static if (__traits(hasMember, org_allbinary_game_score_HighScoresBase.HighScoresBase, "fetchHighScoresPreload") && __traits(getOverloads, org_allbinary_game_score_HighScoresBase.HighScoresBase, "fetchHighScoresPreload").length > 0) alias fetchHighScoresPreload = org_allbinary_game_score_HighScoresBase.HighScoresBase.fetchHighScoresPreload;
+    static if (__traits(hasMember, org_allbinary_game_score_HighScoresBase.HighScoresBase, "createHighScoresHelper") && __traits(getOverloads, org_allbinary_game_score_HighScoresBase.HighScoresBase, "createHighScoresHelper").length > 0) alias createHighScoresHelper = org_allbinary_game_score_HighScoresBase.HighScoresBase.createHighScoresHelper;
     
 
     this(AbeClientInformationInterface abeClientInformation, SoftwareInformation softwareInformation)

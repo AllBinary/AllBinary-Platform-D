@@ -35,14 +35,14 @@ class ImageSegmentAnimation : org_allbinary_animation_image_ImageAnimation.Image
     private int drawHeight;
     private CircularIndexUtil circularIndexUtil;
     private int[] sequenceArray;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "nextFrame")) alias nextFrame = org_allbinary_animation_image_ImageAnimation.ImageAnimation.nextFrame;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "previousFrame")) alias previousFrame = org_allbinary_animation_image_ImageAnimation.ImageAnimation.previousFrame;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "setFrame")) alias setFrame = org_allbinary_animation_image_ImageAnimation.ImageAnimation.setFrame;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "getFrame")) alias getFrame = org_allbinary_animation_image_ImageAnimation.ImageAnimation.getFrame;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "getSize")) alias getSize = org_allbinary_animation_image_ImageAnimation.ImageAnimation.getSize;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "setSequence")) alias setSequence = org_allbinary_animation_image_ImageAnimation.ImageAnimation.setSequence;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "getSequence")) alias getSequence = org_allbinary_animation_image_ImageAnimation.ImageAnimation.getSequence;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "paintXY")) alias paintXY = org_allbinary_animation_image_ImageAnimation.ImageAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "nextFrame") && __traits(getOverloads, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "nextFrame").length > 0) alias nextFrame = org_allbinary_animation_image_ImageAnimation.ImageAnimation.nextFrame;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "previousFrame") && __traits(getOverloads, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "previousFrame").length > 0) alias previousFrame = org_allbinary_animation_image_ImageAnimation.ImageAnimation.previousFrame;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "setFrame") && __traits(getOverloads, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "setFrame").length > 0) alias setFrame = org_allbinary_animation_image_ImageAnimation.ImageAnimation.setFrame;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "getFrame") && __traits(getOverloads, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "getFrame").length > 0) alias getFrame = org_allbinary_animation_image_ImageAnimation.ImageAnimation.getFrame;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "getSize") && __traits(getOverloads, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "getSize").length > 0) alias getSize = org_allbinary_animation_image_ImageAnimation.ImageAnimation.getSize;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "setSequence") && __traits(getOverloads, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "setSequence").length > 0) alias setSequence = org_allbinary_animation_image_ImageAnimation.ImageAnimation.setSequence;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "getSequence") && __traits(getOverloads, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "getSequence").length > 0) alias getSequence = org_allbinary_animation_image_ImageAnimation.ImageAnimation.getSequence;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_image_ImageAnimation.ImageAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_image_ImageAnimation.ImageAnimation.paintXY;
     
 
     this(Image image, int[] sequenceArray, AnimationBehavior animationBehavior)

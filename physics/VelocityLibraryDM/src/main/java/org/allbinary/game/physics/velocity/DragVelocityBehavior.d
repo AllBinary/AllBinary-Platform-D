@@ -34,9 +34,9 @@ static void jclinit()
     jclinitDone = true;
     jcell_instance = new DragVelocityBehavior();
 }
-    static if (__traits(hasMember, org_allbinary_game_physics_velocity_VelocityBehaviorBase.VelocityBehaviorBase, "reduce")) alias reduce = org_allbinary_game_physics_velocity_VelocityBehaviorBase.VelocityBehaviorBase.reduce;
-    static if (__traits(hasMember, org_allbinary_game_physics_velocity_VelocityBehaviorBase.VelocityBehaviorBase, "reduceX")) alias reduceX = org_allbinary_game_physics_velocity_VelocityBehaviorBase.VelocityBehaviorBase.reduceX;
-    static if (__traits(hasMember, org_allbinary_game_physics_velocity_VelocityBehaviorBase.VelocityBehaviorBase, "reduceY")) alias reduceY = org_allbinary_game_physics_velocity_VelocityBehaviorBase.VelocityBehaviorBase.reduceY;
+    static if (__traits(hasMember, org_allbinary_game_physics_velocity_VelocityBehaviorBase.VelocityBehaviorBase, "reduce") && __traits(getOverloads, org_allbinary_game_physics_velocity_VelocityBehaviorBase.VelocityBehaviorBase, "reduce").length > 0) alias reduce = org_allbinary_game_physics_velocity_VelocityBehaviorBase.VelocityBehaviorBase.reduce;
+    static if (__traits(hasMember, org_allbinary_game_physics_velocity_VelocityBehaviorBase.VelocityBehaviorBase, "reduceX") && __traits(getOverloads, org_allbinary_game_physics_velocity_VelocityBehaviorBase.VelocityBehaviorBase, "reduceX").length > 0) alias reduceX = org_allbinary_game_physics_velocity_VelocityBehaviorBase.VelocityBehaviorBase.reduceX;
+    static if (__traits(hasMember, org_allbinary_game_physics_velocity_VelocityBehaviorBase.VelocityBehaviorBase, "reduceY") && __traits(getOverloads, org_allbinary_game_physics_velocity_VelocityBehaviorBase.VelocityBehaviorBase, "reduceY").length > 0) alias reduceY = org_allbinary_game_physics_velocity_VelocityBehaviorBase.VelocityBehaviorBase.reduceY;
     
 
     override void reduce(BasicVelocityProperties velocityProperties, int nominator, int denominator)

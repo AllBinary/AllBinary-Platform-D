@@ -34,7 +34,7 @@ static void jclinit()
     jclinitDone = true;
     jcell_INSTANCE = new CaptionAnimationHelperBase();
 }
-    static if (__traits(hasMember, org_allbinary_animation_Animation.Animation, "paintXY")) alias paintXY = org_allbinary_animation_Animation.Animation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_Animation.Animation, "paintXY") && __traits(getOverloads, org_allbinary_animation_Animation.Animation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_Animation.Animation.paintXY;
     
 
     bool isShowing()

@@ -32,7 +32,7 @@ static void jclinit()
     jclinitDone = true;
     jcell_instance = new NullLayer();
 }
-    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "paint")) alias paint = org_allbinary_layer_Layer.Layer.paint;
+    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "paint") && __traits(getOverloads, org_allbinary_layer_Layer.Layer, "paint").length > 0) alias paint = org_allbinary_layer_Layer.Layer.paint;
     
 
     static NullLayer getInstance()

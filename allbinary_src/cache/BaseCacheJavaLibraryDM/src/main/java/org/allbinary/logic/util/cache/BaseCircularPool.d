@@ -45,7 +45,7 @@ this()
     {
         JObject anyType = this.OBJECT_ARRAY[this.circularIndexUtil.getIndex()];
         this.circularIndexUtil.next();
-        return anyType;
+        return jboxAny(anyType);
     }
     
 
@@ -61,7 +61,7 @@ this()
 
     JObject getInstance(int index)
     {
-        return this.OBJECT_ARRAY[index];
+        return jboxAny(this.OBJECT_ARRAY[index]);
     }
 }
 

@@ -33,7 +33,7 @@ class KeyPressesAI : org_allbinary_game_ai_BasicAI.BasicAI
     alias ABHashtable = org_allbinary_util_ABHashtable.ABHashtable;
     private bool on = true;
     Integer[] keys;
-    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "processAI")) alias processAI = org_allbinary_game_ai_BasicAI.BasicAI.processAI;
+    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "processAI") && __traits(getOverloads, org_allbinary_game_ai_BasicAI.BasicAI, "processAI").length > 0) alias processAI = org_allbinary_game_ai_BasicAI.BasicAI.processAI;
     
 
     this(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput)

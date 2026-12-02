@@ -30,7 +30,7 @@ class NumberLayersSequenceAI : org_allbinary_game_ag_ai_sequence_SequenceAI.Sequ
     alias AllBinaryLayerManager = org_allbinary_layer_AllBinaryLayerManager.AllBinaryLayerManager;
     alias SequenceAI = org_allbinary_game_ag_ai_sequence_SequenceAI.SequenceAI;
     private int numberOfLayersLeft;
-    static if (__traits(hasMember, org_allbinary_game_ag_ai_sequence_SequenceAI.SequenceAI, "processAI")) alias processAI = org_allbinary_game_ag_ai_sequence_SequenceAI.SequenceAI.processAI;
+    static if (__traits(hasMember, org_allbinary_game_ag_ai_sequence_SequenceAI.SequenceAI, "processAI") && __traits(getOverloads, org_allbinary_game_ag_ai_sequence_SequenceAI.SequenceAI, "processAI").length > 0) alias processAI = org_allbinary_game_ag_ai_sequence_SequenceAI.SequenceAI.processAI;
     
 
     this(int numberOfEnemiesLeft, ArtificialIntelligenceInterface[] artificialIntelligenceInterface, AllBinaryLayer ownerLayerInterface, GameInput gameInput)

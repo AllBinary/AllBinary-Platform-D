@@ -87,7 +87,7 @@ private void jfields_CommandFormInputProcessor()
     this.doubleClickTimeHelper = new TimeDelayHelper(this.DOUBLE_CLICK_DELAY);
     this.isSingleKeyProcessing = InputFeatureFactory.getInstance().isSingleKeyProcessing();
 }
-    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor, "processInputList")) alias processInputList = org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor.processInputList;
+    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor, "processInputList") && __traits(getOverloads, org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor, "processInputList").length > 0) alias processInputList = org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor.processInputList;
     
 
     this(BasicArrayList gameKeyEventList, int playerInputId, MyCanvas gameCanvas, ScrollSelectionForm form)

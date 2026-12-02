@@ -43,7 +43,7 @@ this()
 {
     this.jfields_SWTBlackPaintable();
 }
-    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint")) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint") && __traits(getOverloads, org_allbinary_graphics_paint_Paintable.Paintable, "paint").length > 0) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
     
 
     override void paint(Graphics graphics)

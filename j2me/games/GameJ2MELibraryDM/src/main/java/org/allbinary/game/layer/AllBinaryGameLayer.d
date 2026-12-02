@@ -80,11 +80,11 @@ private void jfields_AllBinaryGameLayer()
     this.paintable = createPaintable();
     this.gameKeyEventList = new BasicArrayListD();
 }
-    static if (__traits(hasMember, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "move")) alias move = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer.move;
-    static if (__traits(hasMember, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "onChangeEvent")) alias onChangeEvent = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer.onChangeEvent;
+    static if (__traits(hasMember, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "move") && __traits(getOverloads, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "move").length > 0) alias move = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer.move;
+    static if (__traits(hasMember, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "onChangeEvent") && __traits(getOverloads, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "onChangeEvent").length > 0) alias onChangeEvent = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer.onChangeEvent;
     
 
-    private static Paintable createPaintable()
+    static Paintable createPaintable()
     {
         if (SWTUtil.isSWT) {
             return new SWTBlackPaintable();

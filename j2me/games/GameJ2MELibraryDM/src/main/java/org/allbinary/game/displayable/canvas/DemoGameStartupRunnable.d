@@ -36,8 +36,8 @@ private void jfields_DemoGameStartupRunnable()
 {
     this.logUtil = LogUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_thread_ABRunnable.ABRunnable, "run")) alias run = org_allbinary_thread_ABRunnable.ABRunnable.run;
-    static if (__traits(hasMember, org_allbinary_thread_ABRunnable.ABRunnable, "getType")) alias getType = org_allbinary_thread_ABRunnable.ABRunnable.getType;
+    static if (__traits(hasMember, org_allbinary_thread_ABRunnable.ABRunnable, "run") && __traits(getOverloads, org_allbinary_thread_ABRunnable.ABRunnable, "run").length > 0) alias run = org_allbinary_thread_ABRunnable.ABRunnable.run;
+    static if (__traits(hasMember, org_allbinary_thread_ABRunnable.ABRunnable, "getType") && __traits(getOverloads, org_allbinary_thread_ABRunnable.ABRunnable, "getType").length > 0) alias getType = org_allbinary_thread_ABRunnable.ABRunnable.getType;
     
 
     this(DemoCanvas demoCanvas)

@@ -54,7 +54,7 @@ private void jfields_SpriteIndexedAnimationFactory()
     this.animationFactorySpriteScaleUtil = AnimationFactorySpriteScaleUtil.getInstance();
     this.basicColorArray = BasicColorUtil.getInstance().ZERO_ARRAY;
 }
-    static if (__traits(hasMember, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance")) alias getInstance = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory.getInstance;
+    static if (__traits(hasMember, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance") && __traits(getOverloads, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance").length > 0) alias getInstance = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory.getInstance;
     
 
     static SpriteIndexedAnimationFactory createCWHDXY(Image image, BasicColor[] basicColorArray, int width, int height, int dx, int dy, AnimationBehaviorFactory animationBehaviorFactory)

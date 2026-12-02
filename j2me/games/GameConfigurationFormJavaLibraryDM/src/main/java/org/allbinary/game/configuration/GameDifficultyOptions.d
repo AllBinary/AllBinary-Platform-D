@@ -51,10 +51,10 @@ private void jfields_GameDifficultyOptions()
 {
     this.meUtil = MIDPUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "open")) alias open = org_allbinary_graphics_displayable_screen_CommandForm.CommandForm.open;
-    static if (__traits(hasMember, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "close")) alias close = org_allbinary_graphics_displayable_screen_CommandForm.CommandForm.close;
-    static if (__traits(hasMember, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "initCommands")) alias initCommands = org_allbinary_graphics_displayable_screen_CommandForm.CommandForm.initCommands;
-    static if (__traits(hasMember, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "update")) alias update = org_allbinary_graphics_displayable_screen_CommandForm.CommandForm.update;
+    static if (__traits(hasMember, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "open") && __traits(getOverloads, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "open").length > 0) alias open = org_allbinary_graphics_displayable_screen_CommandForm.CommandForm.open;
+    static if (__traits(hasMember, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "close") && __traits(getOverloads, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "close").length > 0) alias close = org_allbinary_graphics_displayable_screen_CommandForm.CommandForm.close;
+    static if (__traits(hasMember, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "initCommands") && __traits(getOverloads, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "initCommands").length > 0) alias initCommands = org_allbinary_graphics_displayable_screen_CommandForm.CommandForm.initCommands;
+    static if (__traits(hasMember, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "update") && __traits(getOverloads, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "update").length > 0) alias update = org_allbinary_graphics_displayable_screen_CommandForm.CommandForm.update;
     
 
     this(CommandListener commandListener, string title, BasicArrayList list, BasicColor backgrounBasicColor, BasicColor foregroundBasicColor)

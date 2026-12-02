@@ -9,7 +9,7 @@ class CollisionThreedProcessor : org_allbinary_game_collision_CollisionProcessor
 {
     alias AllBinaryLayer = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer;
     alias CollisionProcessor = org_allbinary_game_collision_CollisionProcessor.CollisionProcessor;
-    static if (__traits(hasMember, org_allbinary_game_collision_CollisionProcessor.CollisionProcessor, "isCollision")) alias isCollision = org_allbinary_game_collision_CollisionProcessor.CollisionProcessor.isCollision;
+    static if (__traits(hasMember, org_allbinary_game_collision_CollisionProcessor.CollisionProcessor, "isCollision") && __traits(getOverloads, org_allbinary_game_collision_CollisionProcessor.CollisionProcessor, "isCollision").length > 0) alias isCollision = org_allbinary_game_collision_CollisionProcessor.CollisionProcessor.isCollision;
     
 
     override bool isCollision(AllBinaryLayer myLayer, AllBinaryLayer myLayer2)

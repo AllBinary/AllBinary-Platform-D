@@ -29,8 +29,8 @@ class ArtificialIntelligenceLayerProcessor : org_allbinary_layer_LayerProcessor.
     alias LayerProcessor = org_allbinary_layer_LayerProcessor.LayerProcessor;
     alias ArtificialIntelligenceLayerManager = org_allbinary_ai_ArtificialIntelligenceLayerManager.ArtificialIntelligenceLayerManager;
     alias ArtificialIntelligenceCompositeInterface = org_allbinary_ai_ArtificialIntelligenceCompositeInterface.ArtificialIntelligenceCompositeInterface;
-    static if (__traits(hasMember, org_allbinary_layer_LayerProcessor.LayerProcessor, "processAt")) alias processAt = org_allbinary_layer_LayerProcessor.LayerProcessor.processAt;
-    static if (__traits(hasMember, org_allbinary_layer_LayerProcessor.LayerProcessor, "isProcessorLayer")) alias isProcessorLayer = org_allbinary_layer_LayerProcessor.LayerProcessor.isProcessorLayer;
+    static if (__traits(hasMember, org_allbinary_layer_LayerProcessor.LayerProcessor, "processAt") && __traits(getOverloads, org_allbinary_layer_LayerProcessor.LayerProcessor, "processAt").length > 0) alias processAt = org_allbinary_layer_LayerProcessor.LayerProcessor.processAt;
+    static if (__traits(hasMember, org_allbinary_layer_LayerProcessor.LayerProcessor, "isProcessorLayer") && __traits(getOverloads, org_allbinary_layer_LayerProcessor.LayerProcessor, "isProcessorLayer").length > 0) alias isProcessorLayer = org_allbinary_layer_LayerProcessor.LayerProcessor.isProcessorLayer;
     
 
     this()

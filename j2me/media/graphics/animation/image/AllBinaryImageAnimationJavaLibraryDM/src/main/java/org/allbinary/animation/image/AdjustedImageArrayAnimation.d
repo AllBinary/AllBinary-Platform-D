@@ -29,11 +29,11 @@ class AdjustedImageArrayAnimation : org_allbinary_animation_image_ImageArrayAnim
     alias ImageArrayAnimation = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation;
     private int dx;
     private int dy;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "paintXY")) alias paintXY = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation.paintXY;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "setDx")) alias setDx = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation.setDx;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "getDx")) alias getDx = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation.getDx;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "setDy")) alias setDy = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation.setDy;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "getDy")) alias getDy = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation.getDy;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "setDx") && __traits(getOverloads, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "setDx").length > 0) alias setDx = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation.setDx;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "getDx") && __traits(getOverloads, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "getDx").length > 0) alias getDx = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation.getDx;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "setDy") && __traits(getOverloads, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "setDy").length > 0) alias setDy = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation.setDy;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "getDy") && __traits(getOverloads, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "getDy").length > 0) alias getDy = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation.getDy;
     
 
     this(Image[] imageArray, int dx, int dy, AnimationBehavior animationBehavior)

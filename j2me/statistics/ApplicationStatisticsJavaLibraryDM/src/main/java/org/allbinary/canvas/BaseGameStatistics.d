@@ -58,8 +58,8 @@ private void jfields_BaseGameStatistics()
     this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
     this.DEFAULT_SCALE_FACTOR = ScaleFactorFactory.getInstance().DEFAULT_SCALE_FACTOR;
     this.EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING;
-    this.STRING_ARRAY = cast(string[])[" Total Time: ", this.EMPTY_STRING, " Total Frames: ", this.EMPTY_STRING, " Frames/10 Sec: ", this.EMPTY_STRING, " Total Paints: ", this.EMPTY_STRING, " Paints/10 Sec: ", this.EMPTY_STRING];
-    this.CHAR_ARRAY = cast(wchar[][])[cast(wchar[])[cast(wchar) 'F', cast(wchar) 'r', cast(wchar) 'a', cast(wchar) 'm', cast(wchar) 'e', cast(wchar) 's', cast(wchar) '/', cast(wchar) '1', cast(wchar) '0', cast(wchar) ' ', cast(wchar) 'S', cast(wchar) 'e', cast(wchar) 'c', cast(wchar) ':'], cast(wchar[])[cast(wchar) 'X', cast(wchar) 'X'], cast(wchar[])[cast(wchar) 'P', cast(wchar) 'a', cast(wchar) 'i', cast(wchar) 'n', cast(wchar) 't', cast(wchar) 's', cast(wchar) '/', cast(wchar) '1', cast(wchar) '0', cast(wchar) ' ', cast(wchar) 'S', cast(wchar) 'e', cast(wchar) 'c', cast(wchar) ':'], cast(wchar[])[cast(wchar) 'X', cast(wchar) 'X']];
+    this.STRING_ARRAY = jtyped(cast(string[])[" Total Time: ", this.EMPTY_STRING, " Total Frames: ", this.EMPTY_STRING, " Frames/10 Sec: ", this.EMPTY_STRING, " Total Paints: ", this.EMPTY_STRING, " Paints/10 Sec: ", this.EMPTY_STRING]);
+    this.CHAR_ARRAY = jtyped(cast(wchar[][])[jtyped(cast(wchar[])[cast(wchar) 'F', cast(wchar) 'r', cast(wchar) 'a', cast(wchar) 'm', cast(wchar) 'e', cast(wchar) 's', cast(wchar) '/', cast(wchar) '1', cast(wchar) '0', cast(wchar) ' ', cast(wchar) 'S', cast(wchar) 'e', cast(wchar) 'c', cast(wchar) ':']), jtyped(cast(wchar[])[cast(wchar) 'X', cast(wchar) 'X']), jtyped(cast(wchar[])[cast(wchar) 'P', cast(wchar) 'a', cast(wchar) 'i', cast(wchar) 'n', cast(wchar) 't', cast(wchar) 's', cast(wchar) '/', cast(wchar) '1', cast(wchar) '0', cast(wchar) ' ', cast(wchar) 'S', cast(wchar) 'e', cast(wchar) 'c', cast(wchar) ':']), jtyped(cast(wchar[])[cast(wchar) 'X', cast(wchar) 'X'])]);
     this.primitiveLongSingleton = PrimitiveLongSingleton.getInstance();
 }
     

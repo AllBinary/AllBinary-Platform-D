@@ -26,7 +26,7 @@ class ProgressPaintable : org_allbinary_graphics_paint_Paintable.Paintable
     alias Paintable = org_allbinary_graphics_paint_Paintable.Paintable;
     alias ProgressCanvas = org_allbinary_graphics_canvas_transition_progress_ProgressCanvas.ProgressCanvas;
     private ProgressCanvas progressCanvas;
-    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint")) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint") && __traits(getOverloads, org_allbinary_graphics_paint_Paintable.Paintable, "paint").length > 0) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
     
 
     this(ProgressCanvas progressCanvas)

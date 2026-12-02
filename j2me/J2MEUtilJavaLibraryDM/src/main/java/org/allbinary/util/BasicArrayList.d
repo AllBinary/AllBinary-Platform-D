@@ -76,7 +76,7 @@ private void jfields_BasicArrayList()
             System.arraycopy(this.objectArray, index + 1, this.objectArray, index, numMoved);
         }
         this.objectArray[--this.currentIndex] = null;
-        return oldValue;
+        return jboxAny(oldValue);
     }
     
 
@@ -221,7 +221,7 @@ private void jfields_BasicArrayList()
             stringBuffer.appendint(this.currentIndex);
             throw jthrowable(new JIndexOutOfBoundsException(jstr(stringBuffer)));
         }
-        return this.objectArray[index];
+        return jboxAny(this.objectArray[index]);
     }
     
 
@@ -237,7 +237,7 @@ private void jfields_BasicArrayList()
         }
         JObject oldValue = this.objectArray[index];
         this.objectArray[index] = element;
-        return oldValue;
+        return jboxAny(oldValue);
     }
     
 
@@ -296,7 +296,7 @@ private void jfields_BasicArrayList()
             anyType = this.objectArray[index];
             list.add(anyType);
         }
-        return list;
+        return jboxAny(list);
     }
     
 

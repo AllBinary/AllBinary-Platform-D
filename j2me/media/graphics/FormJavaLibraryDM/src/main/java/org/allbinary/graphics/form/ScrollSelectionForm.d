@@ -107,11 +107,11 @@ private void jfields_ScrollSelectionForm()
     this.formTypeItemIndexDx = ItemIndexDx.getInstance();
     this.paintable = ItemPaintableFactory.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_graphics_form_PaintableForm.PaintableForm, "init_")) alias init_ = org_allbinary_graphics_form_PaintableForm.PaintableForm.init_;
-    static if (__traits(hasMember, org_allbinary_graphics_form_PaintableForm.PaintableForm, "append")) alias append = org_allbinary_graphics_form_PaintableForm.PaintableForm.append;
+    static if (__traits(hasMember, org_allbinary_graphics_form_PaintableForm.PaintableForm, "init_") && __traits(getOverloads, org_allbinary_graphics_form_PaintableForm.PaintableForm, "init_").length > 0) alias init_ = org_allbinary_graphics_form_PaintableForm.PaintableForm.init_;
+    static if (__traits(hasMember, org_allbinary_graphics_form_PaintableForm.PaintableForm, "append") && __traits(getOverloads, org_allbinary_graphics_form_PaintableForm.PaintableForm, "append").length > 0) alias append = org_allbinary_graphics_form_PaintableForm.PaintableForm.append;
     
 
-    private static PaintableForm createForm(string title, ABCustomItem[] items, ItemPaintableFactory formPaintableFactory, int border, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
+    static PaintableForm createForm(string title, ABCustomItem[] items, ItemPaintableFactory formPaintableFactory, int border, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
     {
         try {
             if (formPaintableFactory is ItemPaintableFactory.getInstance()) {
@@ -278,7 +278,7 @@ private void jfields_ScrollSelectionForm()
         int height;
         int diffX;
         for (int index = start; index < size; index++) {
-            item = this.get(index);
+            item = jcast!(ABCustomItem)(this.get(index));
             width = item.getMinimumWidth();
             height = item.getMinimumHeight();
             diffX = this.formTypeItemIndexDx.getDx(index, item, dx, dy);

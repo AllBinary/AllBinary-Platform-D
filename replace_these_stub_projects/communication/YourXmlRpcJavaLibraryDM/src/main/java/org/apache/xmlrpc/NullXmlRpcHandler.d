@@ -38,7 +38,7 @@ static void jclinit()
 
     JObject execute(string method, BasicArrayList params)
     {
-        return NullUtil.getInstance().NULL_OBJECT;
+        return jboxAny(NullUtil.getInstance().NULL_OBJECT);
     }
 }
 

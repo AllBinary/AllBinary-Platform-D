@@ -62,8 +62,8 @@ private void jfields_TextAnimation()
     this.anchor = Anchor.TOP_LEFT;
     this.textChangeListener = TextChangeListener.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "nextFrame")) alias nextFrame = org_allbinary_animation_IndexedAnimation.IndexedAnimation.nextFrame;
-    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "paintXY")) alias paintXY = org_allbinary_animation_IndexedAnimation.IndexedAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "nextFrame") && __traits(getOverloads, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "nextFrame").length > 0) alias nextFrame = org_allbinary_animation_IndexedAnimation.IndexedAnimation.nextFrame;
+    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_IndexedAnimation.IndexedAnimation.paintXY;
     
 
     this(string text, AnimationBehavior animationBehavior)

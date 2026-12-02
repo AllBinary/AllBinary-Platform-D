@@ -48,7 +48,7 @@ this()
 
     JObject visit(JObject anyType)
     {
-        return this.nullUtil.NULL_OBJECT;
+        return jboxAny(this.nullUtil.NULL_OBJECT);
     }
     
 

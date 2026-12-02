@@ -28,7 +28,7 @@ class CellPosition : org_allbinary_graph_V.V
     private int id;
     private int column;
     private int row;
-    static if (__traits(hasMember, org_allbinary_graph_V.V, "getId")) alias getId = org_allbinary_graph_V.V.getId;
+    static if (__traits(hasMember, org_allbinary_graph_V.V, "getId") && __traits(getOverloads, org_allbinary_graph_V.V, "getId").length > 0) alias getId = org_allbinary_graph_V.V.getId;
     
 
     this(int column, int row, int columns, int rows)

@@ -34,7 +34,7 @@ static void jclinit()
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDResources()
 {
-    this.resourceStringArray = cast(string[])[];
+    this.resourceStringArray = jtyped(cast(string[])[]);
 }
 
 this()

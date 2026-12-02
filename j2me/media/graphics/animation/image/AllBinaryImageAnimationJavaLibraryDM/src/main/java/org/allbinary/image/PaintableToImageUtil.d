@@ -40,7 +40,7 @@ static void jclinit()
 
     static Image getImage(PaintableInterface paintableInterface, int width, int height)
     {
-        Image image = GameFeatureImageCacheFactory.getInstance().get(jclassName(PaintableToImageUtil.instance), width, height);
+        Image image = jcast!(Image)(GameFeatureImageCacheFactory.getInstance().get(jclassName(PaintableToImageUtil.instance), width, height));
         Graphics graphics = image.getGraphics();
         paintableInterface.paint(graphics);
         return image;

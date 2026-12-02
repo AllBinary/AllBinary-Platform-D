@@ -48,7 +48,7 @@ static void jclinit()
     JObject elementAt(JObject anyType, int index)
     {
         Vector vector = jcast!(Vector)(anyType);
-        return vector.elementAt(index);
+        return jbox(vector.elementAt(index));
     }
 }
 

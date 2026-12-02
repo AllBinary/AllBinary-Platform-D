@@ -115,8 +115,8 @@ private void jfields_ProgressCanvas()
     this.inGameProcessor = Processor.getInstance();
     this.progressEndListener = ProgressEndListener.instance;
 }
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "initCommands")) alias initCommands = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.initCommands;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "paint")) alias paint = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.paint;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "initCommands") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "initCommands").length > 0) alias initCommands = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.initCommands;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "paint") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "paint").length > 0) alias paint = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.paint;
     
 
     this(string title, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)

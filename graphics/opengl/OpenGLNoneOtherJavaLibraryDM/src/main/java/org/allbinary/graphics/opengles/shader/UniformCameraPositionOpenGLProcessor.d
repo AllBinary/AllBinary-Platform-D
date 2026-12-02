@@ -25,7 +25,7 @@ class UniformCameraPositionOpenGLProcessor : org_allbinary_graphics_opengles_sha
     alias GL10 = javax_microedition_khronos_opengles_GL10.GL10;
     alias OpenGLObject3dProcessor = org_allbinary_graphics_opengles_shader_OpenGLObject3dProcessor.OpenGLObject3dProcessor;
     alias ShaderComposite = org_allbinary_graphics_opengles_shader_ShaderComposite.ShaderComposite;
-    static if (__traits(hasMember, org_allbinary_graphics_opengles_shader_OpenGLObject3dProcessor.OpenGLObject3dProcessor, "process")) alias process = org_allbinary_graphics_opengles_shader_OpenGLObject3dProcessor.OpenGLObject3dProcessor.process;
+    static if (__traits(hasMember, org_allbinary_graphics_opengles_shader_OpenGLObject3dProcessor.OpenGLObject3dProcessor, "process") && __traits(getOverloads, org_allbinary_graphics_opengles_shader_OpenGLObject3dProcessor.OpenGLObject3dProcessor, "process").length > 0) alias process = org_allbinary_graphics_opengles_shader_OpenGLObject3dProcessor.OpenGLObject3dProcessor.process;
     
 
     this(ShaderComposite shaderComposite, int handleIndex)

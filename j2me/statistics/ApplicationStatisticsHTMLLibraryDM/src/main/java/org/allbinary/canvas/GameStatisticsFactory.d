@@ -45,8 +45,8 @@ this()
 {
     this.jfields_GameStatisticsFactory();
 }
-    static if (__traits(hasMember, org_allbinary_canvas_BaseGameStatistics.BaseGameStatistics, "add")) alias add = org_allbinary_canvas_BaseGameStatistics.BaseGameStatistics.add;
-    static if (__traits(hasMember, org_allbinary_canvas_BaseGameStatistics.BaseGameStatistics, "toString")) alias toString = org_allbinary_canvas_BaseGameStatistics.BaseGameStatistics.toString;
+    static if (__traits(hasMember, org_allbinary_canvas_BaseGameStatistics.BaseGameStatistics, "add") && __traits(getOverloads, org_allbinary_canvas_BaseGameStatistics.BaseGameStatistics, "add").length > 0) alias add = org_allbinary_canvas_BaseGameStatistics.BaseGameStatistics.add;
+    static if (__traits(hasMember, org_allbinary_canvas_BaseGameStatistics.BaseGameStatistics, "toString") && __traits(getOverloads, org_allbinary_canvas_BaseGameStatistics.BaseGameStatistics, "toString").length > 0) alias toString = org_allbinary_canvas_BaseGameStatistics.BaseGameStatistics.toString;
     
 
     static GameStatisticsFactory getInstance()

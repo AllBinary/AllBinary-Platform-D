@@ -15,11 +15,11 @@ class ABTextItem : org_allbinary_graphics_form_item_CustomCustomItem.CustomCusto
     alias CustomCustomItem = org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem;
     alias ABCustomItemInterface = org_allbinary_graphics_form_item_ABCustomItemInterface.ABCustomItemInterface;
     alias ABStringComponent = org_allbinary_graphics_form_item_ABStringComponent.ABStringComponent;
-    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem, "paintUnselected")) alias paintUnselected = org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem.paintUnselected;
-    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem, "getMinimumWidth")) alias getMinimumWidth = org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem.getMinimumWidth;
-    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem, "getMinimumHeight")) alias getMinimumHeight = org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem.getMinimumHeight;
-    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem, "getLabel")) alias getLabel = org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem.getLabel;
-    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem, "paintXY")) alias paintXY = org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem.paintXY;
+    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem, "paintUnselected") && __traits(getOverloads, org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem, "paintUnselected").length > 0) alias paintUnselected = org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem.paintUnselected;
+    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem, "getMinimumWidth") && __traits(getOverloads, org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem, "getMinimumWidth").length > 0) alias getMinimumWidth = org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem.getMinimumWidth;
+    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem, "getMinimumHeight") && __traits(getOverloads, org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem, "getMinimumHeight").length > 0) alias getMinimumHeight = org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem.getMinimumHeight;
+    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem, "getLabel") && __traits(getOverloads, org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem, "getLabel").length > 0) alias getLabel = org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem.getLabel;
+    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem, "paintXY") && __traits(getOverloads, org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem, "paintXY").length > 0) alias paintXY = org_allbinary_graphics_form_item_CustomCustomItem.CustomCustomItem.paintXY;
     
 
     this(string label, int layout, string altText, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)

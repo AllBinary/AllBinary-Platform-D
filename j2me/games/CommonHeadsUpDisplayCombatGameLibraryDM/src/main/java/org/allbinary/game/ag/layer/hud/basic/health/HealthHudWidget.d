@@ -61,7 +61,7 @@ private void jfields_HealthHudWidget()
     this.mediumBeatTimeDelayHelper = new TimeDelayHelper(640);
     this.fastBeatTimeDelayHelper = new TimeDelayHelper(320);
 }
-    static if (__traits(hasMember, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "setX")) alias setX = org_allbinary_game_graphics_hud_BasicHud.BasicHud.setX;
+    static if (__traits(hasMember, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "setX") && __traits(getOverloads, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "setX").length > 0) alias setX = org_allbinary_game_graphics_hud_BasicHud.BasicHud.setX;
     
 
     this(Animation animationInterface, Health healthInterface, int location, int direction)

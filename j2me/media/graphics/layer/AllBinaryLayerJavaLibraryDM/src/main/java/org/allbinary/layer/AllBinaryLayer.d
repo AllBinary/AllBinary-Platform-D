@@ -75,17 +75,17 @@ private void jfields_AllBinaryLayer()
     this.viewPositionEvent = new ViewPositionEvent(this);
     this.viewPosition = ViewPositionBase.NULL_VIEW_POSITION;
 }
-    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "setPosition")) alias setPosition = org_allbinary_layer_Layer.Layer.setPosition;
-    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "moveDXYZ")) alias moveDXYZ = org_allbinary_layer_Layer.Layer.moveDXYZ;
-    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "getXP")) alias getXP = org_allbinary_layer_Layer.Layer.getXP;
-    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "getYP")) alias getYP = org_allbinary_layer_Layer.Layer.getYP;
-    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "getZP")) alias getZP = org_allbinary_layer_Layer.Layer.getZP;
-    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "getWidth")) alias getWidth = org_allbinary_layer_Layer.Layer.getWidth;
-    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "getHeight")) alias getHeight = org_allbinary_layer_Layer.Layer.getHeight;
-    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "setVisible")) alias setVisible = org_allbinary_layer_Layer.Layer.setVisible;
-    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "isVisible")) alias isVisible = org_allbinary_layer_Layer.Layer.isVisible;
-    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "paint")) alias paint = org_allbinary_layer_Layer.Layer.paint;
-    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "toStringAppend")) alias toStringAppend = org_allbinary_layer_Layer.Layer.toStringAppend;
+    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "setPosition") && __traits(getOverloads, org_allbinary_layer_Layer.Layer, "setPosition").length > 0) alias setPosition = org_allbinary_layer_Layer.Layer.setPosition;
+    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "moveDXYZ") && __traits(getOverloads, org_allbinary_layer_Layer.Layer, "moveDXYZ").length > 0) alias moveDXYZ = org_allbinary_layer_Layer.Layer.moveDXYZ;
+    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "getXP") && __traits(getOverloads, org_allbinary_layer_Layer.Layer, "getXP").length > 0) alias getXP = org_allbinary_layer_Layer.Layer.getXP;
+    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "getYP") && __traits(getOverloads, org_allbinary_layer_Layer.Layer, "getYP").length > 0) alias getYP = org_allbinary_layer_Layer.Layer.getYP;
+    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "getZP") && __traits(getOverloads, org_allbinary_layer_Layer.Layer, "getZP").length > 0) alias getZP = org_allbinary_layer_Layer.Layer.getZP;
+    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "getWidth") && __traits(getOverloads, org_allbinary_layer_Layer.Layer, "getWidth").length > 0) alias getWidth = org_allbinary_layer_Layer.Layer.getWidth;
+    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "getHeight") && __traits(getOverloads, org_allbinary_layer_Layer.Layer, "getHeight").length > 0) alias getHeight = org_allbinary_layer_Layer.Layer.getHeight;
+    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "setVisible") && __traits(getOverloads, org_allbinary_layer_Layer.Layer, "setVisible").length > 0) alias setVisible = org_allbinary_layer_Layer.Layer.setVisible;
+    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "isVisible") && __traits(getOverloads, org_allbinary_layer_Layer.Layer, "isVisible").length > 0) alias isVisible = org_allbinary_layer_Layer.Layer.isVisible;
+    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "paint") && __traits(getOverloads, org_allbinary_layer_Layer.Layer, "paint").length > 0) alias paint = org_allbinary_layer_Layer.Layer.paint;
+    static if (__traits(hasMember, org_allbinary_layer_Layer.Layer, "toStringAppend") && __traits(getOverloads, org_allbinary_layer_Layer.Layer, "toStringAppend").length > 0) alias toStringAppend = org_allbinary_layer_Layer.Layer.toStringAppend;
     
 
     this(string name, Rectangle rectangle, ViewPositionBase viewPosition)

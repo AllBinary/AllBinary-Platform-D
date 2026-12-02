@@ -31,7 +31,7 @@ class NullRotationAnimation2 : org_allbinary_animation_NullRotationAnimation.Nul
     alias CircularIndexUtil = org_allbinary_util_CircularIndexUtil.CircularIndexUtil;
     alias NullRotationAnimation = org_allbinary_animation_NullRotationAnimation.NullRotationAnimation;
     alias IndexedAnimationBehavior = org_allbinary_animation_IndexedAnimationBehavior.IndexedAnimationBehavior;
-    static if (__traits(hasMember, org_allbinary_animation_NullRotationAnimation.NullRotationAnimation, "paintXY")) alias paintXY = org_allbinary_animation_NullRotationAnimation.NullRotationAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_NullRotationAnimation.NullRotationAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_NullRotationAnimation.NullRotationAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_NullRotationAnimation.NullRotationAnimation.paintXY;
     
 
     this()

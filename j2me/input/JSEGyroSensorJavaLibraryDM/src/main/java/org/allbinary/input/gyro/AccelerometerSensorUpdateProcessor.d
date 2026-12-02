@@ -31,7 +31,7 @@ class AccelerometerSensorUpdateProcessor : org_allbinary_canvas_Processor.Proces
     alias NoCompleteMotionGestureInputEventListener = org_allbinary_game_input_motion_action_NoCompleteMotionGestureInputEventListener.NoCompleteMotionGestureInputEventListener;
     alias SingleKeyPressGameKeyFromMotionGestureEventListener = org_allbinary_game_input_motion_action_SingleKeyPressGameKeyFromMotionGestureEventListener.SingleKeyPressGameKeyFromMotionGestureEventListener;
     alias AccelerometerSensorFactory = org_allbinary_input_accelerometer_AccelerometerSensorFactory.AccelerometerSensorFactory;
-    static if (__traits(hasMember, org_allbinary_canvas_Processor.Processor, "process")) alias process = org_allbinary_canvas_Processor.Processor.process;
+    static if (__traits(hasMember, org_allbinary_canvas_Processor.Processor, "process") && __traits(getOverloads, org_allbinary_canvas_Processor.Processor, "process").length > 0) alias process = org_allbinary_canvas_Processor.Processor.process;
     
 
     override void process()

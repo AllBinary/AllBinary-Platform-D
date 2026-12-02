@@ -25,7 +25,7 @@ class NormalJ2MEGameInputMapping : org_allbinary_game_input_J2MEGameInputMapping
     alias InputToGameKeyMapping = org_allbinary_game_input_mapping_InputToGameKeyMapping.InputToGameKeyMapping;
     alias J2MEGameInputMapping = org_allbinary_game_input_J2MEGameInputMapping.J2MEGameInputMapping;
     alias NormalJ2MEDefaultGameInputMapping = org_allbinary_game_input_NormalJ2MEDefaultGameInputMapping.NormalJ2MEDefaultGameInputMapping;
-    static if (__traits(hasMember, org_allbinary_game_input_J2MEGameInputMapping.J2MEGameInputMapping, "getDefault")) alias getDefault = org_allbinary_game_input_J2MEGameInputMapping.J2MEGameInputMapping.getDefault;
+    static if (__traits(hasMember, org_allbinary_game_input_J2MEGameInputMapping.J2MEGameInputMapping, "getDefault") && __traits(getOverloads, org_allbinary_game_input_J2MEGameInputMapping.J2MEGameInputMapping, "getDefault").length > 0) alias getDefault = org_allbinary_game_input_J2MEGameInputMapping.J2MEGameInputMapping.getDefault;
     
 
     override InputToGameKeyMapping getDefault()

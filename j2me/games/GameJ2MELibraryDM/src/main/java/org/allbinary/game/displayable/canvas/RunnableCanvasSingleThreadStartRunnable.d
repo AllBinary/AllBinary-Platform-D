@@ -35,8 +35,8 @@ private void jfields_RunnableCanvasSingleThreadStartRunnable()
 {
     this.logUtil = LogUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_GameRunnable.GameRunnable, "run")) alias run = org_allbinary_game_displayable_canvas_GameRunnable.GameRunnable.run;
-    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_GameRunnable.GameRunnable, "processLoopSleep")) alias processLoopSleep = org_allbinary_game_displayable_canvas_GameRunnable.GameRunnable.processLoopSleep;
+    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_GameRunnable.GameRunnable, "run") && __traits(getOverloads, org_allbinary_game_displayable_canvas_GameRunnable.GameRunnable, "run").length > 0) alias run = org_allbinary_game_displayable_canvas_GameRunnable.GameRunnable.run;
+    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_GameRunnable.GameRunnable, "processLoopSleep") && __traits(getOverloads, org_allbinary_game_displayable_canvas_GameRunnable.GameRunnable, "processLoopSleep").length > 0) alias processLoopSleep = org_allbinary_game_displayable_canvas_GameRunnable.GameRunnable.processLoopSleep;
     
 
     this(RunnableCanvas demoCanvas)

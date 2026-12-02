@@ -27,7 +27,7 @@ class ColorLessVectorAnimation : org_allbinary_animation_VectorAnimation.VectorA
     alias BasicColorFactory = org_allbinary_graphics_color_BasicColorFactory.BasicColorFactory;
     alias VectorAnimation = org_allbinary_animation_VectorAnimation.VectorAnimation;
     alias AnimationBehavior = org_allbinary_animation_AnimationBehavior.AnimationBehavior;
-    static if (__traits(hasMember, org_allbinary_animation_VectorAnimation.VectorAnimation, "paintXY")) alias paintXY = org_allbinary_animation_VectorAnimation.VectorAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_VectorAnimation.VectorAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_VectorAnimation.VectorAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_VectorAnimation.VectorAnimation.paintXY;
     
 
     this(int[][][] currentPoints, AnimationBehavior animationBehavior)

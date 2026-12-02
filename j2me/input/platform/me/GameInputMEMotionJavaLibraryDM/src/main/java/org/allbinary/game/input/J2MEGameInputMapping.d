@@ -31,9 +31,9 @@ class J2MEGameInputMapping : org_allbinary_game_input_mapping_PersistentInputMap
     alias J2MEKeyFactory = org_allbinary_game_input_J2MEKeyFactory.J2MEKeyFactory;
     alias GameKeyFactory = org_allbinary_game_input_GameKeyFactory.GameKeyFactory;
     alias Input = org_allbinary_game_input_Input.Input;
-    static if (__traits(hasMember, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "init_")) alias init_ = org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping.init_;
-    static if (__traits(hasMember, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "isDelete")) alias isDelete = org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping.isDelete;
-    static if (__traits(hasMember, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "isSystemInput")) alias isSystemInput = org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping.isSystemInput;
+    static if (__traits(hasMember, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "init_") && __traits(getOverloads, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "init_").length > 0) alias init_ = org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping.init_;
+    static if (__traits(hasMember, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "isDelete") && __traits(getOverloads, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "isDelete").length > 0) alias isDelete = org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping.isDelete;
+    static if (__traits(hasMember, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "isSystemInput") && __traits(getOverloads, org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping, "isSystemInput").length > 0) alias isSystemInput = org_allbinary_game_input_mapping_PersistentInputMapping.PersistentInputMapping.isSystemInput;
     
 
     this()

@@ -41,8 +41,8 @@ this()
 {
     this.jfields_SingleSensorGameUpdateProcessor();
 }
-    static if (__traits(hasMember, org_allbinary_input_gyro_SensorGameUpdateProcessor.SensorGameUpdateProcessor, "process")) alias process = org_allbinary_input_gyro_SensorGameUpdateProcessor.SensorGameUpdateProcessor.process;
-    static if (__traits(hasMember, org_allbinary_input_gyro_SensorGameUpdateProcessor.SensorGameUpdateProcessor, "sendNotifications")) alias sendNotifications = org_allbinary_input_gyro_SensorGameUpdateProcessor.SensorGameUpdateProcessor.sendNotifications;
+    static if (__traits(hasMember, org_allbinary_input_gyro_SensorGameUpdateProcessor.SensorGameUpdateProcessor, "process") && __traits(getOverloads, org_allbinary_input_gyro_SensorGameUpdateProcessor.SensorGameUpdateProcessor, "process").length > 0) alias process = org_allbinary_input_gyro_SensorGameUpdateProcessor.SensorGameUpdateProcessor.process;
+    static if (__traits(hasMember, org_allbinary_input_gyro_SensorGameUpdateProcessor.SensorGameUpdateProcessor, "sendNotifications") && __traits(getOverloads, org_allbinary_input_gyro_SensorGameUpdateProcessor.SensorGameUpdateProcessor, "sendNotifications").length > 0) alias sendNotifications = org_allbinary_input_gyro_SensorGameUpdateProcessor.SensorGameUpdateProcessor.sendNotifications;
     
 
     override void process(JObject anyType)

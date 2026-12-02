@@ -36,10 +36,10 @@ static void jclinit()
     jclinitDone = true;
     jcell_NO_PLAYER = new NoPlayer();
 }
-    static if (__traits(hasMember, org_allbinary_media_audio_BasicPlayer.BasicPlayer, "close")) alias close = org_allbinary_media_audio_BasicPlayer.BasicPlayer.close;
-    static if (__traits(hasMember, org_allbinary_media_audio_BasicPlayer.BasicPlayer, "getContentType")) alias getContentType = org_allbinary_media_audio_BasicPlayer.BasicPlayer.getContentType;
-    static if (__traits(hasMember, org_allbinary_media_audio_BasicPlayer.BasicPlayer, "getControl")) alias getControl = org_allbinary_media_audio_BasicPlayer.BasicPlayer.getControl;
-    static if (__traits(hasMember, org_allbinary_media_audio_BasicPlayer.BasicPlayer, "getControls")) alias getControls = org_allbinary_media_audio_BasicPlayer.BasicPlayer.getControls;
+    static if (__traits(hasMember, org_allbinary_media_audio_BasicPlayer.BasicPlayer, "close") && __traits(getOverloads, org_allbinary_media_audio_BasicPlayer.BasicPlayer, "close").length > 0) alias close = org_allbinary_media_audio_BasicPlayer.BasicPlayer.close;
+    static if (__traits(hasMember, org_allbinary_media_audio_BasicPlayer.BasicPlayer, "getContentType") && __traits(getOverloads, org_allbinary_media_audio_BasicPlayer.BasicPlayer, "getContentType").length > 0) alias getContentType = org_allbinary_media_audio_BasicPlayer.BasicPlayer.getContentType;
+    static if (__traits(hasMember, org_allbinary_media_audio_BasicPlayer.BasicPlayer, "getControl") && __traits(getOverloads, org_allbinary_media_audio_BasicPlayer.BasicPlayer, "getControl").length > 0) alias getControl = org_allbinary_media_audio_BasicPlayer.BasicPlayer.getControl;
+    static if (__traits(hasMember, org_allbinary_media_audio_BasicPlayer.BasicPlayer, "getControls") && __traits(getOverloads, org_allbinary_media_audio_BasicPlayer.BasicPlayer, "getControls").length > 0) alias getControls = org_allbinary_media_audio_BasicPlayer.BasicPlayer.getControls;
     
 
     this()

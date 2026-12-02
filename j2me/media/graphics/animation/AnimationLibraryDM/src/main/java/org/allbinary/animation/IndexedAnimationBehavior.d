@@ -25,7 +25,7 @@ class IndexedAnimationBehavior : org_allbinary_animation_AnimationBehavior.Anima
     int loopTotal;
     long elapsedTime;
     int loopIndex;
-    static if (__traits(hasMember, org_allbinary_animation_AnimationBehavior.AnimationBehavior, "reset")) alias reset = org_allbinary_animation_AnimationBehavior.AnimationBehavior.reset;
+    static if (__traits(hasMember, org_allbinary_animation_AnimationBehavior.AnimationBehavior, "reset") && __traits(getOverloads, org_allbinary_animation_AnimationBehavior.AnimationBehavior, "reset").length > 0) alias reset = org_allbinary_animation_AnimationBehavior.AnimationBehavior.reset;
     
 
     this(int loopTotal, long frameDelayTime)

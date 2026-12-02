@@ -29,6 +29,8 @@ class AbFileInputStream : java_io_FileInputStream.FileInputStream
     alias JFileNotFoundException = java_io_FileNotFoundException.JFileNotFoundException;
     alias AbFile = org_allbinary_logic_io_file_AbFile.AbFile;
     alias AbFileNativeUtil = org_allbinary_logic_io_file_AbFileNativeUtil.AbFileNativeUtil;
+    static if (__traits(hasMember, java_io_FileInputStream.FileInputStream, "createFromAbFile") && __traits(getOverloads, java_io_FileInputStream.FileInputStream, "createFromAbFile").length > 0) alias createFromAbFile = java_io_FileInputStream.FileInputStream.createFromAbFile;
+    static if (__traits(hasMember, java_io_FileInputStream.FileInputStream, "createFromFile") && __traits(getOverloads, java_io_FileInputStream.FileInputStream, "createFromFile").length > 0) alias createFromFile = java_io_FileInputStream.FileInputStream.createFromFile;
     
 
     this(string name)

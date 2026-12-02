@@ -49,7 +49,7 @@ private void jfields_SaveGameForm()
 {
     this.meUtil = MIDPUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "initCommands")) alias initCommands = org_allbinary_graphics_displayable_screen_CommandForm.CommandForm.initCommands;
+    static if (__traits(hasMember, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "initCommands") && __traits(getOverloads, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "initCommands").length > 0) alias initCommands = org_allbinary_graphics_displayable_screen_CommandForm.CommandForm.initCommands;
     
 
     static CommandForm createForm(CommandListener commandListener, string title, BasicColor backgrounBasicColor, BasicColor foregroundBasicColor)

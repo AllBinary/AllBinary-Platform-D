@@ -81,9 +81,9 @@ private void jfields_StartIntermissionPaintable()
     this.anchor = Anchor.TOP_LEFT;
     this.EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING;
 }
-    static if (__traits(hasMember, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "paint")) alias paint = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable.paint;
-    static if (__traits(hasMember, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "update")) alias update = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable.update;
-    static if (__traits(hasMember, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "setBasicColorP")) alias setBasicColorP = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable.setBasicColorP;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "paint") && __traits(getOverloads, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "paint").length > 0) alias paint = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "update") && __traits(getOverloads, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "update").length > 0) alias update = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable.update;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "setBasicColorP") && __traits(getOverloads, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "setBasicColorP").length > 0) alias setBasicColorP = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable.setBasicColorP;
     
 
     this(AllBinaryGameCanvas gameCanvas, string[] stringArray, BasicColor basicColor, Font font)

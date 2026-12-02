@@ -25,7 +25,7 @@ class SourceCollisionHelper : org_allbinary_game_collision_CollisionHelper.Colli
     alias CollidableCompositeLayer = org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer;
     alias AllBinaryLayer = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer;
     alias CollisionHelper = org_allbinary_game_collision_CollisionHelper.CollisionHelper;
-    static if (__traits(hasMember, org_allbinary_game_collision_CollisionHelper.CollisionHelper, "isCollidable")) alias isCollidable = org_allbinary_game_collision_CollisionHelper.CollisionHelper.isCollidable;
+    static if (__traits(hasMember, org_allbinary_game_collision_CollisionHelper.CollisionHelper, "isCollidable") && __traits(getOverloads, org_allbinary_game_collision_CollisionHelper.CollisionHelper, "isCollidable").length > 0) alias isCollidable = org_allbinary_game_collision_CollisionHelper.CollisionHelper.isCollidable;
     
 
     this(AllBinaryLayer layerInterface)

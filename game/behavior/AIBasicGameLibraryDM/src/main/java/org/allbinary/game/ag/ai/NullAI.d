@@ -23,7 +23,7 @@ class NullAI : org_allbinary_ai_ArtificialIntelligence.ArtificialIntelligence
 {
     alias ArtificialIntelligence = org_allbinary_ai_ArtificialIntelligence.ArtificialIntelligence;
     alias AllBinaryLayerManager = org_allbinary_layer_AllBinaryLayerManager.AllBinaryLayerManager;
-    static if (__traits(hasMember, org_allbinary_ai_ArtificialIntelligence.ArtificialIntelligence, "processAI")) alias processAI = org_allbinary_ai_ArtificialIntelligence.ArtificialIntelligence.processAI;
+    static if (__traits(hasMember, org_allbinary_ai_ArtificialIntelligence.ArtificialIntelligence, "processAI") && __traits(getOverloads, org_allbinary_ai_ArtificialIntelligence.ArtificialIntelligence, "processAI").length > 0) alias processAI = org_allbinary_ai_ArtificialIntelligence.ArtificialIntelligence.processAI;
     
 
     this()

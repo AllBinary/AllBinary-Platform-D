@@ -43,13 +43,13 @@ class XmlRpcClient : JObjectBase, org_apache_xmlrpc_XmlRpcHandler.XmlRpcHandler
 
     JObject execute(string method, BasicArrayList params)
     {
-        return NullUtil.getInstance().NULL_OBJECT;
+        return jboxAny(NullUtil.getInstance().NULL_OBJECT);
     }
     
 
     JObject executeWithCrypt(string method, BasicArrayList params, CryptInterface cryptInterface)
     {
-        return NullUtil.getInstance().NULL_OBJECT;
+        return jboxAny(NullUtil.getInstance().NULL_OBJECT);
     }
 }
 

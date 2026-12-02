@@ -167,13 +167,13 @@ private void jfields_GameCommandCanvas()
     this.menuForm = PaintableForm.getNullPaintableForm();
     this.isSingleKeyRepeatableProcessing = Features.getInstance().isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS);
 }
-    static if (__traits(hasMember, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyPressed")) alias keyPressed = org_allbinary_graphics_displayable_MyCanvas.MyCanvas.keyPressed;
-    static if (__traits(hasMember, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyReleased")) alias keyReleased = org_allbinary_graphics_displayable_MyCanvas.MyCanvas.keyReleased;
-    static if (__traits(hasMember, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyRepeated")) alias keyRepeated = org_allbinary_graphics_displayable_MyCanvas.MyCanvas.keyRepeated;
-    static if (__traits(hasMember, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyPressedByDevice")) alias keyPressedByDevice = org_allbinary_graphics_displayable_MyCanvas.MyCanvas.keyPressedByDevice;
-    static if (__traits(hasMember, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyReleasedByDevice")) alias keyReleasedByDevice = org_allbinary_graphics_displayable_MyCanvas.MyCanvas.keyReleasedByDevice;
-    static if (__traits(hasMember, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyRepeatedByDevice")) alias keyRepeatedByDevice = org_allbinary_graphics_displayable_MyCanvas.MyCanvas.keyRepeatedByDevice;
-    static if (__traits(hasMember, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "paint")) alias paint = org_allbinary_graphics_displayable_MyCanvas.MyCanvas.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyPressed") && __traits(getOverloads, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyPressed").length > 0) alias keyPressed = org_allbinary_graphics_displayable_MyCanvas.MyCanvas.keyPressed;
+    static if (__traits(hasMember, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyReleased") && __traits(getOverloads, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyReleased").length > 0) alias keyReleased = org_allbinary_graphics_displayable_MyCanvas.MyCanvas.keyReleased;
+    static if (__traits(hasMember, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyRepeated") && __traits(getOverloads, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyRepeated").length > 0) alias keyRepeated = org_allbinary_graphics_displayable_MyCanvas.MyCanvas.keyRepeated;
+    static if (__traits(hasMember, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyPressedByDevice") && __traits(getOverloads, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyPressedByDevice").length > 0) alias keyPressedByDevice = org_allbinary_graphics_displayable_MyCanvas.MyCanvas.keyPressedByDevice;
+    static if (__traits(hasMember, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyReleasedByDevice") && __traits(getOverloads, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyReleasedByDevice").length > 0) alias keyReleasedByDevice = org_allbinary_graphics_displayable_MyCanvas.MyCanvas.keyReleasedByDevice;
+    static if (__traits(hasMember, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyRepeatedByDevice") && __traits(getOverloads, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "keyRepeatedByDevice").length > 0) alias keyRepeatedByDevice = org_allbinary_graphics_displayable_MyCanvas.MyCanvas.keyRepeatedByDevice;
+    static if (__traits(hasMember, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "paint") && __traits(getOverloads, org_allbinary_graphics_displayable_MyCanvas.MyCanvas, "paint").length > 0) alias paint = org_allbinary_graphics_displayable_MyCanvas.MyCanvas.paint;
     
 
     this(CommandListener cmdListener, string name, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)

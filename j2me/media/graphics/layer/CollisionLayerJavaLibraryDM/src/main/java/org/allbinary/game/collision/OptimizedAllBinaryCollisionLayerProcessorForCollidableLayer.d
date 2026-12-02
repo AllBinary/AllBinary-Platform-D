@@ -33,8 +33,8 @@ class OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer : org_allbinar
     alias LayerProcessor = org_allbinary_layer_LayerProcessor.LayerProcessor;
     alias OptimizedAllBinaryCollisionLayerManager = org_allbinary_game_collision_OptimizedAllBinaryCollisionLayerManager.OptimizedAllBinaryCollisionLayerManager;
     alias CollidableBaseBehavior = org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior;
-    static if (__traits(hasMember, org_allbinary_layer_LayerProcessor.LayerProcessor, "processAt")) alias processAt = org_allbinary_layer_LayerProcessor.LayerProcessor.processAt;
-    static if (__traits(hasMember, org_allbinary_layer_LayerProcessor.LayerProcessor, "isProcessorLayer")) alias isProcessorLayer = org_allbinary_layer_LayerProcessor.LayerProcessor.isProcessorLayer;
+    static if (__traits(hasMember, org_allbinary_layer_LayerProcessor.LayerProcessor, "processAt") && __traits(getOverloads, org_allbinary_layer_LayerProcessor.LayerProcessor, "processAt").length > 0) alias processAt = org_allbinary_layer_LayerProcessor.LayerProcessor.processAt;
+    static if (__traits(hasMember, org_allbinary_layer_LayerProcessor.LayerProcessor, "isProcessorLayer") && __traits(getOverloads, org_allbinary_layer_LayerProcessor.LayerProcessor, "isProcessorLayer").length > 0) alias isProcessorLayer = org_allbinary_layer_LayerProcessor.LayerProcessor.isProcessorLayer;
     
 
     this()

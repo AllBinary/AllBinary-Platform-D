@@ -30,7 +30,7 @@ class ArrayAI : org_allbinary_game_ai_BasicAI.BasicAI
     alias AllBinaryLayerManager = org_allbinary_layer_AllBinaryLayerManager.AllBinaryLayerManager;
     alias BasicAI = org_allbinary_game_ai_BasicAI.BasicAI;
     private ArtificialIntelligenceInterface[] artificialIntelligenceInterfaceArray;
-    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "processAI")) alias processAI = org_allbinary_game_ai_BasicAI.BasicAI.processAI;
+    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "processAI") && __traits(getOverloads, org_allbinary_game_ai_BasicAI.BasicAI, "processAI").length > 0) alias processAI = org_allbinary_game_ai_BasicAI.BasicAI.processAI;
     
 
     this(ArtificialIntelligenceInterface[] artificialIntelligenceInterface, AllBinaryLayer ownerLayerInterface, GameInput gameInput)

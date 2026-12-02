@@ -76,7 +76,7 @@ private void jfields_OpenGLESImage()
     this.imageProcessor = OpenGLESImageProcessor.getInstance();
     this.openGLESImageTranslate = OpenGLESImageTranslate.getInstance();
 }
-    static if (__traits(hasMember, javax_microedition_lcdui_Image.Image, "getType")) alias getType = javax_microedition_lcdui_Image.Image.getType;
+    static if (__traits(hasMember, javax_microedition_lcdui_Image.Image, "getType") && __traits(getOverloads, javax_microedition_lcdui_Image.Image, "getType").length > 0) alias getType = javax_microedition_lcdui_Image.Image.getType;
     
 
     this(Image image, PlatformBitmapBaseFactory bitmapFactory, PlatformTextureBaseFactory textureFactory)

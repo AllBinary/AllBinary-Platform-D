@@ -54,7 +54,7 @@ static void jclinit()
         string SIZE_FOUR = SMALL;
         string SIZE_FIVE = SMALL;
         string SIZE_SIX = SMALL;
-        string[] SIZE = cast(string[])[SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX];
+        string[] SIZE = jtyped(cast(string[])[SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX]);
         super.init_(ROOT, SIZE);
     }
 }

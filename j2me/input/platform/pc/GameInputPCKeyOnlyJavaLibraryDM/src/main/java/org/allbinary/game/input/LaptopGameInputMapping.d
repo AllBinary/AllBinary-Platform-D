@@ -25,7 +25,7 @@ class LaptopGameInputMapping : org_allbinary_game_input_PCGameInputMapping.PCGam
     alias InputToGameKeyMapping = org_allbinary_game_input_mapping_InputToGameKeyMapping.InputToGameKeyMapping;
     alias PCGameInputMapping = org_allbinary_game_input_PCGameInputMapping.PCGameInputMapping;
     alias LaptopDefaultGameInputMapping = org_allbinary_game_input_LaptopDefaultGameInputMapping.LaptopDefaultGameInputMapping;
-    static if (__traits(hasMember, org_allbinary_game_input_PCGameInputMapping.PCGameInputMapping, "getDefault")) alias getDefault = org_allbinary_game_input_PCGameInputMapping.PCGameInputMapping.getDefault;
+    static if (__traits(hasMember, org_allbinary_game_input_PCGameInputMapping.PCGameInputMapping, "getDefault") && __traits(getOverloads, org_allbinary_game_input_PCGameInputMapping.PCGameInputMapping, "getDefault").length > 0) alias getDefault = org_allbinary_game_input_PCGameInputMapping.PCGameInputMapping.getDefault;
     
 
     override InputToGameKeyMapping getDefault()

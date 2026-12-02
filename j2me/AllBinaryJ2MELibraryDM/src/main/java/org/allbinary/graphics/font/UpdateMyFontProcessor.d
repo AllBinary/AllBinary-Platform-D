@@ -26,7 +26,7 @@ class UpdateMyFontProcessor : org_allbinary_graphics_font_MyFontProcessor.MyFont
     alias MyFontProcessor = org_allbinary_graphics_font_MyFontProcessor.MyFontProcessor;
     alias UpdateMyFontInterface = org_allbinary_graphics_font_UpdateMyFontInterface.UpdateMyFontInterface;
     private UpdateMyFontInterface updateMeasurementProcessor;
-    static if (__traits(hasMember, org_allbinary_graphics_font_MyFontProcessor.MyFontProcessor, "process")) alias process = org_allbinary_graphics_font_MyFontProcessor.MyFontProcessor.process;
+    static if (__traits(hasMember, org_allbinary_graphics_font_MyFontProcessor.MyFontProcessor, "process") && __traits(getOverloads, org_allbinary_graphics_font_MyFontProcessor.MyFontProcessor, "process").length > 0) alias process = org_allbinary_graphics_font_MyFontProcessor.MyFontProcessor.process;
     
 
     this(UpdateMyFontInterface keyValueDrawCharArray)

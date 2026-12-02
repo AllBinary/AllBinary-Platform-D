@@ -53,10 +53,10 @@ private void jfields_CaptionAnimationHelper()
     this.textAnimation = new TextAnimation(StringUtil.getInstance().EMPTY_STRING, AnimationBehavior.getInstance());
     this.animation = NullAnimationFactory.getFactoryInstance().getInstance(0);
 }
-    static if (__traits(hasMember, org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase, "isShowing")) alias isShowing = org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase.isShowing;
-    static if (__traits(hasMember, org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase, "tick")) alias tick = org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase.tick;
-    static if (__traits(hasMember, org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase, "update")) alias update = org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase.update;
-    static if (__traits(hasMember, org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase, "paintXY")) alias paintXY = org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase, "isShowing") && __traits(getOverloads, org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase, "isShowing").length > 0) alias isShowing = org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase.isShowing;
+    static if (__traits(hasMember, org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase, "tick") && __traits(getOverloads, org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase, "tick").length > 0) alias tick = org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase.tick;
+    static if (__traits(hasMember, org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase, "update") && __traits(getOverloads, org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase, "update").length > 0) alias update = org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase.update;
+    static if (__traits(hasMember, org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase, "paintXY") && __traits(getOverloads, org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase, "paintXY").length > 0) alias paintXY = org_allbinary_animation_caption_CaptionAnimationHelperBase.CaptionAnimationHelperBase.paintXY;
     
 
     this(Animation captionAnimation, int captionDx, int captionDy, int dx, int dy)

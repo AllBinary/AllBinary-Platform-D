@@ -69,11 +69,11 @@ this()
 {
     this.jfields_LayerManagerLogging();
 }
-    static if (__traits(hasMember, org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase, "append")) alias append = org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase.append;
-    static if (__traits(hasMember, org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase, "appendAt")) alias appendAt = org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase.appendAt;
-    static if (__traits(hasMember, org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase, "remove")) alias remove = org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase.remove;
-    static if (__traits(hasMember, org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase, "removeResult")) alias removeResult = org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase.removeResult;
-    static if (__traits(hasMember, org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase, "clear")) alias clear = org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase.clear;
+    static if (__traits(hasMember, org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase, "append") && __traits(getOverloads, org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase, "append").length > 0) alias append = org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase.append;
+    static if (__traits(hasMember, org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase, "appendAt") && __traits(getOverloads, org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase, "appendAt").length > 0) alias appendAt = org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase.appendAt;
+    static if (__traits(hasMember, org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase, "remove") && __traits(getOverloads, org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase, "remove").length > 0) alias remove = org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase.remove;
+    static if (__traits(hasMember, org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase, "removeResult") && __traits(getOverloads, org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase, "removeResult").length > 0) alias removeResult = org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase.removeResult;
+    static if (__traits(hasMember, org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase, "clear") && __traits(getOverloads, org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase, "clear").length > 0) alias clear = org_allbinary_layer_LayerManagerLoggingBase.LayerManagerLoggingBase.clear;
     
 
     static LayerManagerLogging getInstance()

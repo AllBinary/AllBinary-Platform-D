@@ -35,7 +35,7 @@ class UpDownVectorAI : org_allbinary_game_ai_BasicAI.BasicAI
     alias BasicDecimal = org_allbinary_logic_math_BasicDecimal.BasicDecimal;
     private BasicVelocityProperties velocityInterface;
     private int index = 0;
-    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "processAI")) alias processAI = org_allbinary_game_ai_BasicAI.BasicAI.processAI;
+    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "processAI") && __traits(getOverloads, org_allbinary_game_ai_BasicAI.BasicAI, "processAI").length > 0) alias processAI = org_allbinary_game_ai_BasicAI.BasicAI.processAI;
     
 
     this(AllBinaryLayer ownerLayerInterface, GameInput gameInput)

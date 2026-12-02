@@ -26,7 +26,7 @@ static void jclinit()
 {
     if (jclinitDone) { return; }
     jclinitDone = true;
-    jcell_points = cast(int[][][])[cast(int[][])[cast(int[])[2, 1], cast(int[])[3, 2], cast(int[])[3, 2], cast(int[])[4, 1], cast(int[])[4, 1], cast(int[])[5, 1], cast(int[])[5, 1], cast(int[])[6, 2], cast(int[])[6, 2], cast(int[])[6, 3], cast(int[])[6, 3], cast(int[])[3, 6], cast(int[])[3, 6], cast(int[])[0, 3], cast(int[])[0, 3], cast(int[])[0, 2], cast(int[])[0, 2], cast(int[])[1, 1], cast(int[])[1, 1], cast(int[])[2, 1], cast(int[])[1000, 1000]]];
+    jcell_points = jtyped(cast(int[][][])[jtyped(cast(int[][])[jtyped(cast(int[])[2, 1]), jtyped(cast(int[])[3, 2]), jtyped(cast(int[])[3, 2]), jtyped(cast(int[])[4, 1]), jtyped(cast(int[])[4, 1]), jtyped(cast(int[])[5, 1]), jtyped(cast(int[])[5, 1]), jtyped(cast(int[])[6, 2]), jtyped(cast(int[])[6, 2]), jtyped(cast(int[])[6, 3]), jtyped(cast(int[])[6, 3]), jtyped(cast(int[])[3, 6]), jtyped(cast(int[])[3, 6]), jtyped(cast(int[])[0, 3]), jtyped(cast(int[])[0, 3]), jtyped(cast(int[])[0, 2]), jtyped(cast(int[])[0, 2]), jtyped(cast(int[])[1, 1]), jtyped(cast(int[])[1, 1]), jtyped(cast(int[])[2, 1]), jtyped(cast(int[])[1000, 1000])])]);
 }
 }
 

@@ -47,14 +47,14 @@ static void jclinit()
 
     Image createImageWH(int width, int height)
     {
-        Image image = GameFeatureImageCacheFactory.getInstance().get(jclassName(this), width, height);
+        Image image = jcast!(Image)(GameFeatureImageCacheFactory.getInstance().get(jclassName(this), width, height));
         return image;
     }
     
 
     Image createImage(int width, int height, float maxScaleX, float maxScaleY)
     {
-        Image image = GameFeatureImageCacheFactory.getInstance().get(jclassName(this), jdoubleToInt((cast(float) (width) * maxScaleX)) + 1, jdoubleToInt((cast(float) (height) * maxScaleY)) + 1);
+        Image image = jcast!(Image)(GameFeatureImageCacheFactory.getInstance().get(jclassName(this), jdoubleToInt((cast(float) (width) * maxScaleX)) + 1, jdoubleToInt((cast(float) (height) * maxScaleY)) + 1));
         return image;
     }
 }

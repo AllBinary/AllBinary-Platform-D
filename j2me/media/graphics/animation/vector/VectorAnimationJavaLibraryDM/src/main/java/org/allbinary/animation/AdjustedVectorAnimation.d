@@ -29,7 +29,7 @@ class AdjustedVectorAnimation : org_allbinary_animation_VectorAnimation.VectorAn
     alias AnimationBehavior = org_allbinary_animation_AnimationBehavior.AnimationBehavior;
     private int dx;
     private int dy;
-    static if (__traits(hasMember, org_allbinary_animation_VectorAnimation.VectorAnimation, "paintXY")) alias paintXY = org_allbinary_animation_VectorAnimation.VectorAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_VectorAnimation.VectorAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_VectorAnimation.VectorAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_VectorAnimation.VectorAnimation.paintXY;
     
 
     this(int[][][] currentPoints, BasicColor basicColor, int dx, int dy, AnimationBehavior animationBehavior)

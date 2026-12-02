@@ -34,8 +34,8 @@ static void jclinit()
     jclinitDone = true;
     jcell_SINGLETON = new NoPlayerGameInput();
 }
-    static if (__traits(hasMember, org_allbinary_game_input_PlayerGameInput.PlayerGameInput, "onDownGameKeyEvent")) alias onDownGameKeyEvent = org_allbinary_game_input_PlayerGameInput.PlayerGameInput.onDownGameKeyEvent;
-    static if (__traits(hasMember, org_allbinary_game_input_PlayerGameInput.PlayerGameInput, "onUpGameKeyEvent")) alias onUpGameKeyEvent = org_allbinary_game_input_PlayerGameInput.PlayerGameInput.onUpGameKeyEvent;
+    static if (__traits(hasMember, org_allbinary_game_input_PlayerGameInput.PlayerGameInput, "onDownGameKeyEvent") && __traits(getOverloads, org_allbinary_game_input_PlayerGameInput.PlayerGameInput, "onDownGameKeyEvent").length > 0) alias onDownGameKeyEvent = org_allbinary_game_input_PlayerGameInput.PlayerGameInput.onDownGameKeyEvent;
+    static if (__traits(hasMember, org_allbinary_game_input_PlayerGameInput.PlayerGameInput, "onUpGameKeyEvent") && __traits(getOverloads, org_allbinary_game_input_PlayerGameInput.PlayerGameInput, "onUpGameKeyEvent").length > 0) alias onUpGameKeyEvent = org_allbinary_game_input_PlayerGameInput.PlayerGameInput.onUpGameKeyEvent;
     
 
     static NoPlayerGameInput getInstance()

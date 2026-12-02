@@ -29,7 +29,7 @@ class ScoreHudWidget : org_allbinary_game_ag_layer_hud_basic_NumberStringHud.Num
     alias NumberStringHud = org_allbinary_game_ag_layer_hud_basic_NumberStringHud.NumberStringHud;
     alias BasicColor = org_allbinary_graphics_color_BasicColor.BasicColor;
     alias BasicColorFactory = org_allbinary_graphics_color_BasicColorFactory.BasicColorFactory;
-    static if (__traits(hasMember, org_allbinary_game_ag_layer_hud_basic_NumberStringHud.NumberStringHud, "updateMeasurement")) alias updateMeasurement = org_allbinary_game_ag_layer_hud_basic_NumberStringHud.NumberStringHud.updateMeasurement;
+    static if (__traits(hasMember, org_allbinary_game_ag_layer_hud_basic_NumberStringHud.NumberStringHud, "updateMeasurement") && __traits(getOverloads, org_allbinary_game_ag_layer_hud_basic_NumberStringHud.NumberStringHud, "updateMeasurement").length > 0) alias updateMeasurement = org_allbinary_game_ag_layer_hud_basic_NumberStringHud.NumberStringHud.updateMeasurement;
     
 
     static ScoreHudWidget getInstance(int maxscore, int location, int direction)

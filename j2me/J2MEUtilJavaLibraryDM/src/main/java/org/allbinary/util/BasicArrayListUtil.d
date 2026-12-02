@@ -69,7 +69,7 @@ this()
     JObject getRandom(BasicArrayList list)
     {
         int i_random = this.getRandomIndex(list);
-        return list.objectArray[i_random];
+        return jboxAny(list.objectArray[i_random]);
     }
     
 

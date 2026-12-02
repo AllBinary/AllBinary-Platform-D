@@ -24,7 +24,7 @@ class MidletExitProcessor : org_allbinary_canvas_Processor.Processor
     alias MIDlet = javax_microedition_midlet_MIDlet.MIDlet;
     alias Processor = org_allbinary_canvas_Processor.Processor;
     private MIDlet midlet;
-    static if (__traits(hasMember, org_allbinary_canvas_Processor.Processor, "process")) alias process = org_allbinary_canvas_Processor.Processor.process;
+    static if (__traits(hasMember, org_allbinary_canvas_Processor.Processor, "process") && __traits(getOverloads, org_allbinary_canvas_Processor.Processor, "process").length > 0) alias process = org_allbinary_canvas_Processor.Processor.process;
     
 
     this(MIDlet midlet)

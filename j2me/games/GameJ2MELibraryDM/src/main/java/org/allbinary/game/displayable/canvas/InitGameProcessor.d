@@ -26,7 +26,7 @@ class InitGameProcessor : org_allbinary_canvas_Processor.Processor
     alias ProgressCanvasFactory = org_allbinary_graphics_canvas_transition_progress_ProgressCanvasFactory.ProgressCanvasFactory;
     alias AllBinaryGameCanvas = org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas;
     private AllBinaryGameCanvas gameCanvas;
-    static if (__traits(hasMember, org_allbinary_canvas_Processor.Processor, "process")) alias process = org_allbinary_canvas_Processor.Processor.process;
+    static if (__traits(hasMember, org_allbinary_canvas_Processor.Processor, "process") && __traits(getOverloads, org_allbinary_canvas_Processor.Processor, "process").length > 0) alias process = org_allbinary_canvas_Processor.Processor.process;
     
 
     this(AllBinaryGameCanvas gameCanvas)

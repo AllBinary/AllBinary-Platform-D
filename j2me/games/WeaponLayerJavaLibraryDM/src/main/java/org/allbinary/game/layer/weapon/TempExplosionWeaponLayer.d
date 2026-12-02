@@ -34,7 +34,7 @@ private void jfields_TempExplosionWeaponLayer()
     this.weaponProperties = new WeaponProperties(-1L, -1L, 0, 1000, cast(short) (0));
     this.timeDelayHelper = new TimeDelayHelper(0);
 }
-    static if (__traits(hasMember, org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer, "processTick")) alias processTick = org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer.processTick;
+    static if (__traits(hasMember, org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer, "processTick") && __traits(getOverloads, org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer, "processTick").length > 0) alias processTick = org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer.processTick;
     
 
     this(string name, Movement movement, Animation animationInterface, Rectangle rectangle, ViewPositionBase viewPosition, int timeDelay)

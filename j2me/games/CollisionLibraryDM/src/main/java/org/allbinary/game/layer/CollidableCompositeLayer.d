@@ -65,9 +65,9 @@ private void jfields_CollidableCompositeLayer()
 {
     this.collidableInferface = CollidableNeverCollideBehaviorFactory.getInstance().createBehavior();
 }
-    static if (__traits(hasMember, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "implmentsCollidableInterface")) alias implmentsCollidableInterface = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer.implmentsCollidableInterface;
-    static if (__traits(hasMember, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "toStringAppend")) alias toStringAppend = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer.toStringAppend;
-    static if (__traits(hasMember, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "toString")) alias toString = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer.toString;
+    static if (__traits(hasMember, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "implmentsCollidableInterface") && __traits(getOverloads, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "implmentsCollidableInterface").length > 0) alias implmentsCollidableInterface = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer.implmentsCollidableInterface;
+    static if (__traits(hasMember, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "toStringAppend") && __traits(getOverloads, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "toStringAppend").length > 0) alias toStringAppend = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer.toStringAppend;
+    static if (__traits(hasMember, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "toString") && __traits(getOverloads, org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer, "toString").length > 0) alias toString = org_allbinary_game_layer_AllBinaryGameLayer.AllBinaryGameLayer.toString;
     
 
     static CollidableCompositeLayer getNullInstance()

@@ -29,8 +29,8 @@ class OptimizedTickableLayerProcessor : org_allbinary_layer_LayerProcessor.Layer
     alias AllBinaryLayerManager = org_allbinary_layer_AllBinaryLayerManager.AllBinaryLayerManager;
     alias LayerProcessor = org_allbinary_layer_LayerProcessor.LayerProcessor;
     alias OptimizedTickableLayerManager = org_allbinary_game_tick_OptimizedTickableLayerManager.OptimizedTickableLayerManager;
-    static if (__traits(hasMember, org_allbinary_layer_LayerProcessor.LayerProcessor, "processAt")) alias processAt = org_allbinary_layer_LayerProcessor.LayerProcessor.processAt;
-    static if (__traits(hasMember, org_allbinary_layer_LayerProcessor.LayerProcessor, "isProcessorLayer")) alias isProcessorLayer = org_allbinary_layer_LayerProcessor.LayerProcessor.isProcessorLayer;
+    static if (__traits(hasMember, org_allbinary_layer_LayerProcessor.LayerProcessor, "processAt") && __traits(getOverloads, org_allbinary_layer_LayerProcessor.LayerProcessor, "processAt").length > 0) alias processAt = org_allbinary_layer_LayerProcessor.LayerProcessor.processAt;
+    static if (__traits(hasMember, org_allbinary_layer_LayerProcessor.LayerProcessor, "isProcessorLayer") && __traits(getOverloads, org_allbinary_layer_LayerProcessor.LayerProcessor, "isProcessorLayer").length > 0) alias isProcessorLayer = org_allbinary_layer_LayerProcessor.LayerProcessor.isProcessorLayer;
     
 
     this()

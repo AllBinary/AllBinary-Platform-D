@@ -51,8 +51,8 @@ private void jfields_NoHighScoresFactory()
     this.logUtil = LogUtil.getInstance();
     this.NO_HIGH_SCORES = new HighScores[](0);
 }
-    static if (__traits(hasMember, org_allbinary_game_score_HighScoresBase.HighScoresBase, "fetchHighScores")) alias fetchHighScores = org_allbinary_game_score_HighScoresBase.HighScoresBase.fetchHighScores;
-    static if (__traits(hasMember, org_allbinary_game_score_HighScoresBase.HighScoresBase, "createHighScoresHelper")) alias createHighScoresHelper = org_allbinary_game_score_HighScoresBase.HighScoresBase.createHighScoresHelper;
+    static if (__traits(hasMember, org_allbinary_game_score_HighScoresBase.HighScoresBase, "fetchHighScores") && __traits(getOverloads, org_allbinary_game_score_HighScoresBase.HighScoresBase, "fetchHighScores").length > 0) alias fetchHighScores = org_allbinary_game_score_HighScoresBase.HighScoresBase.fetchHighScores;
+    static if (__traits(hasMember, org_allbinary_game_score_HighScoresBase.HighScoresBase, "createHighScoresHelper") && __traits(getOverloads, org_allbinary_game_score_HighScoresBase.HighScoresBase, "createHighScoresHelper").length > 0) alias createHighScoresHelper = org_allbinary_game_score_HighScoresBase.HighScoresBase.createHighScoresHelper;
     
 
     static NoHighScoresFactory getInstance()

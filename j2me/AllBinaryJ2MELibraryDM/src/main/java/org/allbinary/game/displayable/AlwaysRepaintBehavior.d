@@ -41,8 +41,9 @@ static void jclinit()
     jclinitDone = true;
     jcell_instanceC = new AlwaysRepaintBehavior();
 }
-    static if (__traits(hasMember, org_allbinary_game_displayable_RepaintBehavior.RepaintBehavior, "repaint")) alias repaint = org_allbinary_game_displayable_RepaintBehavior.RepaintBehavior.repaint;
-    static if (__traits(hasMember, org_allbinary_game_displayable_RepaintBehavior.RepaintBehavior, "onChangeRepaint")) alias onChangeRepaint = org_allbinary_game_displayable_RepaintBehavior.RepaintBehavior.onChangeRepaint;
+    static if (__traits(hasMember, org_allbinary_game_displayable_RepaintBehavior.RepaintBehavior, "getInstance") && __traits(getOverloads, org_allbinary_game_displayable_RepaintBehavior.RepaintBehavior, "getInstance").length > 0) alias getInstance = org_allbinary_game_displayable_RepaintBehavior.RepaintBehavior.getInstance;
+    static if (__traits(hasMember, org_allbinary_game_displayable_RepaintBehavior.RepaintBehavior, "repaint") && __traits(getOverloads, org_allbinary_game_displayable_RepaintBehavior.RepaintBehavior, "repaint").length > 0) alias repaint = org_allbinary_game_displayable_RepaintBehavior.RepaintBehavior.repaint;
+    static if (__traits(hasMember, org_allbinary_game_displayable_RepaintBehavior.RepaintBehavior, "onChangeRepaint") && __traits(getOverloads, org_allbinary_game_displayable_RepaintBehavior.RepaintBehavior, "onChangeRepaint").length > 0) alias onChangeRepaint = org_allbinary_game_displayable_RepaintBehavior.RepaintBehavior.onChangeRepaint;
     
 
     static AlwaysRepaintBehavior getInstance()

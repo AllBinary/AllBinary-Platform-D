@@ -25,7 +25,7 @@ class NoThirdPartyStore : org_allbinary_thirdparty_store_ThirdPartyStore.ThirdPa
     alias StringUtil = org_allbinary_logic_string_StringUtil.StringUtil;
     alias AbeClientInformationInterface = org_allbinary_logic_system_security_licensing_AbeClientInformationInterface.AbeClientInformationInterface;
     alias ThirdPartyStore = org_allbinary_thirdparty_store_ThirdPartyStore.ThirdPartyStore;
-    static if (__traits(hasMember, org_allbinary_thirdparty_store_ThirdPartyStore.ThirdPartyStore, "authorize")) alias authorize = org_allbinary_thirdparty_store_ThirdPartyStore.ThirdPartyStore.authorize;
+    static if (__traits(hasMember, org_allbinary_thirdparty_store_ThirdPartyStore.ThirdPartyStore, "authorize") && __traits(getOverloads, org_allbinary_thirdparty_store_ThirdPartyStore.ThirdPartyStore, "authorize").length > 0) alias authorize = org_allbinary_thirdparty_store_ThirdPartyStore.ThirdPartyStore.authorize;
     
 
     this()

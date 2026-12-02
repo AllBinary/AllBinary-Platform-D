@@ -274,24 +274,24 @@ private void jfields_StartCanvas()
     this.gameKeyEventFactory = GameKeyEventFactory.getInstance();
     this.baseGameStatistics = GameStatisticsFactory.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "initCommands")) alias initCommands = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.initCommands;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyPressed")) alias keyPressed = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.keyPressed;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyReleased")) alias keyReleased = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.keyReleased;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyRepeated")) alias keyRepeated = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.keyRepeated;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyPressedByDevice")) alias keyPressedByDevice = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.keyPressedByDevice;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyReleasedByDevice")) alias keyReleasedByDevice = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.keyReleasedByDevice;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyRepeatedByDevice")) alias keyRepeatedByDevice = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.keyRepeatedByDevice;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "pause")) alias pause = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.pause;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "unPause")) alias unPause = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.unPause;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "isPausable")) alias isPausable = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.isPausable;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "paint")) alias paint = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.paint;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "process")) alias process = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.process;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "run")) alias run = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.run;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "setRunning")) alias setRunning = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.setRunning;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "isSingleThread")) alias isSingleThread = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.isSingleThread;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "getTitle")) alias getTitle = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.getTitle;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "isPaused")) alias isPaused = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.isPaused;
-    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "getType")) alias getType = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.getType;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "initCommands") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "initCommands").length > 0) alias initCommands = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.initCommands;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyPressed") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyPressed").length > 0) alias keyPressed = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.keyPressed;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyReleased") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyReleased").length > 0) alias keyReleased = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.keyReleased;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyRepeated") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyRepeated").length > 0) alias keyRepeated = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.keyRepeated;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyPressedByDevice") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyPressedByDevice").length > 0) alias keyPressedByDevice = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.keyPressedByDevice;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyReleasedByDevice") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyReleasedByDevice").length > 0) alias keyReleasedByDevice = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.keyReleasedByDevice;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyRepeatedByDevice") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "keyRepeatedByDevice").length > 0) alias keyRepeatedByDevice = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.keyRepeatedByDevice;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "pause") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "pause").length > 0) alias pause = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.pause;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "unPause") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "unPause").length > 0) alias unPause = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.unPause;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "isPausable") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "isPausable").length > 0) alias isPausable = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.isPausable;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "paint") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "paint").length > 0) alias paint = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.paint;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "process") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "process").length > 0) alias process = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.process;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "run") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "run").length > 0) alias run = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.run;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "setRunning") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "setRunning").length > 0) alias setRunning = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.setRunning;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "isSingleThread") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "isSingleThread").length > 0) alias isSingleThread = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.isSingleThread;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "getTitle") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "getTitle").length > 0) alias getTitle = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.getTitle;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "isPaused") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "isPaused").length > 0) alias isPaused = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.isPaused;
+    static if (__traits(hasMember, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "getType") && __traits(getOverloads, org_allbinary_canvas_RunnableCanvas.RunnableCanvas, "getType").length > 0) alias getType = org_allbinary_canvas_RunnableCanvas.RunnableCanvas.getType;
     
 
     this(AbeClientInformationInterface abeClientInformation, CommandListener commandListener, HighScoresFactoryInterface highScoresFactoryInterface, Paintable paintable, InitUpdatePaintable overlayPaintable, BasicBuildGameInitializerFactory gameInitializationInterfaceFactoryInterface, bool isContinue)
@@ -342,7 +342,7 @@ private void jfields_StartCanvas()
     {
         GameCommandsFactory gameCommandsFactory = GameCommandsFactory.getInstance();
         if (J2MEUtil.isHTML()) {
-            JObject[] commandArray = cast(JObject[])[gameCommandsFactory.START_COMMAND, HighScoreCommands.getInstance().DISPLAY, GameInputMappingCanvas.DISPLAY, gameCommandsFactory.DISPLAY_ABOUT];
+            JObject[] commandArray = jobjects(gameCommandsFactory.START_COMMAND, HighScoreCommands.getInstance().DISPLAY, GameInputMappingCanvas.DISPLAY, gameCommandsFactory.DISPLAY_ABOUT);
             return commandArray;
         } else {
             BasicArrayList commandList = new BasicArrayListD();

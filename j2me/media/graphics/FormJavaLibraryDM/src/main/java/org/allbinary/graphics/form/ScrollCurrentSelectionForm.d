@@ -74,11 +74,11 @@ private void jfields_ScrollCurrentSelectionForm()
     this.processor = Processor.getInstance();
     this.preItemIndexDx = ItemIndexDx.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "init_")) alias init_ = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.init_;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "getDiffX")) alias getDiffX = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.getDiffX;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "getDx")) alias getDx = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.getDx;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "getDy")) alias getDy = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.getDy;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "paint")) alias paint = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "init_") && __traits(getOverloads, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "init_").length > 0) alias init_ = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.init_;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "getDiffX") && __traits(getOverloads, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "getDiffX").length > 0) alias getDiffX = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.getDiffX;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "getDx") && __traits(getOverloads, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "getDx").length > 0) alias getDx = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.getDx;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "getDy") && __traits(getOverloads, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "getDy").length > 0) alias getDy = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.getDy;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "paint") && __traits(getOverloads, org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm, "paint").length > 0) alias paint = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm.paint;
     
 
     this(string title, ABCustomItem[] items, ItemPaintableFactory formPaintableFactory, int border, int adjustedExtraBorder, bool moveForSmallScreen, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)
@@ -129,7 +129,7 @@ private void jfields_ScrollCurrentSelectionForm()
         int totalWidth = 0;
         ABCustomItem item;
         for (int index = 0; index < size; index++) {
-            item = this.get(index);
+            item = jcast!(ABCustomItem)(this.get(index));
             totalWidth += item.getMinimumWidth() + this.border;
         }
         this.dx = this.x + (this.rectangle.getWidth() >> 1) - (totalWidth >> 1);
@@ -149,7 +149,7 @@ private void jfields_ScrollCurrentSelectionForm()
         int size = this.size();
         ABCustomItem item2;
         for (int index = 0; index < size; index++) {
-            item2 = this.get(index);
+            item2 = jcast!(ABCustomItem)(this.get(index));
             if (this.maxWidth < item2.getMinimumWidth()) {
                 this.maxWidth = item2.getMinimumWidth();
             }
@@ -217,7 +217,7 @@ private void jfields_ScrollCurrentSelectionForm()
             FormTypeFactory formTypeFactory = FormTypeFactory.getInstance();
             ABCustomItem item;
             for (int index = 0; index < size; index++) {
-                item = this.get(index);
+                item = jcast!(ABCustomItem)(this.get(index));
                 int diffX = this.preItemIndexDx.getDx(index, item, this.dx, this.dy);
                 if (index == this.getSelectedIndex()) {
                     delta = this.paintItem(graphics, index, item, deltaX + diffX, deltaY);

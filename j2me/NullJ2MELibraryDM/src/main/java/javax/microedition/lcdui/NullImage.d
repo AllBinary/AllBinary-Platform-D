@@ -16,9 +16,11 @@
 module javax_microedition_lcdui_NullImage;
 
 import jall;
+static import javax_microedition_lcdui_Image;
 
 class NullImage : JObjectBase
 {
+    alias Image = javax_microedition_lcdui_Image.Image;
     private static __gshared Image[] jcell_NULL_IMAGE_ARRAY;
     static ref Image[] NULL_IMAGE_ARRAY() { jclinit(); return jcell_NULL_IMAGE_ARRAY; }
     private static __gshared Image jcell_NULL_IMAGE;

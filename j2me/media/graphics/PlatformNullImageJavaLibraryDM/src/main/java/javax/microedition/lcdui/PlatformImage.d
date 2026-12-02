@@ -18,17 +18,21 @@ module javax_microedition_lcdui_PlatformImage;
 import jall;
 static import org_allbinary_logic_NullUtil;
 static import javax_microedition_lcdui_NullImage;
+static import javax_microedition_lcdui_Image;
+static import javax_microedition_lcdui_Graphics;
 
 //PlatformNullImageJavaLibrary
 class PlatformImage : JObjectBase
 {
     alias NullUtil = org_allbinary_logic_NullUtil.NullUtil;
     alias NullImage = javax_microedition_lcdui_NullImage.NullImage;
+    alias Image = javax_microedition_lcdui_Image.Image;
+    alias Graphics = javax_microedition_lcdui_Graphics.Graphics;
     
 
     JObject getImage(JObject graphicsSurface2)
     {
-        return NullImage.NULL_IMAGE;
+        return jboxAny(NullImage.NULL_IMAGE);
     }
     
 

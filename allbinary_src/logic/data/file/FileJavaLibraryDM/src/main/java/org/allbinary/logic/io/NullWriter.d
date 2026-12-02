@@ -32,6 +32,9 @@ static void jclinit()
     jclinitDone = true;
     jcell_NULL_WRITER = new NullWriter();
 }
+    static if (__traits(hasMember, java_io_Writer.Writer, "write") && __traits(getOverloads, java_io_Writer.Writer, "write").length > 0) alias write = java_io_Writer.Writer.write;
+    static if (__traits(hasMember, java_io_Writer.Writer, "flush") && __traits(getOverloads, java_io_Writer.Writer, "flush").length > 0) alias flush = java_io_Writer.Writer.flush;
+    static if (__traits(hasMember, java_io_Writer.Writer, "close") && __traits(getOverloads, java_io_Writer.Writer, "close").length > 0) alias close = java_io_Writer.Writer.close;
     
 
     override void write(int c)

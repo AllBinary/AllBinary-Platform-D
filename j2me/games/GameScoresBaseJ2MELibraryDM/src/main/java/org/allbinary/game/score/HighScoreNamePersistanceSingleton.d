@@ -179,7 +179,7 @@ this()
         } catch (JException e) {
             this.save(abeClientInformation, gameInfo, this.name);
             this.logUtil.putF(jstr(new StringMaker().append(this.commonStrings.EXCEPTION_LABEL).append(ExceptionUtil.getInstance().getStackTrace(e))), this, this.commonStrings.LOAD);
-        } finally {
+        } finally { (){
             try {
                 if (recordStore !is null) {
                     PreLogUtil.put("Closing RecordStore", this, this.commonStrings.LOAD);
@@ -187,7 +187,7 @@ this()
                 }
             } catch (RecordStoreException e) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.LOAD, e);
-            }
+            } }();
         }
         return this.name;
     }
@@ -207,7 +207,7 @@ this()
             this.name = name;
         } catch (JException e) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.SAVE, e);
-        } finally {
+        } finally { (){
             try {
                 if (recordStore !is null) {
                     PreLogUtil.put("Closing RecordStore", this, this.commonStrings.SAVE);
@@ -215,7 +215,7 @@ this()
                 }
             } catch (RecordStoreException e) {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.SAVE, e);
-            }
+            } }();
         }
     }
 }

@@ -31,7 +31,7 @@ class SpecialDemoGameMidlet : org_allbinary_game_midlet_DemoGameMidlet.DemoGameM
     alias LicenseLoadingType = org_allbinary_game_midlet_LicenseLoadingType.LicenseLoadingType;
     alias LicensedDemoSetupFactory = org_allbinary_game_midlet_LicensedDemoSetupFactory.LicensedDemoSetupFactory;
     alias LicenseCheckRunnableFactory = org_allbinary_game_midlet_LicenseCheckRunnableFactory.LicenseCheckRunnableFactory;
-    static if (__traits(hasMember, org_allbinary_game_midlet_DemoGameMidlet.DemoGameMidlet, "preInit")) alias preInit = org_allbinary_game_midlet_DemoGameMidlet.DemoGameMidlet.preInit;
+    static if (__traits(hasMember, org_allbinary_game_midlet_DemoGameMidlet.DemoGameMidlet, "preInit") && __traits(getOverloads, org_allbinary_game_midlet_DemoGameMidlet.DemoGameMidlet, "preInit").length > 0) alias preInit = org_allbinary_game_midlet_DemoGameMidlet.DemoGameMidlet.preInit;
     
 
     this(ClientInformationFactory clientInformationFactory, LicenseLoadingType licenseLoadingType, LicensedDemoSetupFactory demoSetupFactory, LicenseCheckRunnableFactory licenseCheckRunnableFactory)

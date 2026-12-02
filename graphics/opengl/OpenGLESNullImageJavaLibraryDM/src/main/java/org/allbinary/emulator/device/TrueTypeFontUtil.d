@@ -45,8 +45,8 @@ private void jfields_TrueTypeFontUtil()
 {
     this.fontImage = OpenGLESImage.NULL_OPENGL_IMAGE;
 }
-    static if (__traits(hasMember, org_allbinary_emulator_device_TrueTypeFontUtilBase.TrueTypeFontUtilBase, "getAsTextureSize")) alias getAsTextureSize = org_allbinary_emulator_device_TrueTypeFontUtilBase.TrueTypeFontUtilBase.getAsTextureSize;
-    static if (__traits(hasMember, org_allbinary_emulator_device_TrueTypeFontUtilBase.TrueTypeFontUtilBase, "getCellSize")) alias getCellSize = org_allbinary_emulator_device_TrueTypeFontUtilBase.TrueTypeFontUtilBase.getCellSize;
+    static if (__traits(hasMember, org_allbinary_emulator_device_TrueTypeFontUtilBase.TrueTypeFontUtilBase, "getAsTextureSize") && __traits(getOverloads, org_allbinary_emulator_device_TrueTypeFontUtilBase.TrueTypeFontUtilBase, "getAsTextureSize").length > 0) alias getAsTextureSize = org_allbinary_emulator_device_TrueTypeFontUtilBase.TrueTypeFontUtilBase.getAsTextureSize;
+    static if (__traits(hasMember, org_allbinary_emulator_device_TrueTypeFontUtilBase.TrueTypeFontUtilBase, "getCellSize") && __traits(getOverloads, org_allbinary_emulator_device_TrueTypeFontUtilBase.TrueTypeFontUtilBase, "getCellSize").length > 0) alias getCellSize = org_allbinary_emulator_device_TrueTypeFontUtilBase.TrueTypeFontUtilBase.getCellSize;
     
 
     static TrueTypeFontUtil getInstance()

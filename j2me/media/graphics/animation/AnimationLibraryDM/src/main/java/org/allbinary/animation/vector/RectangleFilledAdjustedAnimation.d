@@ -21,7 +21,7 @@ static import org_allbinary_graphics_color_BasicColor;
 static import org_allbinary_graphics_color_ColorCompositeInterface;
 static import org_allbinary_animation_vector_RectangleFilledAnimation;
 
-class RectangleFilledAdjustedAnimation : org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, org_allbinary_graphics_color_ColorCompositeInterface.ColorCompositeInterface
+class RectangleFilledAdjustedAnimation : org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation
 {
     alias Graphics = javax_microedition_lcdui_Graphics.Graphics;
     alias BasicColor = org_allbinary_graphics_color_BasicColor.BasicColor;
@@ -29,10 +29,10 @@ class RectangleFilledAdjustedAnimation : org_allbinary_animation_vector_Rectangl
     alias RectangleFilledAnimation = org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation;
     private int offsetX;
     private int offsetY;
-    static if (__traits(hasMember, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "nextFrame")) alias nextFrame = org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation.nextFrame;
-    static if (__traits(hasMember, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "paintXY")) alias paintXY = org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation.paintXY;
-    static if (__traits(hasMember, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "getBasicColorP")) alias getBasicColorP = org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation.getBasicColorP;
-    static if (__traits(hasMember, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "setBasicColorP")) alias setBasicColorP = org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation.setBasicColorP;
+    static if (__traits(hasMember, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "nextFrame") && __traits(getOverloads, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "nextFrame").length > 0) alias nextFrame = org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation.nextFrame;
+    static if (__traits(hasMember, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "getBasicColorP") && __traits(getOverloads, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "getBasicColorP").length > 0) alias getBasicColorP = org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation.getBasicColorP;
+    static if (__traits(hasMember, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "setBasicColorP") && __traits(getOverloads, org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation, "setBasicColorP").length > 0) alias setBasicColorP = org_allbinary_animation_vector_RectangleFilledAnimation.RectangleFilledAnimation.setBasicColorP;
     
 
     this(int width, int height, int offsetX, int offsetY, BasicColor basicColor)

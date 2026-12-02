@@ -38,7 +38,7 @@ private void jfields_TextItemUserIdentifierVisitor()
 {
     this.logUtil = LogUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit")) alias visit = org_allbinary_logic_util_visitor_Visitor.Visitor.visit;
+    static if (__traits(hasMember, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit") && __traits(getOverloads, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit").length > 0) alias visit = org_allbinary_logic_util_visitor_Visitor.Visitor.visit;
     
 
     this()
@@ -54,9 +54,9 @@ private void jfields_TextItemUserIdentifierVisitor()
             wchar charValue = jstring_charAt(value, 0);
             StringValidationUtil stringValidationUtil = StringValidationUtil.getInstance();
             if (stringValidationUtil.isNumber(value)) {
-                return BooleanFactory.getInstance().TRUE;
+                return jboxAny(BooleanFactory.getInstance().TRUE);
             } else if (this.isLetter(charValue)) {
-                return BooleanFactory.getInstance().TRUE;
+                return jboxAny(BooleanFactory.getInstance().TRUE);
             } else {
                 try {
                     TextNotificationUtil.getInstance().fireError("Only Letters & Numbers Allowed");
@@ -64,10 +64,10 @@ private void jfields_TextItemUserIdentifierVisitor()
                     CommonStrings commonStrings = CommonStrings.getInstance();
                     this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.VISIT, e);
                 }
-                return BooleanFactory.getInstance().FALSE;
+                return jboxAny(BooleanFactory.getInstance().FALSE);
             }
         } else {
-            return BooleanFactory.getInstance().FALSE;
+            return jboxAny(BooleanFactory.getInstance().FALSE);
         }
         return null;
     }

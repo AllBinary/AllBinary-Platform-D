@@ -30,6 +30,7 @@ static void jclinit()
     jclinitDone = true;
     jcell_instanceC = new NullLocationPaintable();
 }
+    static if (__traits(hasMember, org_allbinary_graphics_paint_LocationPaintable.LocationPaintable, "getInstance") && __traits(getOverloads, org_allbinary_graphics_paint_LocationPaintable.LocationPaintable, "getInstance").length > 0) alias getInstance = org_allbinary_graphics_paint_LocationPaintable.LocationPaintable.getInstance;
     
 
     static NullLocationPaintable getInstance()

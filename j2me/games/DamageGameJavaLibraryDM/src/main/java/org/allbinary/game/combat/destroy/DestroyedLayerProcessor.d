@@ -44,7 +44,7 @@ static void jclinit()
     jclinitDone = true;
     jcell_DESTROYED_LAYER_PROCESSOR = BasicLayerProcessor.NULL_LAYER_PROCESSOR;
 }
-    static if (__traits(hasMember, org_allbinary_layer_BasicLayerProcessor.BasicLayerProcessor, "process")) alias process = org_allbinary_layer_BasicLayerProcessor.BasicLayerProcessor.process;
+    static if (__traits(hasMember, org_allbinary_layer_BasicLayerProcessor.BasicLayerProcessor, "process") && __traits(getOverloads, org_allbinary_layer_BasicLayerProcessor.BasicLayerProcessor, "process").length > 0) alias process = org_allbinary_layer_BasicLayerProcessor.BasicLayerProcessor.process;
     
 
     this()

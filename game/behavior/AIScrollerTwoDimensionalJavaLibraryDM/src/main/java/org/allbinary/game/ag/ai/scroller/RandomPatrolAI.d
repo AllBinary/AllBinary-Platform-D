@@ -34,8 +34,8 @@ class RandomPatrolAI : org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrol
     alias ABHashtable = org_allbinary_util_ABHashtable.ABHashtable;
     alias BasePatrolAI = org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI;
     private bool changedDirection = true;
-    static if (__traits(hasMember, org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI, "processAI")) alias processAI = org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI.processAI;
-    static if (__traits(hasMember, org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI, "nextDirection")) alias nextDirection = org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI.nextDirection;
+    static if (__traits(hasMember, org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI, "processAI") && __traits(getOverloads, org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI, "processAI").length > 0) alias processAI = org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI.processAI;
+    static if (__traits(hasMember, org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI, "nextDirection") && __traits(getOverloads, org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI, "nextDirection").length > 0) alias nextDirection = org_allbinary_game_ag_ai_scroller_BasePatrolAI.BasePatrolAI.nextDirection;
     
 
     this(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput)

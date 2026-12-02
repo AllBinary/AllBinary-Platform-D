@@ -23,8 +23,8 @@ class NoAccelerometerSensor : org_allbinary_input_gyro_AllBinaryOrientationSenso
 {
     alias AllBinaryOrientationSensor = org_allbinary_input_gyro_AllBinaryOrientationSensor.AllBinaryOrientationSensor;
     alias Orientation = org_allbinary_logic_math_Orientation.Orientation;
-    static if (__traits(hasMember, org_allbinary_input_gyro_AllBinaryOrientationSensor.AllBinaryOrientationSensor, "getOrientation")) alias getOrientation = org_allbinary_input_gyro_AllBinaryOrientationSensor.AllBinaryOrientationSensor.getOrientation;
-    static if (__traits(hasMember, org_allbinary_input_gyro_AllBinaryOrientationSensor.AllBinaryOrientationSensor, "onSensorChange")) alias onSensorChange = org_allbinary_input_gyro_AllBinaryOrientationSensor.AllBinaryOrientationSensor.onSensorChange;
+    static if (__traits(hasMember, org_allbinary_input_gyro_AllBinaryOrientationSensor.AllBinaryOrientationSensor, "getOrientation") && __traits(getOverloads, org_allbinary_input_gyro_AllBinaryOrientationSensor.AllBinaryOrientationSensor, "getOrientation").length > 0) alias getOrientation = org_allbinary_input_gyro_AllBinaryOrientationSensor.AllBinaryOrientationSensor.getOrientation;
+    static if (__traits(hasMember, org_allbinary_input_gyro_AllBinaryOrientationSensor.AllBinaryOrientationSensor, "onSensorChange") && __traits(getOverloads, org_allbinary_input_gyro_AllBinaryOrientationSensor.AllBinaryOrientationSensor, "onSensorChange").length > 0) alias onSensorChange = org_allbinary_input_gyro_AllBinaryOrientationSensor.AllBinaryOrientationSensor.onSensorChange;
     
 
     this()

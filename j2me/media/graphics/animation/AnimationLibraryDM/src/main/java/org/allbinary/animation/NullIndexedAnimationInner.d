@@ -25,7 +25,7 @@ class NullIndexedAnimationInner : org_allbinary_animation_NullIndexedAnimation.N
     alias Graphics = javax_microedition_lcdui_Graphics.Graphics;
     alias NullIndexedAnimation = org_allbinary_animation_NullIndexedAnimation.NullIndexedAnimation;
     alias IndexedAnimationBehavior = org_allbinary_animation_IndexedAnimationBehavior.IndexedAnimationBehavior;
-    static if (__traits(hasMember, org_allbinary_animation_NullIndexedAnimation.NullIndexedAnimation, "paintXY")) alias paintXY = org_allbinary_animation_NullIndexedAnimation.NullIndexedAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_NullIndexedAnimation.NullIndexedAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_NullIndexedAnimation.NullIndexedAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_NullIndexedAnimation.NullIndexedAnimation.paintXY;
     
 
     this()

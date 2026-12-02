@@ -43,10 +43,10 @@ class TimeHudWidget : org_allbinary_game_graphics_hud_BasicHud.BasicHud
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_TimeHudWidget()
 {
-    this.TIME_CHAR_ARRAY = cast(wchar[])[cast(wchar) 'T', cast(wchar) 'i', cast(wchar) 'm', cast(wchar) 'e', cast(wchar) ' '];
+    this.TIME_CHAR_ARRAY = jtyped(cast(wchar[])[cast(wchar) 'T', cast(wchar) 'i', cast(wchar) 'm', cast(wchar) 'e', cast(wchar) ' ']);
     this.string_ = PrimitiveLongSingleton.getInstance().ZERO;
 }
-    static if (__traits(hasMember, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "updateMeasurement")) alias updateMeasurement = org_allbinary_game_graphics_hud_BasicHud.BasicHud.updateMeasurement;
+    static if (__traits(hasMember, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "updateMeasurement") && __traits(getOverloads, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "updateMeasurement").length > 0) alias updateMeasurement = org_allbinary_game_graphics_hud_BasicHud.BasicHud.updateMeasurement;
     
 
     static TimeHudWidget getInstance(int location, int direction, BasicColor basicColor, HudTimer timer)

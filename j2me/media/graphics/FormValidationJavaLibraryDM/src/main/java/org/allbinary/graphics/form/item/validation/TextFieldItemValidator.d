@@ -35,8 +35,8 @@ class TextFieldItemValidator : org_allbinary_logic_control_validate_ValidatorBas
     private int min;
     private int max;
     private bool allowOnEmpty;
-    static if (__traits(hasMember, org_allbinary_logic_control_validate_ValidatorBase.ValidatorBase, "isValid")) alias isValid = org_allbinary_logic_control_validate_ValidatorBase.ValidatorBase.isValid;
-    static if (__traits(hasMember, org_allbinary_logic_control_validate_ValidatorBase.ValidatorBase, "toList")) alias toList = org_allbinary_logic_control_validate_ValidatorBase.ValidatorBase.toList;
+    static if (__traits(hasMember, org_allbinary_logic_control_validate_ValidatorBase.ValidatorBase, "isValid") && __traits(getOverloads, org_allbinary_logic_control_validate_ValidatorBase.ValidatorBase, "isValid").length > 0) alias isValid = org_allbinary_logic_control_validate_ValidatorBase.ValidatorBase.isValid;
+    static if (__traits(hasMember, org_allbinary_logic_control_validate_ValidatorBase.ValidatorBase, "toList") && __traits(getOverloads, org_allbinary_logic_control_validate_ValidatorBase.ValidatorBase, "toList").length > 0) alias toList = org_allbinary_logic_control_validate_ValidatorBase.ValidatorBase.toList;
     
 
     this(ABTextFieldItem textFieldItem, int min, int max, bool allowOnEmpty)

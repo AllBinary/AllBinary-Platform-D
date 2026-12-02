@@ -51,7 +51,7 @@ private void jfields_AllBinaryArrayImageRotationAnimationFactory()
 {
     this.imageArray = NullImage.NULL_IMAGE_ARRAY;
 }
-    static if (__traits(hasMember, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance")) alias getInstance = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory.getInstance;
+    static if (__traits(hasMember, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance") && __traits(getOverloads, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance").length > 0) alias getInstance = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory.getInstance;
     
 
     static AllBinaryArrayImageRotationAnimationFactory createFactory(Image image, int dx, int dy)

@@ -29,8 +29,8 @@ class OpenGLESDeviceImageTranslate : org_allbinary_image_opengles_OpenGLESImageT
     float translateY = 0.0f;
     float translateX2 = 0.0f;
     float translateY2 = 0.0f;
-    static if (__traits(hasMember, org_allbinary_image_opengles_OpenGLESImageTranslate.OpenGLESImageTranslate, "translate")) alias translate = org_allbinary_image_opengles_OpenGLESImageTranslate.OpenGLESImageTranslate.translate;
-    static if (__traits(hasMember, org_allbinary_image_opengles_OpenGLESImageTranslate.OpenGLESImageTranslate, "translate2")) alias translate2 = org_allbinary_image_opengles_OpenGLESImageTranslate.OpenGLESImageTranslate.translate2;
+    static if (__traits(hasMember, org_allbinary_image_opengles_OpenGLESImageTranslate.OpenGLESImageTranslate, "translate") && __traits(getOverloads, org_allbinary_image_opengles_OpenGLESImageTranslate.OpenGLESImageTranslate, "translate").length > 0) alias translate = org_allbinary_image_opengles_OpenGLESImageTranslate.OpenGLESImageTranslate.translate;
+    static if (__traits(hasMember, org_allbinary_image_opengles_OpenGLESImageTranslate.OpenGLESImageTranslate, "translate2") && __traits(getOverloads, org_allbinary_image_opengles_OpenGLESImageTranslate.OpenGLESImageTranslate, "translate2").length > 0) alias translate2 = org_allbinary_image_opengles_OpenGLESImageTranslate.OpenGLESImageTranslate.translate2;
     
 
     override void translate(GL10 gl, OpenGLESImage openGLESImage, float x, float y)

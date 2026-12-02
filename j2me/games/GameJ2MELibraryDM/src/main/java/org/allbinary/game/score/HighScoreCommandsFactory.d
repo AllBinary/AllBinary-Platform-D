@@ -44,7 +44,7 @@ static void jclinit()
 
     this()
     {
-        super(cast(Command[])[HighScoreCommands.getInstance().PERSONAL, HighScoreCommands.getInstance().WORLD]);
+        super(jtyped(cast(Command[])[HighScoreCommands.getInstance().PERSONAL, HighScoreCommands.getInstance().WORLD]));
     }
 }
 

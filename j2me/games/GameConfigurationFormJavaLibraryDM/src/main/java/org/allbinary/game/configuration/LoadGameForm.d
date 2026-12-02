@@ -55,8 +55,8 @@ private void jfields_LoadGameForm()
 {
     this.meUtil = MIDPUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "initCommands")) alias initCommands = org_allbinary_graphics_displayable_screen_CommandForm.CommandForm.initCommands;
-    static if (__traits(hasMember, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "update")) alias update = org_allbinary_graphics_displayable_screen_CommandForm.CommandForm.update;
+    static if (__traits(hasMember, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "initCommands") && __traits(getOverloads, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "initCommands").length > 0) alias initCommands = org_allbinary_graphics_displayable_screen_CommandForm.CommandForm.initCommands;
+    static if (__traits(hasMember, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "update") && __traits(getOverloads, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "update").length > 0) alias update = org_allbinary_graphics_displayable_screen_CommandForm.CommandForm.update;
     
 
     this(CommandListener commandListener, string title, BasicColor backgrounBasicColor, BasicColor foregroundBasicColor)

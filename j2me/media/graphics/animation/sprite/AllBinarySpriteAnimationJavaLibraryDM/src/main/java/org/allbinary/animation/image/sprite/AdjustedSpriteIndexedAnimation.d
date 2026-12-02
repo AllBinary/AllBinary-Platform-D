@@ -33,9 +33,9 @@ class AdjustedSpriteIndexedAnimation : org_allbinary_animation_image_sprite_Spri
     alias SpriteIndexedAnimation = org_allbinary_animation_image_sprite_SpriteIndexedAnimation.SpriteIndexedAnimation;
     private int dx;
     private int dy;
-    static if (__traits(hasMember, org_allbinary_animation_image_sprite_SpriteIndexedAnimation.SpriteIndexedAnimation, "paintFrame")) alias paintFrame = org_allbinary_animation_image_sprite_SpriteIndexedAnimation.SpriteIndexedAnimation.paintFrame;
-    static if (__traits(hasMember, org_allbinary_animation_image_sprite_SpriteIndexedAnimation.SpriteIndexedAnimation, "paintXY")) alias paintXY = org_allbinary_animation_image_sprite_SpriteIndexedAnimation.SpriteIndexedAnimation.paintXY;
-    static if (__traits(hasMember, org_allbinary_animation_image_sprite_SpriteIndexedAnimation.SpriteIndexedAnimation, "paint")) alias paint = org_allbinary_animation_image_sprite_SpriteIndexedAnimation.SpriteIndexedAnimation.paint;
+    static if (__traits(hasMember, org_allbinary_animation_image_sprite_SpriteIndexedAnimation.SpriteIndexedAnimation, "paintFrame") && __traits(getOverloads, org_allbinary_animation_image_sprite_SpriteIndexedAnimation.SpriteIndexedAnimation, "paintFrame").length > 0) alias paintFrame = org_allbinary_animation_image_sprite_SpriteIndexedAnimation.SpriteIndexedAnimation.paintFrame;
+    static if (__traits(hasMember, org_allbinary_animation_image_sprite_SpriteIndexedAnimation.SpriteIndexedAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_image_sprite_SpriteIndexedAnimation.SpriteIndexedAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_image_sprite_SpriteIndexedAnimation.SpriteIndexedAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_image_sprite_SpriteIndexedAnimation.SpriteIndexedAnimation, "paint") && __traits(getOverloads, org_allbinary_animation_image_sprite_SpriteIndexedAnimation.SpriteIndexedAnimation, "paint").length > 0) alias paint = org_allbinary_animation_image_sprite_SpriteIndexedAnimation.SpriteIndexedAnimation.paint;
     
 
     this(Sprite sprite, Image image, BasicColor[] basicColorArray, int dx, int dy, AnimationBehavior animationBehavior)

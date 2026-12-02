@@ -34,7 +34,7 @@ static void jclinit()
     jclinitDone = true;
     jcell_NULL_GAME_KEY = new GameKey(-1, StringUtil.getInstance().NULL_STRING);
 }
-    static if (__traits(hasMember, org_allbinary_game_input_Input.Input, "toString")) alias toString = org_allbinary_game_input_Input.Input.toString;
+    static if (__traits(hasMember, org_allbinary_game_input_Input.Input, "toString") && __traits(getOverloads, org_allbinary_game_input_Input.Input, "toString").length > 0) alias toString = org_allbinary_game_input_Input.Input.toString;
     
 
     this(int key, string name)

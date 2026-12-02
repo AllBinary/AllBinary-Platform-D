@@ -29,7 +29,7 @@ class ComboSequenceAI : org_allbinary_game_ag_ai_sequence_SequenceAI.SequenceAI
     alias AllBinaryLayer = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer;
     alias AllBinaryLayerManager = org_allbinary_layer_AllBinaryLayerManager.AllBinaryLayerManager;
     alias SequenceAI = org_allbinary_game_ag_ai_sequence_SequenceAI.SequenceAI;
-    static if (__traits(hasMember, org_allbinary_game_ag_ai_sequence_SequenceAI.SequenceAI, "processAI")) alias processAI = org_allbinary_game_ag_ai_sequence_SequenceAI.SequenceAI.processAI;
+    static if (__traits(hasMember, org_allbinary_game_ag_ai_sequence_SequenceAI.SequenceAI, "processAI") && __traits(getOverloads, org_allbinary_game_ag_ai_sequence_SequenceAI.SequenceAI, "processAI").length > 0) alias processAI = org_allbinary_game_ag_ai_sequence_SequenceAI.SequenceAI.processAI;
     
 
     this(ArtificialIntelligenceInterface[] artificialIntelligenceInterface, AllBinaryLayer ownerLayerInterface, GameInput gameInput)

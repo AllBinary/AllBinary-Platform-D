@@ -38,7 +38,7 @@ private void jfields_TextItemNumberVisitor()
 {
     this.logUtil = LogUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit")) alias visit = org_allbinary_logic_util_visitor_Visitor.Visitor.visit;
+    static if (__traits(hasMember, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit") && __traits(getOverloads, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit").length > 0) alias visit = org_allbinary_logic_util_visitor_Visitor.Visitor.visit;
     
 
     this()
@@ -53,7 +53,7 @@ private void jfields_TextItemNumberVisitor()
         if (jlength(value) < 2) {
             StringValidationUtil stringValidationUtil = StringValidationUtil.getInstance();
             if (stringValidationUtil.isNumber(value)) {
-                return BooleanFactory.getInstance().TRUE;
+                return jboxAny(BooleanFactory.getInstance().TRUE);
             } else {
                 try {
                     TextNotificationUtil.getInstance().fireError("Numbers Only");
@@ -61,10 +61,10 @@ private void jfields_TextItemNumberVisitor()
                     CommonStrings commonStrings = CommonStrings.getInstance();
                     this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.VISIT, e);
                 }
-                return BooleanFactory.getInstance().FALSE;
+                return jboxAny(BooleanFactory.getInstance().FALSE);
             }
         } else {
-            return BooleanFactory.getInstance().FALSE;
+            return jboxAny(BooleanFactory.getInstance().FALSE);
         }
         return null;
     }

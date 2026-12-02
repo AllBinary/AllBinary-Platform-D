@@ -44,10 +44,10 @@ private void jfields_MultiKeyPressesAI()
     this.toggleTimeHelper = new TimeDelayHelper(600);
     this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI, "processAI")) alias processAI = org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI.processAI;
-    static if (__traits(hasMember, org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI, "toggle")) alias toggle = org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI.toggle;
-    static if (__traits(hasMember, org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI, "disable")) alias disable = org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI.disable;
-    static if (__traits(hasMember, org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI, "enable")) alias enable = org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI.enable;
+    static if (__traits(hasMember, org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI, "processAI") && __traits(getOverloads, org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI, "processAI").length > 0) alias processAI = org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI.processAI;
+    static if (__traits(hasMember, org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI, "toggle") && __traits(getOverloads, org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI, "toggle").length > 0) alias toggle = org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI.toggle;
+    static if (__traits(hasMember, org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI, "disable") && __traits(getOverloads, org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI, "disable").length > 0) alias disable = org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI.disable;
+    static if (__traits(hasMember, org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI, "enable") && __traits(getOverloads, org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI, "enable").length > 0) alias enable = org_allbinary_game_ag_ai_KeyPressesAI.KeyPressesAI.enable;
     
 
     this(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput)

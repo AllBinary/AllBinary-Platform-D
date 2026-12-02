@@ -21,7 +21,7 @@ static import org_allbinary_logic_system_os_GenericOperatingSystem;
 class WindowsOS : org_allbinary_logic_system_os_GenericOperatingSystem.GenericOperatingSystem
 {
     alias GenericOperatingSystem = org_allbinary_logic_system_os_GenericOperatingSystem.GenericOperatingSystem;
-    static if (__traits(hasMember, org_allbinary_logic_system_os_GenericOperatingSystem.GenericOperatingSystem, "isAutoHide")) alias isAutoHide = org_allbinary_logic_system_os_GenericOperatingSystem.GenericOperatingSystem.isAutoHide;
+    static if (__traits(hasMember, org_allbinary_logic_system_os_GenericOperatingSystem.GenericOperatingSystem, "isAutoHide") && __traits(getOverloads, org_allbinary_logic_system_os_GenericOperatingSystem.GenericOperatingSystem, "isAutoHide").length > 0) alias isAutoHide = org_allbinary_logic_system_os_GenericOperatingSystem.GenericOperatingSystem.isAutoHide;
     
 
     this()

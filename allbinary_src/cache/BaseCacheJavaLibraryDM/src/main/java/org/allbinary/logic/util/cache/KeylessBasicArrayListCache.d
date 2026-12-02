@@ -38,8 +38,8 @@ private void jfields_KeylessBasicArrayListCache()
     this.logUtil = LogUtil.getInstance();
     this.basicArrayListUtil = BasicArrayListUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_logic_util_cache_IndexedBasicArrayListCache.IndexedBasicArrayListCache, "clear")) alias clear = org_allbinary_logic_util_cache_IndexedBasicArrayListCache.IndexedBasicArrayListCache.clear;
-    static if (__traits(hasMember, org_allbinary_logic_util_cache_IndexedBasicArrayListCache.IndexedBasicArrayListCache, "log")) alias log = org_allbinary_logic_util_cache_IndexedBasicArrayListCache.IndexedBasicArrayListCache.log;
+    static if (__traits(hasMember, org_allbinary_logic_util_cache_IndexedBasicArrayListCache.IndexedBasicArrayListCache, "clear") && __traits(getOverloads, org_allbinary_logic_util_cache_IndexedBasicArrayListCache.IndexedBasicArrayListCache, "clear").length > 0) alias clear = org_allbinary_logic_util_cache_IndexedBasicArrayListCache.IndexedBasicArrayListCache.clear;
+    static if (__traits(hasMember, org_allbinary_logic_util_cache_IndexedBasicArrayListCache.IndexedBasicArrayListCache, "log") && __traits(getOverloads, org_allbinary_logic_util_cache_IndexedBasicArrayListCache.IndexedBasicArrayListCache, "log").length > 0) alias log = org_allbinary_logic_util_cache_IndexedBasicArrayListCache.IndexedBasicArrayListCache.log;
     
 
     this()

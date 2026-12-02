@@ -41,7 +41,7 @@ class HudTimer : JObjectBase
 private void jfields_HudTimer()
 {
     this.hundrethsString = PrimitiveLongSingleton.getInstance().ZERO;
-    this.MAX = cast(wchar[])[cast(wchar) 'L', cast(wchar) 'O', cast(wchar) 'L'];
+    this.MAX = jtyped(cast(wchar[])[cast(wchar) 'L', cast(wchar) 'O', cast(wchar) 'L']);
     this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
 }
     

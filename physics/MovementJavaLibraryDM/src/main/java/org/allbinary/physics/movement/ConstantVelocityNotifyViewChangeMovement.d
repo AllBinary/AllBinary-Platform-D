@@ -42,9 +42,9 @@ private void jfields_ConstantVelocityNotifyViewChangeMovement()
 {
     this.axisMathVectorUtil = AxisMathVectorUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_physics_movement_Movement.Movement, "init_")) alias init_ = org_allbinary_physics_movement_Movement.Movement.init_;
-    static if (__traits(hasMember, org_allbinary_physics_movement_Movement.Movement, "process")) alias process = org_allbinary_physics_movement_Movement.Movement.process;
-    static if (__traits(hasMember, org_allbinary_physics_movement_Movement.Movement, "stop")) alias stop = org_allbinary_physics_movement_Movement.Movement.stop;
+    static if (__traits(hasMember, org_allbinary_physics_movement_Movement.Movement, "init_") && __traits(getOverloads, org_allbinary_physics_movement_Movement.Movement, "init_").length > 0) alias init_ = org_allbinary_physics_movement_Movement.Movement.init_;
+    static if (__traits(hasMember, org_allbinary_physics_movement_Movement.Movement, "process") && __traits(getOverloads, org_allbinary_physics_movement_Movement.Movement, "process").length > 0) alias process = org_allbinary_physics_movement_Movement.Movement.process;
+    static if (__traits(hasMember, org_allbinary_physics_movement_Movement.Movement, "stop") && __traits(getOverloads, org_allbinary_physics_movement_Movement.Movement, "stop").length > 0) alias stop = org_allbinary_physics_movement_Movement.Movement.stop;
     
 
     this()

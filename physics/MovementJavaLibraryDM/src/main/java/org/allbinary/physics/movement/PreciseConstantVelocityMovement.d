@@ -27,8 +27,8 @@ private void jfields_PreciseConstantVelocityMovement()
 {
     this.factorValue = ScaleFactorFactory.getInstance().DEFAULT_SCALE_VALUE;
 }
-    static if (__traits(hasMember, org_allbinary_physics_movement_BasicConstantVelocityMovement.BasicConstantVelocityMovement, "init_")) alias init_ = org_allbinary_physics_movement_BasicConstantVelocityMovement.BasicConstantVelocityMovement.init_;
-    static if (__traits(hasMember, org_allbinary_physics_movement_BasicConstantVelocityMovement.BasicConstantVelocityMovement, "process")) alias process = org_allbinary_physics_movement_BasicConstantVelocityMovement.BasicConstantVelocityMovement.process;
+    static if (__traits(hasMember, org_allbinary_physics_movement_BasicConstantVelocityMovement.BasicConstantVelocityMovement, "init_") && __traits(getOverloads, org_allbinary_physics_movement_BasicConstantVelocityMovement.BasicConstantVelocityMovement, "init_").length > 0) alias init_ = org_allbinary_physics_movement_BasicConstantVelocityMovement.BasicConstantVelocityMovement.init_;
+    static if (__traits(hasMember, org_allbinary_physics_movement_BasicConstantVelocityMovement.BasicConstantVelocityMovement, "process") && __traits(getOverloads, org_allbinary_physics_movement_BasicConstantVelocityMovement.BasicConstantVelocityMovement, "process").length > 0) alias process = org_allbinary_physics_movement_BasicConstantVelocityMovement.BasicConstantVelocityMovement.process;
     
 
     this(BasicDecimal basicDecimal, BasicVelocityProperties velocityProperties)

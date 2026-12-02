@@ -99,10 +99,11 @@ private void jfields_CollidableDestroyableDamageableLayer()
     this.partInterfaceArrayP = PartInterfaceUtil.getZeroArray();
     this.allBinaryGameLayerManagerP = AllBinaryGameLayerManager.getNullInstance();
 }
-    static if (__traits(hasMember, org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer, "paint")) alias paint = org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer.paint;
-    static if (__traits(hasMember, org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer, "getGroupInterface")) alias getGroupInterface = org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer.getGroupInterface;
-    static if (__traits(hasMember, org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer, "toStringAppend")) alias toStringAppend = org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer.toStringAppend;
-    static if (__traits(hasMember, org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer, "toString")) alias toString = org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer.toString;
+    static if (__traits(hasMember, org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer, "getNullInstance") && __traits(getOverloads, org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer, "getNullInstance").length > 0) alias getNullInstance = org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer.getNullInstance;
+    static if (__traits(hasMember, org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer, "paint") && __traits(getOverloads, org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer, "paint").length > 0) alias paint = org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer.paint;
+    static if (__traits(hasMember, org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer, "getGroupInterface") && __traits(getOverloads, org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer, "getGroupInterface").length > 0) alias getGroupInterface = org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer.getGroupInterface;
+    static if (__traits(hasMember, org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer, "toStringAppend") && __traits(getOverloads, org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer, "toStringAppend").length > 0) alias toStringAppend = org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer.toStringAppend;
+    static if (__traits(hasMember, org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer, "toString") && __traits(getOverloads, org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer, "toString").length > 0) alias toString = org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer.toString;
     
 
     static CollidableDestroyableDamageableLayer getNullInstance()

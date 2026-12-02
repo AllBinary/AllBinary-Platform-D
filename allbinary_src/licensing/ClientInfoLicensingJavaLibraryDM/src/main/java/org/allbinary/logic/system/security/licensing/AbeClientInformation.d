@@ -45,7 +45,7 @@ private void jfields_AbeClientInformation()
 {
     this.logUtil = LogUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_logic_system_security_licensing_ClientInformation.ClientInformation, "init_")) alias init_ = org_allbinary_logic_system_security_licensing_ClientInformation.ClientInformation.init_;
+    static if (__traits(hasMember, org_allbinary_logic_system_security_licensing_ClientInformation.ClientInformation, "init_") && __traits(getOverloads, org_allbinary_logic_system_security_licensing_ClientInformation.ClientInformation, "init_").length > 0) alias init_ = org_allbinary_logic_system_security_licensing_ClientInformation.ClientInformation.init_;
     
 
     this(string name, string version_, string specialName, string shortName)

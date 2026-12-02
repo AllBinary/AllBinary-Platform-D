@@ -24,7 +24,7 @@ class SetAndRemoveProcessor : org_allbinary_canvas_Processor.Processor
     alias Processor = org_allbinary_canvas_Processor.Processor;
     alias PlayerGameNotificationHud = org_allbinary_game_ag_layer_hud_basic_PlayerGameNotificationHud.PlayerGameNotificationHud;
     private PlayerGameNotificationHud updateMeasurementProcessor;
-    static if (__traits(hasMember, org_allbinary_canvas_Processor.Processor, "process")) alias process = org_allbinary_canvas_Processor.Processor.process;
+    static if (__traits(hasMember, org_allbinary_canvas_Processor.Processor, "process") && __traits(getOverloads, org_allbinary_canvas_Processor.Processor, "process").length > 0) alias process = org_allbinary_canvas_Processor.Processor.process;
     
 
     this(PlayerGameNotificationHud updateMeasurementProcessor)

@@ -45,10 +45,10 @@ this()
 {
     this.jfields_AppUrlGlobals();
 }
-    static if (__traits(hasMember, org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface, "isTestingMode")) alias isTestingMode = org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface.isTestingMode;
-    static if (__traits(hasMember, org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface, "getWebappPath")) alias getWebappPath = org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface.getWebappPath;
-    static if (__traits(hasMember, org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface, "getTestHtmlPath")) alias getTestHtmlPath = org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface.getTestHtmlPath;
-    static if (__traits(hasMember, org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface, "getMainPath")) alias getMainPath = org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface.getMainPath;
+    static if (__traits(hasMember, org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface, "isTestingMode") && __traits(getOverloads, org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface, "isTestingMode").length > 0) alias isTestingMode = org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface.isTestingMode;
+    static if (__traits(hasMember, org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface, "getWebappPath") && __traits(getOverloads, org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface, "getWebappPath").length > 0) alias getWebappPath = org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface.getWebappPath;
+    static if (__traits(hasMember, org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface, "getTestHtmlPath") && __traits(getOverloads, org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface, "getTestHtmlPath").length > 0) alias getTestHtmlPath = org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface.getTestHtmlPath;
+    static if (__traits(hasMember, org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface, "getMainPath") && __traits(getOverloads, org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface, "getMainPath").length > 0) alias getMainPath = org_allbinary_globals_UrlGlobalsInterface.UrlGlobalsInterface.getMainPath;
     
 
     override bool isTestingMode()

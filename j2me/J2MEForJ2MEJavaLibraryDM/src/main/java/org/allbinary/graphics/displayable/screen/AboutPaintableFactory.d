@@ -41,7 +41,7 @@ static void jclinit()
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_AboutPaintableFactory()
 {
-    this.paintableArray = cast(Paintable[])[NullPaintable.getInstance()];
+    this.paintableArray = jtyped(cast(Paintable[])[NullPaintable.getInstance()]);
 }
     
 
@@ -54,8 +54,8 @@ private void jfields_AboutPaintableFactory()
     this()
     {
         this.jfields_AboutPaintableFactory();
-        string[] INFO = cast(string[])["Built with the", "AllBinary Platform", StringUtil.getInstance().EMPTY_STRING, "Comments or Questions:", "support@allbinary.com"];
-        string[] DEVELOPERS = cast(string[])["Developed By:", "Travis Berthelot"];
+        string[] INFO = jtyped(cast(string[])["Built with the", "AllBinary Platform", StringUtil.getInstance().EMPTY_STRING, "Comments or Questions:", "support@allbinary.com"]);
+        string[] DEVELOPERS = jtyped(cast(string[])["Developed By:", "Travis Berthelot"]);
         this.paintableArray = AboutPaintable.getInstance(INFO, DEVELOPERS).getPaintableArrayInstance();
     }
 }

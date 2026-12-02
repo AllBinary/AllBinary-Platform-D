@@ -34,9 +34,9 @@ private void jfields_RelativeLayerRelationship()
 {
     this.layer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
 }
-    static if (__traits(hasMember, org_allbinary_graphics_RelativeRelationship.RelativeRelationship, "getX")) alias getX = org_allbinary_graphics_RelativeRelationship.RelativeRelationship.getX;
-    static if (__traits(hasMember, org_allbinary_graphics_RelativeRelationship.RelativeRelationship, "getY")) alias getY = org_allbinary_graphics_RelativeRelationship.RelativeRelationship.getY;
-    static if (__traits(hasMember, org_allbinary_graphics_RelativeRelationship.RelativeRelationship, "getZ")) alias getZ = org_allbinary_graphics_RelativeRelationship.RelativeRelationship.getZ;
+    static if (__traits(hasMember, org_allbinary_graphics_RelativeRelationship.RelativeRelationship, "getX") && __traits(getOverloads, org_allbinary_graphics_RelativeRelationship.RelativeRelationship, "getX").length > 0) alias getX = org_allbinary_graphics_RelativeRelationship.RelativeRelationship.getX;
+    static if (__traits(hasMember, org_allbinary_graphics_RelativeRelationship.RelativeRelationship, "getY") && __traits(getOverloads, org_allbinary_graphics_RelativeRelationship.RelativeRelationship, "getY").length > 0) alias getY = org_allbinary_graphics_RelativeRelationship.RelativeRelationship.getY;
+    static if (__traits(hasMember, org_allbinary_graphics_RelativeRelationship.RelativeRelationship, "getZ") && __traits(getOverloads, org_allbinary_graphics_RelativeRelationship.RelativeRelationship, "getZ").length > 0) alias getZ = org_allbinary_graphics_RelativeRelationship.RelativeRelationship.getZ;
     
 
     this(AllBinaryLayer layer, GPoint point, BasicArrayList typesAllowedList)

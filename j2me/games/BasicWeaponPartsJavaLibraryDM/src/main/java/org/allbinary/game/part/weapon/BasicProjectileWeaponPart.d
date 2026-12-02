@@ -40,7 +40,7 @@ class BasicProjectileWeaponPart : org_allbinary_game_part_weapon_BasicWeaponPart
     alias AllBinaryLayerManager = org_allbinary_layer_AllBinaryLayerManager.AllBinaryLayerManager;
     alias BasicWeaponPart = org_allbinary_game_part_weapon_BasicWeaponPart.BasicWeaponPart;
     private WeaponLayerCircularPool weaponLayerCircularStaticPool;
-    static if (__traits(hasMember, org_allbinary_game_part_weapon_BasicWeaponPart.BasicWeaponPart, "processScore")) alias processScore = org_allbinary_game_part_weapon_BasicWeaponPart.BasicWeaponPart.processScore;
+    static if (__traits(hasMember, org_allbinary_game_part_weapon_BasicWeaponPart.BasicWeaponPart, "processScore") && __traits(getOverloads, org_allbinary_game_part_weapon_BasicWeaponPart.BasicWeaponPart, "processScore").length > 0) alias processScore = org_allbinary_game_part_weapon_BasicWeaponPart.BasicWeaponPart.processScore;
     
 
     static BasicProjectileWeaponPart createBasicProjectileWeaponPart(Animation animationInterface, WeaponLayerCircularPool weaponLayerCircularStaticPool)

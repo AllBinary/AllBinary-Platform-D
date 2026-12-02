@@ -47,7 +47,7 @@ private void jfields_ResourceLoadingLevelFactory()
     this.LEVEL = new ResourceLoadingLevel("Level", Integer.MAX_VALUE - 99);
     this.MAX_LEVEL = new ResourceLoadingLevel("Max Level", Integer.MAX_VALUE - 100);
     this.LOAD_ALL = new ResourceLoadingLevel("Load All", -1);
-    this.RESOURCE_LOADING_LEVEL_ARRAY = cast(ResourceLoadingLevel[])[this.LOAD_ALL, this.MAX_LEVEL, this.LEVEL, this.LOAD_GAME, this.LOAD_TOUCH, this.LOAD_EARLY];
+    this.RESOURCE_LOADING_LEVEL_ARRAY = jtyped(cast(ResourceLoadingLevel[])[this.LOAD_ALL, this.MAX_LEVEL, this.LEVEL, this.LOAD_GAME, this.LOAD_TOUCH, this.LOAD_EARLY]);
 }
 
 this()

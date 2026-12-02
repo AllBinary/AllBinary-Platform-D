@@ -26,7 +26,7 @@ class VerticalItemIndexDx : org_allbinary_graphics_form_ItemIndexDx.ItemIndexDx
     alias ItemIndexDx = org_allbinary_graphics_form_ItemIndexDx.ItemIndexDx;
     alias ScrollCurrentSelectionForm = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm;
     private ScrollCurrentSelectionForm scrollCurrentSelectionForm;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ItemIndexDx.ItemIndexDx, "getDx")) alias getDx = org_allbinary_graphics_form_ItemIndexDx.ItemIndexDx.getDx;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ItemIndexDx.ItemIndexDx, "getDx") && __traits(getOverloads, org_allbinary_graphics_form_ItemIndexDx.ItemIndexDx, "getDx").length > 0) alias getDx = org_allbinary_graphics_form_ItemIndexDx.ItemIndexDx.getDx;
     
 
     this(ScrollCurrentSelectionForm scrollCurrentSelectionForm)

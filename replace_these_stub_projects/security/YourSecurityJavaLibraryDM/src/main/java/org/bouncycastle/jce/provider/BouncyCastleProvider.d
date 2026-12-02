@@ -19,6 +19,7 @@ static void jclinit()
     jcell_info = "BouncyCastle Security Provider v1.41";
     jcell_PROVIDER_NAME = "BC";
 }
+    static if (__traits(hasMember, java_security_Provider.Provider, "setParameter") && __traits(getOverloads, java_security_Provider.Provider, "setParameter").length > 0) alias setParameter = java_security_Provider.Provider.setParameter;
     
 
     this()

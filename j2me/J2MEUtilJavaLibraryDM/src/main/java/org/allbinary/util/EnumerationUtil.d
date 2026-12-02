@@ -51,7 +51,7 @@ static void jclinit()
 
     JObject nextElement(Enumeration enumeration)
     {
-        return enumeration.nextElement();
+        return jbox(enumeration.nextElement());
     }
     
 

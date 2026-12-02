@@ -16,11 +16,11 @@ class FillAnimation : org_allbinary_animation_IndexedAnimation.IndexedAnimation
     private int[] pixelBuffer;
     private int width;
     private int height;
-    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setBasicColorP")) alias setBasicColorP = org_allbinary_animation_IndexedAnimation.IndexedAnimation.setBasicColorP;
-    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "changeBasicColor")) alias changeBasicColor = org_allbinary_animation_IndexedAnimation.IndexedAnimation.changeBasicColor;
-    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setAlpha")) alias setAlpha = org_allbinary_animation_IndexedAnimation.IndexedAnimation.setAlpha;
-    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setScale")) alias setScale = org_allbinary_animation_IndexedAnimation.IndexedAnimation.setScale;
-    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setMaxScale")) alias setMaxScale = org_allbinary_animation_IndexedAnimation.IndexedAnimation.setMaxScale;
+    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setBasicColorP") && __traits(getOverloads, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setBasicColorP").length > 0) alias setBasicColorP = org_allbinary_animation_IndexedAnimation.IndexedAnimation.setBasicColorP;
+    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "changeBasicColor") && __traits(getOverloads, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "changeBasicColor").length > 0) alias changeBasicColor = org_allbinary_animation_IndexedAnimation.IndexedAnimation.changeBasicColor;
+    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setAlpha") && __traits(getOverloads, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setAlpha").length > 0) alias setAlpha = org_allbinary_animation_IndexedAnimation.IndexedAnimation.setAlpha;
+    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setScale") && __traits(getOverloads, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setScale").length > 0) alias setScale = org_allbinary_animation_IndexedAnimation.IndexedAnimation.setScale;
+    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setMaxScale") && __traits(getOverloads, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setMaxScale").length > 0) alias setMaxScale = org_allbinary_animation_IndexedAnimation.IndexedAnimation.setMaxScale;
     
 
     this(int[] pixelBuffer, int width, int height, AnimationBehavior animationBehavior)

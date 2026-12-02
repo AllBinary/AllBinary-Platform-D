@@ -49,8 +49,8 @@ private void jfields_AnimationDamageFloaters()
 {
     this.logUtil = LogUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_game_combat_damage_DamageFloaters.DamageFloaters, "add")) alias add = org_allbinary_game_combat_damage_DamageFloaters.DamageFloaters.add;
-    static if (__traits(hasMember, org_allbinary_game_combat_damage_DamageFloaters.DamageFloaters, "paint")) alias paint = org_allbinary_game_combat_damage_DamageFloaters.DamageFloaters.paint;
+    static if (__traits(hasMember, org_allbinary_game_combat_damage_DamageFloaters.DamageFloaters, "add") && __traits(getOverloads, org_allbinary_game_combat_damage_DamageFloaters.DamageFloaters, "add").length > 0) alias add = org_allbinary_game_combat_damage_DamageFloaters.DamageFloaters.add;
+    static if (__traits(hasMember, org_allbinary_game_combat_damage_DamageFloaters.DamageFloaters, "paint") && __traits(getOverloads, org_allbinary_game_combat_damage_DamageFloaters.DamageFloaters, "paint").length > 0) alias paint = org_allbinary_game_combat_damage_DamageFloaters.DamageFloaters.paint;
     
 
     this(AllBinaryLayer layerInterface, IndexedAnimation[] animationInterfaceArray, int dx, int dy)

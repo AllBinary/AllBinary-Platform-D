@@ -25,7 +25,7 @@ class CompositeSound : org_allbinary_media_audio_Sound.Sound
     alias Sound = org_allbinary_media_audio_Sound.Sound;
     alias PlayerComposite = org_allbinary_media_audio_PlayerComposite.PlayerComposite;
     alias AllBinaryMediaManager = org_allbinary_media_audio_AllBinaryMediaManager.AllBinaryMediaManager;
-    static if (__traits(hasMember, org_allbinary_media_audio_Sound.Sound, "init_")) alias init_ = org_allbinary_media_audio_Sound.Sound.init_;
+    static if (__traits(hasMember, org_allbinary_media_audio_Sound.Sound, "init_") && __traits(getOverloads, org_allbinary_media_audio_Sound.Sound, "init_").length > 0) alias init_ = org_allbinary_media_audio_Sound.Sound.init_;
     
 
     this(string resource)

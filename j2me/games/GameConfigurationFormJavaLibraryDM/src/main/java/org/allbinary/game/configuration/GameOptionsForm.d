@@ -86,7 +86,7 @@ private void jfields_GameOptionsForm()
 {
     this.meUtil = MIDPUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "initCommands")) alias initCommands = org_allbinary_graphics_displayable_screen_CommandForm.CommandForm.initCommands;
+    static if (__traits(hasMember, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "initCommands") && __traits(getOverloads, org_allbinary_graphics_displayable_screen_CommandForm.CommandForm, "initCommands").length > 0) alias initCommands = org_allbinary_graphics_displayable_screen_CommandForm.CommandForm.initCommands;
     
 
     this(CommandListener commandListener, string title, BasicColor backgrounBasicColor, BasicColor foregroundBasicColor)
@@ -114,7 +114,7 @@ private void jfields_GameOptionsForm()
     private void addTextFieldsIfSimulated()
     {
         string key = OrientationData.getInstance().ORIENTATION_SENSOR_INPUT;
-        ABHashtable hashtable = GameFeatureChoiceGroups.getExclusiveInstance().get();
+        ABHashtable hashtable = jcast!(ABHashtable)(GameFeatureChoiceGroups.getExclusiveInstance().get());
         if (hashtable !is null) {
             JObject listCanBeNull = hashtable.get(key);
             if (listCanBeNull !is null) {
@@ -179,7 +179,7 @@ private void jfields_GameOptionsForm()
         int size = this.size();
         Item item;
         for (int index = 0; index < size; index++) {
-            item = this.get(index);
+            item = jcast!(Item)(this.get(index));
             if ((jcast!(GameConfigurationGauge)(item) !is null)) {
                 GameConfigurationUtil.getInstance().update(jcast!(GameConfigurationGauge)(item));
             } else if ((jcast!(TextField)(item) !is null)) {

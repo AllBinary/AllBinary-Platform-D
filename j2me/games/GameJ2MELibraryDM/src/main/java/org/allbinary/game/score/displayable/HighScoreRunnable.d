@@ -34,7 +34,7 @@ class HighScoreRunnable : org_allbinary_thread_ARunnable.ARunnable
     alias ARunnable = org_allbinary_thread_ARunnable.ARunnable;
     alias HighScoresCanvas = org_allbinary_game_score_displayable_HighScoresCanvas.HighScoresCanvas;
     HighScoresCanvas highScoresCanvas;
-    static if (__traits(hasMember, org_allbinary_thread_ARunnable.ARunnable, "run")) alias run = org_allbinary_thread_ARunnable.ARunnable.run;
+    static if (__traits(hasMember, org_allbinary_thread_ARunnable.ARunnable, "run") && __traits(getOverloads, org_allbinary_thread_ARunnable.ARunnable, "run").length > 0) alias run = org_allbinary_thread_ARunnable.ARunnable.run;
     
 
     this(HighScoresCanvas highScoresCanvas)

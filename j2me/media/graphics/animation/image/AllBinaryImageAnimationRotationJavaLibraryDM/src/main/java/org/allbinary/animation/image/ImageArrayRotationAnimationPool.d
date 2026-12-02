@@ -42,7 +42,7 @@ static void jclinit()
     jclinitDone = true;
     jcell_IMAGE_ROTATION_ANIMATION_POOL = new ImageArrayRotationAnimationPool(new ImageArrayRotationAnimationCacheableInterfaceFactory());
 }
-    static if (__traits(hasMember, org_allbinary_logic_util_cache_BasicArrayListResetablePool.BasicArrayListResetablePool, "remove")) alias remove = org_allbinary_logic_util_cache_BasicArrayListResetablePool.BasicArrayListResetablePool.remove;
+    static if (__traits(hasMember, org_allbinary_logic_util_cache_BasicArrayListResetablePool.BasicArrayListResetablePool, "remove") && __traits(getOverloads, org_allbinary_logic_util_cache_BasicArrayListResetablePool.BasicArrayListResetablePool, "remove").length > 0) alias remove = org_allbinary_logic_util_cache_BasicArrayListResetablePool.BasicArrayListResetablePool.remove;
     
 
     this(CacheableInterfaceFactoryInterface cacheableInterfaceFactoryInterface)
@@ -59,7 +59,7 @@ static void jclinit()
 
     override CacheableInterface remove(JObject key)
     {
-        CacheableInterface cacheableInterface = super.remove(key);
+        CacheableInterface cacheableInterface = jcast!(CacheableInterface)(super.remove(key));
         ImageArrayRotationAnimationInfo allBinaryImageRotationAnimationInfo = jcast!(ImageArrayRotationAnimationInfo)(key);
         ImageArrayRotationAnimationCacheable imageArrayRotationAnimationCacheable = (jcast!(ImageArrayRotationAnimationCacheable)(cacheableInterface));
         imageArrayRotationAnimationCacheable.setImageArray(allBinaryImageRotationAnimationInfo.getImageArray());

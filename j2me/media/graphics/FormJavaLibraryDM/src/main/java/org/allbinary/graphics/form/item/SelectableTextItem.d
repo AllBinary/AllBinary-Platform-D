@@ -27,8 +27,8 @@ class SelectableTextItem : org_allbinary_graphics_form_item_ABTextItem.ABTextIte
     alias BasicColor = org_allbinary_graphics_color_BasicColor.BasicColor;
     alias ABTextItem = org_allbinary_graphics_form_item_ABTextItem.ABTextItem;
     alias ABStringComponent = org_allbinary_graphics_form_item_ABStringComponent.ABStringComponent;
-    static if (__traits(hasMember, org_allbinary_graphics_form_item_ABTextItem.ABTextItem, "isFocusable")) alias isFocusable = org_allbinary_graphics_form_item_ABTextItem.ABTextItem.isFocusable;
-    static if (__traits(hasMember, org_allbinary_graphics_form_item_ABTextItem.ABTextItem, "paintXY")) alias paintXY = org_allbinary_graphics_form_item_ABTextItem.ABTextItem.paintXY;
+    static if (__traits(hasMember, org_allbinary_graphics_form_item_ABTextItem.ABTextItem, "isFocusable") && __traits(getOverloads, org_allbinary_graphics_form_item_ABTextItem.ABTextItem, "isFocusable").length > 0) alias isFocusable = org_allbinary_graphics_form_item_ABTextItem.ABTextItem.isFocusable;
+    static if (__traits(hasMember, org_allbinary_graphics_form_item_ABTextItem.ABTextItem, "paintXY") && __traits(getOverloads, org_allbinary_graphics_form_item_ABTextItem.ABTextItem, "paintXY").length > 0) alias paintXY = org_allbinary_graphics_form_item_ABTextItem.ABTextItem.paintXY;
     
 
     this(string label, int layout, string altText, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)

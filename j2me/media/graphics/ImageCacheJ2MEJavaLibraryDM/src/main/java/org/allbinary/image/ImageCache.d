@@ -61,8 +61,8 @@ private void jfields_ImageCache()
     this.commonStrings = CommonStrings.getInstance();
     this.tsUtil = TsUtil.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_image_ImageCacheBase.ImageCacheBase, "get")) alias get = org_allbinary_image_ImageCacheBase.ImageCacheBase.get;
-    static if (__traits(hasMember, org_allbinary_image_ImageCacheBase.ImageCacheBase, "getWithKey")) alias getWithKey = org_allbinary_image_ImageCacheBase.ImageCacheBase.getWithKey;
+    static if (__traits(hasMember, org_allbinary_image_ImageCacheBase.ImageCacheBase, "get") && __traits(getOverloads, org_allbinary_image_ImageCacheBase.ImageCacheBase, "get").length > 0) alias get = org_allbinary_image_ImageCacheBase.ImageCacheBase.get;
+    static if (__traits(hasMember, org_allbinary_image_ImageCacheBase.ImageCacheBase, "getWithKey") && __traits(getOverloads, org_allbinary_image_ImageCacheBase.ImageCacheBase, "getWithKey").length > 0) alias getWithKey = org_allbinary_image_ImageCacheBase.ImageCacheBase.getWithKey;
     
 
     this()

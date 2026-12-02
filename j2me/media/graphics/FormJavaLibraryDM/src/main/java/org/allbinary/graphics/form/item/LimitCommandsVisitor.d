@@ -32,7 +32,7 @@ class LimitCommandsVisitor : org_allbinary_logic_util_visitor_Visitor.Visitor
     alias BooleanFactory = org_allbinary_logic_java_bool_BooleanFactory.BooleanFactory;
     alias Visitor = org_allbinary_logic_util_visitor_Visitor.Visitor;
     private bool isNotSmallDisplay;
-    static if (__traits(hasMember, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit")) alias visit = org_allbinary_logic_util_visitor_Visitor.Visitor.visit;
+    static if (__traits(hasMember, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit") && __traits(getOverloads, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit").length > 0) alias visit = org_allbinary_logic_util_visitor_Visitor.Visitor.visit;
     
 
     this()
@@ -47,9 +47,9 @@ class LimitCommandsVisitor : org_allbinary_logic_util_visitor_Visitor.Visitor
         Command command = jcast!(Command)(anyType);
         BooleanFactory booleanFactory = BooleanFactory.getInstance();
         if (this.isNotSmallDisplay || command.getPriority() == 1 || command is GameCommandsFactory.getInstance().EXIT_COMMAND || command is GameCommandsFactory.getInstance().EXIT_WITHOUT_PROGRESS_COMMAND) {
-            return booleanFactory.TRUE;
+            return jboxAny(booleanFactory.TRUE);
         } else {
-            return booleanFactory.FALSE;
+            return jboxAny(booleanFactory.FALSE);
         }
         return null;
     }

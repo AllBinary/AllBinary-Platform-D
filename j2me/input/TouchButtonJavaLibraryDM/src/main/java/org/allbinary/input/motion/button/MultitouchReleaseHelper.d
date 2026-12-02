@@ -29,7 +29,7 @@ class MultitouchReleaseHelper : org_allbinary_input_motion_button_ReleaseHelper.
     alias TouchButtonRecognizer = org_allbinary_input_motion_button_TouchButtonRecognizer.TouchButtonRecognizer;
     alias CancelTouchButtonInputFactory = org_allbinary_input_motion_button_CancelTouchButtonInputFactory.CancelTouchButtonInputFactory;
     alias TouchButtonInput = org_allbinary_input_motion_button_TouchButtonInput.TouchButtonInput;
-    static if (__traits(hasMember, org_allbinary_input_motion_button_ReleaseHelper.ReleaseHelper, "release")) alias release = org_allbinary_input_motion_button_ReleaseHelper.ReleaseHelper.release;
+    static if (__traits(hasMember, org_allbinary_input_motion_button_ReleaseHelper.ReleaseHelper, "release") && __traits(getOverloads, org_allbinary_input_motion_button_ReleaseHelper.ReleaseHelper, "release").length > 0) alias release = org_allbinary_input_motion_button_ReleaseHelper.ReleaseHelper.release;
     
 
     this(TouchButtonRecognizer touchButtonRecognizer)
@@ -44,7 +44,7 @@ class MultitouchReleaseHelper : org_allbinary_input_motion_button_ReleaseHelper.
         TouchButtonInput nextTouchButtonInput;
         GameKeyEvent gameKeyEvent;
         for (int index = this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton.size() - 1; index >= 0; index--) {
-            nextTouchButtonInput = this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton.get(index);
+            nextTouchButtonInput = jcast!(TouchButtonInput)(this.touchButtonRecognizer.currentlyPressedTouchButtonSingleton.get(index));
             if (cancelTouchButtonInput is nextTouchButtonInput) {
                 gameKeyEvent = nextTouchButtonInput.getGameKeyEvent();
                 this.touchButtonRecognizer.upGameKeyEventHandler.fireEvent(gameKeyEvent);

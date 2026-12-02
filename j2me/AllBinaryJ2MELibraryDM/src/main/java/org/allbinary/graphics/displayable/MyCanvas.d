@@ -78,17 +78,17 @@ private void jfields_MyCanvas()
     this.commandListener = NullCommandListener.NULL_COMMAND_LISTENER;
     this.touchME = new TouchJ2ME();
 }
-    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "getWidth")) alias getWidth = javax_microedition_lcdui_Canvas.Canvas.getWidth;
-    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "getHeight")) alias getHeight = javax_microedition_lcdui_Canvas.Canvas.getHeight;
-    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "setFullScreenMode")) alias setFullScreenMode = javax_microedition_lcdui_Canvas.Canvas.setFullScreenMode;
-    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "sizeChanged")) alias sizeChanged = javax_microedition_lcdui_Canvas.Canvas.sizeChanged;
-    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "addCommand")) alias addCommand = javax_microedition_lcdui_Canvas.Canvas.addCommand;
-    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "removeCommand")) alias removeCommand = javax_microedition_lcdui_Canvas.Canvas.removeCommand;
-    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "setCommandListener")) alias setCommandListener = javax_microedition_lcdui_Canvas.Canvas.setCommandListener;
-    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "paint")) alias paint = javax_microedition_lcdui_Canvas.Canvas.paint;
-    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "pointerDragged")) alias pointerDragged = javax_microedition_lcdui_Canvas.Canvas.pointerDragged;
-    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "pointerPressed")) alias pointerPressed = javax_microedition_lcdui_Canvas.Canvas.pointerPressed;
-    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "pointerReleased")) alias pointerReleased = javax_microedition_lcdui_Canvas.Canvas.pointerReleased;
+    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "getWidth") && __traits(getOverloads, javax_microedition_lcdui_Canvas.Canvas, "getWidth").length > 0) alias getWidth = javax_microedition_lcdui_Canvas.Canvas.getWidth;
+    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "getHeight") && __traits(getOverloads, javax_microedition_lcdui_Canvas.Canvas, "getHeight").length > 0) alias getHeight = javax_microedition_lcdui_Canvas.Canvas.getHeight;
+    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "setFullScreenMode") && __traits(getOverloads, javax_microedition_lcdui_Canvas.Canvas, "setFullScreenMode").length > 0) alias setFullScreenMode = javax_microedition_lcdui_Canvas.Canvas.setFullScreenMode;
+    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "sizeChanged") && __traits(getOverloads, javax_microedition_lcdui_Canvas.Canvas, "sizeChanged").length > 0) alias sizeChanged = javax_microedition_lcdui_Canvas.Canvas.sizeChanged;
+    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "addCommand") && __traits(getOverloads, javax_microedition_lcdui_Canvas.Canvas, "addCommand").length > 0) alias addCommand = javax_microedition_lcdui_Canvas.Canvas.addCommand;
+    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "removeCommand") && __traits(getOverloads, javax_microedition_lcdui_Canvas.Canvas, "removeCommand").length > 0) alias removeCommand = javax_microedition_lcdui_Canvas.Canvas.removeCommand;
+    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "setCommandListener") && __traits(getOverloads, javax_microedition_lcdui_Canvas.Canvas, "setCommandListener").length > 0) alias setCommandListener = javax_microedition_lcdui_Canvas.Canvas.setCommandListener;
+    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "paint") && __traits(getOverloads, javax_microedition_lcdui_Canvas.Canvas, "paint").length > 0) alias paint = javax_microedition_lcdui_Canvas.Canvas.paint;
+    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "pointerDragged") && __traits(getOverloads, javax_microedition_lcdui_Canvas.Canvas, "pointerDragged").length > 0) alias pointerDragged = javax_microedition_lcdui_Canvas.Canvas.pointerDragged;
+    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "pointerPressed") && __traits(getOverloads, javax_microedition_lcdui_Canvas.Canvas, "pointerPressed").length > 0) alias pointerPressed = javax_microedition_lcdui_Canvas.Canvas.pointerPressed;
+    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "pointerReleased") && __traits(getOverloads, javax_microedition_lcdui_Canvas.Canvas, "pointerReleased").length > 0) alias pointerReleased = javax_microedition_lcdui_Canvas.Canvas.pointerReleased;
     
 
     this(string name, BasicArrayList childNameList)

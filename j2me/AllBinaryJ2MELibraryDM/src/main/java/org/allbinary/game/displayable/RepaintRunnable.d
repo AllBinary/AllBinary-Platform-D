@@ -30,7 +30,7 @@ class RepaintRunnable : org_allbinary_thread_ARunnable.ARunnable
     alias CommonStrings = org_allbinary_string_CommonStrings.CommonStrings;
     alias ARunnable = org_allbinary_thread_ARunnable.ARunnable;
     private Canvas canvas;
-    static if (__traits(hasMember, org_allbinary_thread_ARunnable.ARunnable, "run")) alias run = org_allbinary_thread_ARunnable.ARunnable.run;
+    static if (__traits(hasMember, org_allbinary_thread_ARunnable.ARunnable, "run") && __traits(getOverloads, org_allbinary_thread_ARunnable.ARunnable, "run").length > 0) alias run = org_allbinary_thread_ARunnable.ARunnable.run;
     
 
     this(Canvas canvas)

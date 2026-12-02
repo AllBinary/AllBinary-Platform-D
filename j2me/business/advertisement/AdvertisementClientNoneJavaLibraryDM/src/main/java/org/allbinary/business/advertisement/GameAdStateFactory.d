@@ -30,7 +30,7 @@ static void jclinit()
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GameAdStateFactory()
 {
-    this.gameAdStateArray = cast(GameAdState[])[new GameAdState(new AppNameLicensingAdConfiguration())];
+    this.gameAdStateArray = jtyped(cast(GameAdState[])[new GameAdState(new AppNameLicensingAdConfiguration())]);
     this.gameAdState = this.gameAdStateArray[0];
 }
 

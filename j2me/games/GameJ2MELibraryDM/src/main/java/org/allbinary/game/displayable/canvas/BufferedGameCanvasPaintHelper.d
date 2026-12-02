@@ -57,8 +57,8 @@ private void jfields_BufferedGameCanvasPaintHelper()
     this.drawCircularIndexUtil = CircularIndexUtil.createInstanceAt(BufferedGameCanvasPaintHelper.MAX_IMAGES - 1, BufferedGameCanvasPaintHelper.MAX_IMAGES);
     this.anchor = Anchor.TOP_LEFT;
 }
-    static if (__traits(hasMember, org_allbinary_graphics_paint_ProcessPaintable.ProcessPaintable, "process")) alias process = org_allbinary_graphics_paint_ProcessPaintable.ProcessPaintable.process;
-    static if (__traits(hasMember, org_allbinary_graphics_paint_ProcessPaintable.ProcessPaintable, "paint")) alias paint = org_allbinary_graphics_paint_ProcessPaintable.ProcessPaintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_ProcessPaintable.ProcessPaintable, "process") && __traits(getOverloads, org_allbinary_graphics_paint_ProcessPaintable.ProcessPaintable, "process").length > 0) alias process = org_allbinary_graphics_paint_ProcessPaintable.ProcessPaintable.process;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_ProcessPaintable.ProcessPaintable, "paint") && __traits(getOverloads, org_allbinary_graphics_paint_ProcessPaintable.ProcessPaintable, "paint").length > 0) alias paint = org_allbinary_graphics_paint_ProcessPaintable.ProcessPaintable.paint;
     
 
     this(AllBinaryGameCanvas gameCanvas)

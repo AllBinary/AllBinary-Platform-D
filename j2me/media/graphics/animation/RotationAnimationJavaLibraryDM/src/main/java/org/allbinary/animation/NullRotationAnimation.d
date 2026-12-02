@@ -15,7 +15,7 @@ class NullRotationAnimation : org_allbinary_animation_RotationAnimation.Rotation
     alias CircularIndexUtil = org_allbinary_util_CircularIndexUtil.CircularIndexUtil;
     alias RotationAnimation = org_allbinary_animation_RotationAnimation.RotationAnimation;
     alias AnimationBehavior = org_allbinary_animation_AnimationBehavior.AnimationBehavior;
-    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "getAnimationSize")) alias getAnimationSize = org_allbinary_animation_RotationAnimation.RotationAnimation.getAnimationSize;
+    static if (__traits(hasMember, org_allbinary_animation_RotationAnimation.RotationAnimation, "getAnimationSize") && __traits(getOverloads, org_allbinary_animation_RotationAnimation.RotationAnimation, "getAnimationSize").length > 0) alias getAnimationSize = org_allbinary_animation_RotationAnimation.RotationAnimation.getAnimationSize;
     
 
     static NullRotationAnimation createTotalAngle(AngleInfo angleInfo, short totalAngle, AnimationBehavior animationBehavior)

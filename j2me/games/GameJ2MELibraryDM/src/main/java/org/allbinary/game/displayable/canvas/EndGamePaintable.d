@@ -26,7 +26,7 @@ class EndGamePaintable : org_allbinary_graphics_paint_Paintable.Paintable
     alias Paintable = org_allbinary_graphics_paint_Paintable.Paintable;
     alias AllBinaryGameCanvas = org_allbinary_game_displayable_canvas_AllBinaryGameCanvas.AllBinaryGameCanvas;
     private AllBinaryGameCanvas gameCanvas;
-    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint")) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint") && __traits(getOverloads, org_allbinary_graphics_paint_Paintable.Paintable, "paint").length > 0) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
     
 
     this(AllBinaryGameCanvas gameCanvas)

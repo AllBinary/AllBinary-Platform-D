@@ -77,7 +77,7 @@ class OnDemandLoader : JObjectBase
         int portion = 120;
         OnDemandResources onDemandResources;
         for (int onDemandIndex = this.onDemandResourcesFactory.size(); --onDemandIndex >= 0; ) {
-            onDemandResources = this.onDemandResourcesFactory.remove(onDemandIndex);
+            onDemandResources = jcast!(OnDemandResources)(this.onDemandResourcesFactory.remove(onDemandIndex));
             if (onDemandResources !is OnDemandResources.NULL_ON_DEMAND_RESOURCES) {
                 index = onDemandResources.initAt(imageCache, this.resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index);
             }
@@ -94,7 +94,7 @@ class OnDemandLoader : JObjectBase
         PreLogUtil.put(jstr(new StringMaker().append(commonStrings.START).appendint(cast(int) onDemandArray.length)), this, "initLevel");
         OnDemandResources onDemandResources;
         for (int onDemandIndex = cast(int) onDemandArray.length; --onDemandIndex >= 0; ) {
-            onDemandResources = this.onDemandResourcesFactory.remove(onDemandArray[onDemandIndex]);
+            onDemandResources = jcast!(OnDemandResources)(this.onDemandResourcesFactory.remove(onDemandArray[onDemandIndex]));
             if (onDemandResources !is OnDemandResources.NULL_ON_DEMAND_RESOURCES) {
                 index = onDemandResources.initAt(imageCache, this.resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index);
             }

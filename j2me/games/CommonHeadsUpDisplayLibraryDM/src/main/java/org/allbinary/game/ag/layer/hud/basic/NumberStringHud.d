@@ -45,7 +45,7 @@ class NumberStringHud : org_allbinary_game_graphics_hud_BasicHud.BasicHud, org_a
     private int offset;
     private wchar[] valueString;
     private int valueTotalDigits;
-    static if (__traits(hasMember, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "updateMeasurement")) alias updateMeasurement = org_allbinary_game_graphics_hud_BasicHud.BasicHud.updateMeasurement;
+    static if (__traits(hasMember, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "updateMeasurement") && __traits(getOverloads, org_allbinary_game_graphics_hud_BasicHud.BasicHud, "updateMeasurement").length > 0) alias updateMeasurement = org_allbinary_game_graphics_hud_BasicHud.BasicHud.updateMeasurement;
     
 
     this(string prependString, int max, int location, int direction, int bufferZone, BasicColor basicColor)

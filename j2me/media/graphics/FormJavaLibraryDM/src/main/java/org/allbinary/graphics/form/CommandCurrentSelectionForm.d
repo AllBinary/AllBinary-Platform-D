@@ -31,7 +31,7 @@ static import org_allbinary_graphics_form_item_ABCustomItem;
 static import org_allbinary_graphics_form_ScrollCurrentSelectionForm;
 static import org_allbinary_graphics_form_ItemPaintableFactory;
 
-class CommandCurrentSelectionForm : org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, org_allbinary_graphics_font_UpdateMyFontInterface.UpdateMyFontInterface
+class CommandCurrentSelectionForm : org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm
 {
     alias Command = javax_microedition_lcdui_Command.Command;
     alias Graphics = javax_microedition_lcdui_Graphics.Graphics;
@@ -56,15 +56,15 @@ private void jfields_CommandCurrentSelectionForm()
     this.selectedAnimationArray = new Animation[](16);
     this.unSelectedAnimationArray = new Animation[](16);
 }
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "updateMeasurement")) alias updateMeasurement = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.updateMeasurement;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "append")) alias append = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.append;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "delete_")) alias delete_ = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.delete_;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "deleteAll")) alias deleteAll = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.deleteAll;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "insert")) alias insert = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.insert;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "set")) alias set = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.set;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "paint")) alias paint = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.paint;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "paintItem")) alias paintItem = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.paintItem;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "paintUnselectedItem")) alias paintUnselectedItem = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.paintUnselectedItem;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "updateMeasurement") && __traits(getOverloads, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "updateMeasurement").length > 0) alias updateMeasurement = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.updateMeasurement;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "append") && __traits(getOverloads, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "append").length > 0) alias append = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.append;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "delete_") && __traits(getOverloads, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "delete_").length > 0) alias delete_ = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.delete_;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "deleteAll") && __traits(getOverloads, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "deleteAll").length > 0) alias deleteAll = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.deleteAll;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "insert") && __traits(getOverloads, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "insert").length > 0) alias insert = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.insert;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "set") && __traits(getOverloads, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "set").length > 0) alias set = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.set;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "paint") && __traits(getOverloads, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "paint").length > 0) alias paint = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "paintItem") && __traits(getOverloads, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "paintItem").length > 0) alias paintItem = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.paintItem;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "paintUnselectedItem") && __traits(getOverloads, org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm, "paintUnselectedItem").length > 0) alias paintUnselectedItem = org_allbinary_graphics_form_ScrollCurrentSelectionForm.ScrollCurrentSelectionForm.paintUnselectedItem;
     
 
     this(string title, ABCustomItem[] items, int border, bool moveForSmallScreen, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)

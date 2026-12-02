@@ -37,7 +37,7 @@ class InGameFeatures : org_allbinary_init_Init.Init
     alias OrientationData = org_allbinary_input_gyro_OrientationData.OrientationData;
     alias BasicArrayList = org_allbinary_util_BasicArrayList.BasicArrayList;
     alias BasicArrayListD = org_allbinary_util_BasicArrayListD.BasicArrayListD;
-    static if (__traits(hasMember, org_allbinary_init_Init.Init, "init_")) alias init_ = org_allbinary_init_Init.Init.init_;
+    static if (__traits(hasMember, org_allbinary_init_Init.Init, "init_") && __traits(getOverloads, org_allbinary_init_Init.Init, "init_").length > 0) alias init_ = org_allbinary_init_Init.Init.init_;
     
 
     override void init_()

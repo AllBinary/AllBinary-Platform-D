@@ -46,7 +46,7 @@ this()
 {
     this.jfields_CollidableNeverCollideBehaviorFactory();
 }
-    static if (__traits(hasMember, org_allbinary_game_collision_CollidableBaseBehaviorFactory.CollidableBaseBehaviorFactory, "createBehavior")) alias createBehavior = org_allbinary_game_collision_CollidableBaseBehaviorFactory.CollidableBaseBehaviorFactory.createBehavior;
+    static if (__traits(hasMember, org_allbinary_game_collision_CollidableBaseBehaviorFactory.CollidableBaseBehaviorFactory, "createBehavior") && __traits(getOverloads, org_allbinary_game_collision_CollidableBaseBehaviorFactory.CollidableBaseBehaviorFactory, "createBehavior").length > 0) alias createBehavior = org_allbinary_game_collision_CollidableBaseBehaviorFactory.CollidableBaseBehaviorFactory.createBehavior;
     
 
     static CollidableNeverCollideBehaviorFactory getInstance()

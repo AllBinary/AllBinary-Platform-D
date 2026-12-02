@@ -24,7 +24,7 @@ class RunnableCanvasRefreshHelper : org_allbinary_canvas_Processor.Processor
     alias MyCanvas = org_allbinary_graphics_displayable_MyCanvas.MyCanvas;
     alias Processor = org_allbinary_canvas_Processor.Processor;
     private MyCanvas runnableCanvas;
-    static if (__traits(hasMember, org_allbinary_canvas_Processor.Processor, "process")) alias process = org_allbinary_canvas_Processor.Processor.process;
+    static if (__traits(hasMember, org_allbinary_canvas_Processor.Processor, "process") && __traits(getOverloads, org_allbinary_canvas_Processor.Processor, "process").length > 0) alias process = org_allbinary_canvas_Processor.Processor.process;
     
 
     this(MyCanvas runnableCanvas)

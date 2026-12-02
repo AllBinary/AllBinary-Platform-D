@@ -25,8 +25,8 @@ class BasicArrayListResetablePool : org_allbinary_logic_util_cache_AbstractArray
     alias AbstractArrayListPool = org_allbinary_logic_util_cache_AbstractArrayListPool.AbstractArrayListPool;
     alias CacheableInterfaceFactoryInterface = org_allbinary_logic_util_cache_CacheableInterfaceFactoryInterface.CacheableInterfaceFactoryInterface;
     alias CacheableInterface = org_allbinary_logic_util_cache_CacheableInterface.CacheableInterface;
-    static if (__traits(hasMember, org_allbinary_logic_util_cache_AbstractArrayListPool.AbstractArrayListPool, "clear")) alias clear = org_allbinary_logic_util_cache_AbstractArrayListPool.AbstractArrayListPool.clear;
-    static if (__traits(hasMember, org_allbinary_logic_util_cache_AbstractArrayListPool.AbstractArrayListPool, "remove")) alias remove = org_allbinary_logic_util_cache_AbstractArrayListPool.AbstractArrayListPool.remove;
+    static if (__traits(hasMember, org_allbinary_logic_util_cache_AbstractArrayListPool.AbstractArrayListPool, "clear") && __traits(getOverloads, org_allbinary_logic_util_cache_AbstractArrayListPool.AbstractArrayListPool, "clear").length > 0) alias clear = org_allbinary_logic_util_cache_AbstractArrayListPool.AbstractArrayListPool.clear;
+    static if (__traits(hasMember, org_allbinary_logic_util_cache_AbstractArrayListPool.AbstractArrayListPool, "remove") && __traits(getOverloads, org_allbinary_logic_util_cache_AbstractArrayListPool.AbstractArrayListPool, "remove").length > 0) alias remove = org_allbinary_logic_util_cache_AbstractArrayListPool.AbstractArrayListPool.remove;
     
 
     this(CacheableInterfaceFactoryInterface cacheableInterfaceFactoryInterface)

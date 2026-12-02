@@ -37,8 +37,8 @@ private void jfields_BasicGameDemoPaintable()
 {
     this.currentStatePaintable = NullPaintable.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_graphics_paint_StatePaintable.StatePaintable, "setState")) alias setState = org_allbinary_graphics_paint_StatePaintable.StatePaintable.setState;
-    static if (__traits(hasMember, org_allbinary_graphics_paint_StatePaintable.StatePaintable, "paint")) alias paint = org_allbinary_graphics_paint_StatePaintable.StatePaintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_StatePaintable.StatePaintable, "setState") && __traits(getOverloads, org_allbinary_graphics_paint_StatePaintable.StatePaintable, "setState").length > 0) alias setState = org_allbinary_graphics_paint_StatePaintable.StatePaintable.setState;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_StatePaintable.StatePaintable, "paint") && __traits(getOverloads, org_allbinary_graphics_paint_StatePaintable.StatePaintable, "paint").length > 0) alias paint = org_allbinary_graphics_paint_StatePaintable.StatePaintable.paint;
     
 
     this(Paintable mainDemoStatePaintable, Paintable ownershipPaintable, Paintable helpPaintableInterface)

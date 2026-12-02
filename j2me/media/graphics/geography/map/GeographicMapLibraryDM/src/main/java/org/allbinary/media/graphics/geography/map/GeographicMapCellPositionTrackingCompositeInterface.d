@@ -1,0 +1,12 @@
+// Generated Code Do Not Modify
+module org_allbinary_media_graphics_geography_map_GeographicMapCellPositionTrackingCompositeInterface;
+
+import jall;
+static import org_allbinary_media_graphics_geography_map_GeographicMapCellPositionTracking;
+
+interface GeographicMapCellPositionTrackingCompositeInterface : JObject
+{
+    alias GeographicMapCellPositionTracking = org_allbinary_media_graphics_geography_map_GeographicMapCellPositionTracking.GeographicMapCellPositionTracking;
+    GeographicMapCellPositionTracking getGeographicMapCellPositionTracking();
+}
+

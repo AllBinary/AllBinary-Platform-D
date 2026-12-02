@@ -62,7 +62,7 @@ private void jfields_HelpPaintable()
     this.inputInfo = StringUtil.getInstance().getArrayInstance();
     this.beginWidthArray = NullUtil.getInstance().NULL_INT_ARRAY;
 }
-    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint")) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint") && __traits(getOverloads, org_allbinary_graphics_paint_Paintable.Paintable, "paint").length > 0) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
     
 
     this(string title, BasicColor backgroundBasicColor, BasicColor basicColor)

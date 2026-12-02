@@ -29,7 +29,7 @@ class AdjustedRightToLeftImageAnimation : org_allbinary_animation_image_RightToL
     alias RightToLeftImageAnimation = org_allbinary_animation_image_RightToLeftImageAnimation.RightToLeftImageAnimation;
     private int dx;
     private int dy;
-    static if (__traits(hasMember, org_allbinary_animation_image_RightToLeftImageAnimation.RightToLeftImageAnimation, "paintXY")) alias paintXY = org_allbinary_animation_image_RightToLeftImageAnimation.RightToLeftImageAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_image_RightToLeftImageAnimation.RightToLeftImageAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_image_RightToLeftImageAnimation.RightToLeftImageAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_image_RightToLeftImageAnimation.RightToLeftImageAnimation.paintXY;
     
 
     this(Image image, int dx, int dy, AnimationBehavior animationBehavior)

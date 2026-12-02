@@ -33,9 +33,10 @@ static void jclinit()
     jclinitDone = true;
     jcell_NULL_CUSTOM_POINT = new CustomGPoint(0, 0, 0);
 }
-    static if (__traits(hasMember, org_allbinary_graphics_GPoint.GPoint, "getX")) alias getX = org_allbinary_graphics_GPoint.GPoint.getX;
-    static if (__traits(hasMember, org_allbinary_graphics_GPoint.GPoint, "getY")) alias getY = org_allbinary_graphics_GPoint.GPoint.getY;
-    static if (__traits(hasMember, org_allbinary_graphics_GPoint.GPoint, "getZ")) alias getZ = org_allbinary_graphics_GPoint.GPoint.getZ;
+    static if (__traits(hasMember, org_allbinary_graphics_GPoint.GPoint, "getInstance") && __traits(getOverloads, org_allbinary_graphics_GPoint.GPoint, "getInstance").length > 0) alias getInstance = org_allbinary_graphics_GPoint.GPoint.getInstance;
+    static if (__traits(hasMember, org_allbinary_graphics_GPoint.GPoint, "getX") && __traits(getOverloads, org_allbinary_graphics_GPoint.GPoint, "getX").length > 0) alias getX = org_allbinary_graphics_GPoint.GPoint.getX;
+    static if (__traits(hasMember, org_allbinary_graphics_GPoint.GPoint, "getY") && __traits(getOverloads, org_allbinary_graphics_GPoint.GPoint, "getY").length > 0) alias getY = org_allbinary_graphics_GPoint.GPoint.getY;
+    static if (__traits(hasMember, org_allbinary_graphics_GPoint.GPoint, "getZ") && __traits(getOverloads, org_allbinary_graphics_GPoint.GPoint, "getZ").length > 0) alias getZ = org_allbinary_graphics_GPoint.GPoint.getZ;
     
 
     static CustomGPoint getInstance(GPoint point)

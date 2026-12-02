@@ -35,7 +35,7 @@ class ImageAnimationFactory : org_allbinary_animation_image_BaseImageAnimationFa
     alias BaseImageAnimationFactory = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory;
     alias ImageAnimation = org_allbinary_animation_image_ImageAnimation.ImageAnimation;
     alias AdjustedImageAnimation = org_allbinary_animation_image_AdjustedImageAnimation.AdjustedImageAnimation;
-    static if (__traits(hasMember, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance")) alias getInstance = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory.getInstance;
+    static if (__traits(hasMember, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance") && __traits(getOverloads, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance").length > 0) alias getInstance = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory.getInstance;
     
 
     static ImageAnimationFactory createFactory(Image image)

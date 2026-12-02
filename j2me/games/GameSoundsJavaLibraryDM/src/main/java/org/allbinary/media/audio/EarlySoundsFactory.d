@@ -36,7 +36,7 @@ static void jclinit()
     jclinitDone = true;
     jcell_instance = new EarlySoundsFactory();
 }
-    static if (__traits(hasMember, org_allbinary_media_audio_BaseSoundsFactory.BaseSoundsFactory, "getSoundInterfaceArray")) alias getSoundInterfaceArray = org_allbinary_media_audio_BaseSoundsFactory.BaseSoundsFactory.getSoundInterfaceArray;
+    static if (__traits(hasMember, org_allbinary_media_audio_BaseSoundsFactory.BaseSoundsFactory, "getSoundInterfaceArray") && __traits(getOverloads, org_allbinary_media_audio_BaseSoundsFactory.BaseSoundsFactory, "getSoundInterfaceArray").length > 0) alias getSoundInterfaceArray = org_allbinary_media_audio_BaseSoundsFactory.BaseSoundsFactory.getSoundInterfaceArray;
     
 
     override Sound[] getSoundInterfaceArray()

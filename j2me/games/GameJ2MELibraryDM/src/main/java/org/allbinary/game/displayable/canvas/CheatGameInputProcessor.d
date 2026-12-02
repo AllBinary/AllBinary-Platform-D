@@ -57,7 +57,7 @@ private void jfields_CheatGameInputProcessor()
 {
     this.gameKeyFactory = GameKeyFactory.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_game_input_PlayerGameInput.PlayerGameInput, "update")) alias update = org_allbinary_game_input_PlayerGameInput.PlayerGameInput.update;
+    static if (__traits(hasMember, org_allbinary_game_input_PlayerGameInput.PlayerGameInput, "update") && __traits(getOverloads, org_allbinary_game_input_PlayerGameInput.PlayerGameInput, "update").length > 0) alias update = org_allbinary_game_input_PlayerGameInput.PlayerGameInput.update;
     
 
     this(AllBinaryGameCanvas gameCanvas)

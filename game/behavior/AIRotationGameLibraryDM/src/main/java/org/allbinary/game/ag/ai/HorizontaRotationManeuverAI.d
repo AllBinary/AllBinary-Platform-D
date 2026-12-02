@@ -62,8 +62,8 @@ private void jfields_HorizontaRotationManeuverAI()
 {
     this.circularIndexUtil = CircularIndexUtil.createInstanceAt(10, Integer.MAX_VALUE);
 }
-    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "processAI")) alias processAI = org_allbinary_game_ai_BasicAI.BasicAI.processAI;
-    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "getId")) alias getId = org_allbinary_game_ai_BasicAI.BasicAI.getId;
+    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "processAI") && __traits(getOverloads, org_allbinary_game_ai_BasicAI.BasicAI, "processAI").length > 0) alias processAI = org_allbinary_game_ai_BasicAI.BasicAI.processAI;
+    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "getId") && __traits(getOverloads, org_allbinary_game_ai_BasicAI.BasicAI, "getId").length > 0) alias getId = org_allbinary_game_ai_BasicAI.BasicAI.getId;
     
 
     this(AllBinaryLayer ownerLayerInterface, GameInput gameInput)

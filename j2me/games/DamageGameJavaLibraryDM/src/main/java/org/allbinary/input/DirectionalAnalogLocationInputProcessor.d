@@ -63,7 +63,7 @@ private void jfields_DirectionalAnalogLocationInputProcessor()
     this.leftTriggerGameKeyEvent = GameKeyEvent.NONE;
     this.rightTriggerGameKeyEvent = GameKeyEvent.NONE;
 }
-    static if (__traits(hasMember, org_allbinary_android_input_motion_AnalogLocationInputProcessor.AnalogLocationInputProcessor, "process")) alias process = org_allbinary_android_input_motion_AnalogLocationInputProcessor.AnalogLocationInputProcessor.process;
+    static if (__traits(hasMember, org_allbinary_android_input_motion_AnalogLocationInputProcessor.AnalogLocationInputProcessor, "process") && __traits(getOverloads, org_allbinary_android_input_motion_AnalogLocationInputProcessor.AnalogLocationInputProcessor, "process").length > 0) alias process = org_allbinary_android_input_motion_AnalogLocationInputProcessor.AnalogLocationInputProcessor.process;
     
 
     this(GameInputProcessor[] inputProcessorArray)

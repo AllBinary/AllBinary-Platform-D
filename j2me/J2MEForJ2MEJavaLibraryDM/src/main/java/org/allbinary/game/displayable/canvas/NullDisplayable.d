@@ -30,7 +30,7 @@ private void jfields_NullDisplayable()
 {
     this.baseGameStatistics = GameStatisticsFactory.getInstance();
 }
-    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "paint")) alias paint = javax_microedition_lcdui_Canvas.Canvas.paint;
+    static if (__traits(hasMember, javax_microedition_lcdui_Canvas.Canvas, "paint") && __traits(getOverloads, javax_microedition_lcdui_Canvas.Canvas, "paint").length > 0) alias paint = javax_microedition_lcdui_Canvas.Canvas.paint;
     
 
     static NullDisplayable getInstance()

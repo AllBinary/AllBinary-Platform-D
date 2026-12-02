@@ -74,12 +74,12 @@ private void jfields_HighScoreTextBox()
     this.pleaseWait = new SimpleTextPaintable(this.commonStrings.PLEASE_WAIT, BasicColorFactory.getInstance().WHITE);
     this.paintable = NullPaintable.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "initCommands")) alias initCommands = org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox.initCommands;
-    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "open")) alias open = org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox.open;
-    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "close")) alias close = org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox.close;
-    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "update")) alias update = org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox.update;
-    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "paint")) alias paint = org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox.paint;
-    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "submit")) alias submit = org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox.submit;
+    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "initCommands") && __traits(getOverloads, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "initCommands").length > 0) alias initCommands = org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox.initCommands;
+    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "open") && __traits(getOverloads, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "open").length > 0) alias open = org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox.open;
+    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "close") && __traits(getOverloads, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "close").length > 0) alias close = org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox.close;
+    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "update") && __traits(getOverloads, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "update").length > 0) alias update = org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox.update;
+    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "paint") && __traits(getOverloads, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "paint").length > 0) alias paint = org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "submit") && __traits(getOverloads, org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox, "submit").length > 0) alias submit = org_allbinary_graphics_form_item_CustomTextBox.CustomTextBox.submit;
     
 
     this(HighScoresFactoryInterface highScoresFactoryInterface, HighScoresHelperBaseInterface highScoresHelper, AbeClientInformationInterface abeClientInformation, GameInfo gameInfo, CommandListener cmdListener, string name, HighScore highScore, BasicColor backgrounBasicColor, BasicColor foregroundBasicColor)

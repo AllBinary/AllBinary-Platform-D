@@ -27,7 +27,7 @@ class SpecialFireGameInputInterfaceProcessor : org_allbinary_game_layer_special_
     alias AllBinaryLayerManager = org_allbinary_layer_AllBinaryLayerManager.AllBinaryLayerManager;
     alias SpecialGameInputInterfaceProcessor = org_allbinary_game_layer_special_SpecialGameInputInterfaceProcessor.SpecialGameInputInterfaceProcessor;
     alias SpecialGameInputInterface = org_allbinary_game_layer_special_SpecialGameInputInterface.SpecialGameInputInterface;
-    static if (__traits(hasMember, org_allbinary_game_layer_special_SpecialGameInputInterfaceProcessor.SpecialGameInputInterfaceProcessor, "processEvent")) alias processEvent = org_allbinary_game_layer_special_SpecialGameInputInterfaceProcessor.SpecialGameInputInterfaceProcessor.processEvent;
+    static if (__traits(hasMember, org_allbinary_game_layer_special_SpecialGameInputInterfaceProcessor.SpecialGameInputInterfaceProcessor, "processEvent") && __traits(getOverloads, org_allbinary_game_layer_special_SpecialGameInputInterfaceProcessor.SpecialGameInputInterfaceProcessor, "processEvent").length > 0) alias processEvent = org_allbinary_game_layer_special_SpecialGameInputInterfaceProcessor.SpecialGameInputInterfaceProcessor.processEvent;
     
 
     this(SpecialGameInputInterface collidableDestroyableDamageableLayer)

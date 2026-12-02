@@ -35,7 +35,7 @@ class HealLayer : org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, org_allbina
     alias AllBinaryLayer = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer;
     alias StringUtil = org_allbinary_logic_string_StringUtil.StringUtil;
     alias ViewPosition = org_allbinary_view_ViewPosition.ViewPosition;
-    static if (__traits(hasMember, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "paint")) alias paint = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer.paint;
+    static if (__traits(hasMember, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "paint") && __traits(getOverloads, org_allbinary_layer_AllBinaryLayer.AllBinaryLayer, "paint").length > 0) alias paint = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer.paint;
     
 
     this()

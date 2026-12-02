@@ -72,7 +72,7 @@ private void jfields_CommandForm()
     this.commonStrings = CommonStrings.getInstance();
     this.repaintProcessor = ScreenRepaintProcessorFactory.getInstance().create(this);
 }
-    static if (__traits(hasMember, javax_microedition_lcdui_Form.Form, "addCommand")) alias addCommand = javax_microedition_lcdui_Form.Form.addCommand;
+    static if (__traits(hasMember, javax_microedition_lcdui_Form.Form, "addCommand") && __traits(getOverloads, javax_microedition_lcdui_Form.Form, "addCommand").length > 0) alias addCommand = javax_microedition_lcdui_Form.Form.addCommand;
     
 
     static CommandForm getNullCommandForm()

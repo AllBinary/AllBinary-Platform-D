@@ -43,8 +43,8 @@ class DemoGameMidlet : org_allbinary_game_midlet_GameMidlet.GameMidlet
     alias GameMidlet = org_allbinary_game_midlet_GameMidlet.GameMidlet;
     alias DemoRunnable = org_allbinary_game_midlet_DemoRunnable.DemoRunnable;
     alias CreateGameRunnable = org_allbinary_game_midlet_CreateGameRunnable.CreateGameRunnable;
-    static if (__traits(hasMember, org_allbinary_game_midlet_GameMidlet.GameMidlet, "setDemo")) alias setDemo = org_allbinary_game_midlet_GameMidlet.GameMidlet.setDemo;
-    static if (__traits(hasMember, org_allbinary_game_midlet_GameMidlet.GameMidlet, "createGame")) alias createGame = org_allbinary_game_midlet_GameMidlet.GameMidlet.createGame;
+    static if (__traits(hasMember, org_allbinary_game_midlet_GameMidlet.GameMidlet, "setDemo") && __traits(getOverloads, org_allbinary_game_midlet_GameMidlet.GameMidlet, "setDemo").length > 0) alias setDemo = org_allbinary_game_midlet_GameMidlet.GameMidlet.setDemo;
+    static if (__traits(hasMember, org_allbinary_game_midlet_GameMidlet.GameMidlet, "createGame") && __traits(getOverloads, org_allbinary_game_midlet_GameMidlet.GameMidlet, "createGame").length > 0) alias createGame = org_allbinary_game_midlet_GameMidlet.GameMidlet.createGame;
     
 
     this(ClientInformationFactory clientInformationFactory)

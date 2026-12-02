@@ -34,9 +34,9 @@ static void jclinit()
     jclinitDone = true;
     jcell_THREAD_POOL = new ThreadPool("Primary", 1, ThreadPool.NORMAL_PRIORITY);
 }
-    static if (__traits(hasMember, org_allbinary_thread_ThreadPool.ThreadPool, "runTask")) alias runTask = org_allbinary_thread_ThreadPool.ThreadPool.runTask;
-    static if (__traits(hasMember, org_allbinary_thread_ThreadPool.ThreadPool, "startTask")) alias startTask = org_allbinary_thread_ThreadPool.ThreadPool.startTask;
-    static if (__traits(hasMember, org_allbinary_thread_ThreadPool.ThreadPool, "completedTask")) alias completedTask = org_allbinary_thread_ThreadPool.ThreadPool.completedTask;
+    static if (__traits(hasMember, org_allbinary_thread_ThreadPool.ThreadPool, "runTask") && __traits(getOverloads, org_allbinary_thread_ThreadPool.ThreadPool, "runTask").length > 0) alias runTask = org_allbinary_thread_ThreadPool.ThreadPool.runTask;
+    static if (__traits(hasMember, org_allbinary_thread_ThreadPool.ThreadPool, "startTask") && __traits(getOverloads, org_allbinary_thread_ThreadPool.ThreadPool, "startTask").length > 0) alias startTask = org_allbinary_thread_ThreadPool.ThreadPool.startTask;
+    static if (__traits(hasMember, org_allbinary_thread_ThreadPool.ThreadPool, "completedTask") && __traits(getOverloads, org_allbinary_thread_ThreadPool.ThreadPool, "completedTask").length > 0) alias completedTask = org_allbinary_thread_ThreadPool.ThreadPool.completedTask;
     
 
     static ThreadPool getInstance()

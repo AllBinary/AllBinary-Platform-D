@@ -44,9 +44,9 @@ private void jfields_ImageArraySpecialAnimation()
 {
     this.timeDelayHelper = new TimeDelayHelper(270);
 }
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "reset")) alias reset = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation.reset;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "nextFrame")) alias nextFrame = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation.nextFrame;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "paintXY")) alias paintXY = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "reset") && __traits(getOverloads, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "reset").length > 0) alias reset = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation.reset;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "nextFrame") && __traits(getOverloads, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "nextFrame").length > 0) alias nextFrame = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation.nextFrame;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_image_ImageArrayAnimation.ImageArrayAnimation.paintXY;
     
 
     this(Image[] imageArray, AnimationBehavior animationBehavior)

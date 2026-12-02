@@ -31,7 +31,7 @@ class ImageArrayRotationAnimationCacheable : org_allbinary_animation_image_Adjus
     alias CacheableInterface = org_allbinary_logic_util_cache_CacheableInterface.CacheableInterface;
     alias AdjustedImageArrayRotationAnimation = org_allbinary_animation_image_AdjustedImageArrayRotationAnimation.AdjustedImageArrayRotationAnimation;
     alias ImageArrayRotationAnimationInfo = org_allbinary_animation_image_ImageArrayRotationAnimationInfo.ImageArrayRotationAnimationInfo;
-    static if (__traits(hasMember, org_allbinary_animation_image_AdjustedImageArrayRotationAnimation.AdjustedImageArrayRotationAnimation, "toString")) alias toString = org_allbinary_animation_image_AdjustedImageArrayRotationAnimation.AdjustedImageArrayRotationAnimation.toString;
+    static if (__traits(hasMember, org_allbinary_animation_image_AdjustedImageArrayRotationAnimation.AdjustedImageArrayRotationAnimation, "toString") && __traits(getOverloads, org_allbinary_animation_image_AdjustedImageArrayRotationAnimation.AdjustedImageArrayRotationAnimation, "toString").length > 0) alias toString = org_allbinary_animation_image_AdjustedImageArrayRotationAnimation.AdjustedImageArrayRotationAnimation.toString;
     
 
     this(JObject anyType, AnimationBehavior animationBehavior)
@@ -42,7 +42,7 @@ class ImageArrayRotationAnimationCacheable : org_allbinary_animation_image_Adjus
 
     JObject getKey()
     {
-        return NullUtil.getInstance().NULL_OBJECT;
+        return jboxAny(NullUtil.getInstance().NULL_OBJECT);
     }
     
 

@@ -54,7 +54,7 @@ private void jfields_TerrainPatrolAI()
     this.DOWN = AngleFactory.getInstance().DOWN;
     this.CLIFF = new BasicTerrainInfo(this.DOWN);
 }
-    static if (__traits(hasMember, org_allbinary_game_ag_ai_scroller_PacePatrolAI.PacePatrolAI, "update")) alias update = org_allbinary_game_ag_ai_scroller_PacePatrolAI.PacePatrolAI.update;
+    static if (__traits(hasMember, org_allbinary_game_ag_ai_scroller_PacePatrolAI.PacePatrolAI, "update") && __traits(getOverloads, org_allbinary_game_ag_ai_scroller_PacePatrolAI.PacePatrolAI, "update").length > 0) alias update = org_allbinary_game_ag_ai_scroller_PacePatrolAI.PacePatrolAI.update;
     
 
     this(ABHashtable hashtable, AllBinaryLayer ownerLayerInterface, GameInput gameInput)

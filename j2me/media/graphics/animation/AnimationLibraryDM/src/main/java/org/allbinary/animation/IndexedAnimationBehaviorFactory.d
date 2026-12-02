@@ -27,7 +27,7 @@ class IndexedAnimationBehaviorFactory : org_allbinary_animation_AnimationBehavio
     alias AnimationBehavior = org_allbinary_animation_AnimationBehavior.AnimationBehavior;
     long frameDelayTime;
     int loopTotal;
-    static if (__traits(hasMember, org_allbinary_animation_AnimationBehaviorFactory.AnimationBehaviorFactory, "getOrCreateInstance")) alias getOrCreateInstance = org_allbinary_animation_AnimationBehaviorFactory.AnimationBehaviorFactory.getOrCreateInstance;
+    static if (__traits(hasMember, org_allbinary_animation_AnimationBehaviorFactory.AnimationBehaviorFactory, "getOrCreateInstance") && __traits(getOverloads, org_allbinary_animation_AnimationBehaviorFactory.AnimationBehaviorFactory, "getOrCreateInstance").length > 0) alias getOrCreateInstance = org_allbinary_animation_AnimationBehaviorFactory.AnimationBehaviorFactory.getOrCreateInstance;
     
 
     this(int loopTotal, long frameDelayTime)

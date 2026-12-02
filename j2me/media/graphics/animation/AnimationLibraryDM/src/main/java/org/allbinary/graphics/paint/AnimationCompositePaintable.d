@@ -26,8 +26,8 @@ class AnimationCompositePaintable : org_allbinary_graphics_paint_InitUpdatePaint
     alias Animation = org_allbinary_animation_Animation.Animation;
     alias InitUpdatePaintable = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable;
     private Animation animationInterface;
-    static if (__traits(hasMember, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "paint")) alias paint = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable.paint;
-    static if (__traits(hasMember, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "paintThreed")) alias paintThreed = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable.paintThreed;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "paint") && __traits(getOverloads, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "paint").length > 0) alias paint = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "paintThreed") && __traits(getOverloads, org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable, "paintThreed").length > 0) alias paintThreed = org_allbinary_graphics_paint_InitUpdatePaintable.InitUpdatePaintable.paintThreed;
     
 
     this(Animation animationInterface)

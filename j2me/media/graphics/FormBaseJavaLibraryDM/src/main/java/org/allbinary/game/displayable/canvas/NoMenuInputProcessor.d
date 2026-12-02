@@ -38,9 +38,9 @@ static void jclinit()
     jclinitDone = true;
     jcell_SINGLETON = new NoMenuInputProcessor();
 }
-    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor, "onDownGameKeyEvent")) alias onDownGameKeyEvent = org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor.onDownGameKeyEvent;
-    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor, "onUpGameKeyEvent")) alias onUpGameKeyEvent = org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor.onUpGameKeyEvent;
-    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor, "onMotionGestureEvent")) alias onMotionGestureEvent = org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor.onMotionGestureEvent;
+    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor, "onDownGameKeyEvent") && __traits(getOverloads, org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor, "onDownGameKeyEvent").length > 0) alias onDownGameKeyEvent = org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor.onDownGameKeyEvent;
+    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor, "onUpGameKeyEvent") && __traits(getOverloads, org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor, "onUpGameKeyEvent").length > 0) alias onUpGameKeyEvent = org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor.onUpGameKeyEvent;
+    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor, "onMotionGestureEvent") && __traits(getOverloads, org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor, "onMotionGestureEvent").length > 0) alias onMotionGestureEvent = org_allbinary_game_displayable_canvas_BasicMenuInputProcessor.BasicMenuInputProcessor.onMotionGestureEvent;
     
 
     static NoMenuInputProcessor getInstance()

@@ -31,7 +31,7 @@ class GameAdState : org_allbinary_business_advertisement_GameAdStateBase.GameAdS
     alias VirtualKeyboardEventHandler = org_allbinary_input_event_VirtualKeyboardEventHandler.VirtualKeyboardEventHandler;
     alias VirtualKeyboardEventListenerInterface = org_allbinary_input_event_VirtualKeyboardEventListenerInterface.VirtualKeyboardEventListenerInterface;
     alias AllBinaryEventObject = org_allbinary_logic_util_event_AllBinaryEventObject.AllBinaryEventObject;
-    static if (__traits(hasMember, org_allbinary_business_advertisement_GameAdStateBase.GameAdStateBase, "onEvent")) alias onEvent = org_allbinary_business_advertisement_GameAdStateBase.GameAdStateBase.onEvent;
+    static if (__traits(hasMember, org_allbinary_business_advertisement_GameAdStateBase.GameAdStateBase, "onEvent") && __traits(getOverloads, org_allbinary_business_advertisement_GameAdStateBase.GameAdStateBase, "onEvent").length > 0) alias onEvent = org_allbinary_business_advertisement_GameAdStateBase.GameAdStateBase.onEvent;
     
 
     this(AdConfiguration adConfiguration)

@@ -52,11 +52,11 @@ private void jfields_CustomTextBoxIndexedAnimation()
     this.lastText = StringUtil.getInstance().INIT_STRING;
     this.textChangeListener = TextChangeListener.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setBasicColorP")) alias setBasicColorP = org_allbinary_animation_IndexedAnimation.IndexedAnimation.setBasicColorP;
-    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setBackgroundBasicColorP")) alias setBackgroundBasicColorP = org_allbinary_animation_IndexedAnimation.IndexedAnimation.setBackgroundBasicColorP;
-    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "paintXY")) alias paintXY = org_allbinary_animation_IndexedAnimation.IndexedAnimation.paintXY;
-    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "paintThreedXYZ")) alias paintThreedXYZ = org_allbinary_animation_IndexedAnimation.IndexedAnimation.paintThreedXYZ;
-    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "getWidth")) alias getWidth = org_allbinary_animation_IndexedAnimation.IndexedAnimation.getWidth;
+    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setBasicColorP") && __traits(getOverloads, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setBasicColorP").length > 0) alias setBasicColorP = org_allbinary_animation_IndexedAnimation.IndexedAnimation.setBasicColorP;
+    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setBackgroundBasicColorP") && __traits(getOverloads, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setBackgroundBasicColorP").length > 0) alias setBackgroundBasicColorP = org_allbinary_animation_IndexedAnimation.IndexedAnimation.setBackgroundBasicColorP;
+    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_IndexedAnimation.IndexedAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "paintThreedXYZ") && __traits(getOverloads, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "paintThreedXYZ").length > 0) alias paintThreedXYZ = org_allbinary_animation_IndexedAnimation.IndexedAnimation.paintThreedXYZ;
+    static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "getWidth") && __traits(getOverloads, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "getWidth").length > 0) alias getWidth = org_allbinary_animation_IndexedAnimation.IndexedAnimation.getWidth;
     
 
     this(CustomTextBox customTextBox)

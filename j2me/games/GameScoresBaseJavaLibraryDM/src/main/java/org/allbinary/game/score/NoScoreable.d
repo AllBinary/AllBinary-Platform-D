@@ -30,8 +30,8 @@ static void jclinit()
     jclinitDone = true;
     jcell_SINGLETON = new NoScoreable();
 }
-    static if (__traits(hasMember, org_allbinary_game_score_Scoreable.Scoreable, "addPoints")) alias addPoints = org_allbinary_game_score_Scoreable.Scoreable.addPoints;
-    static if (__traits(hasMember, org_allbinary_game_score_Scoreable.Scoreable, "removePoints")) alias removePoints = org_allbinary_game_score_Scoreable.Scoreable.removePoints;
+    static if (__traits(hasMember, org_allbinary_game_score_Scoreable.Scoreable, "addPoints") && __traits(getOverloads, org_allbinary_game_score_Scoreable.Scoreable, "addPoints").length > 0) alias addPoints = org_allbinary_game_score_Scoreable.Scoreable.addPoints;
+    static if (__traits(hasMember, org_allbinary_game_score_Scoreable.Scoreable, "removePoints") && __traits(getOverloads, org_allbinary_game_score_Scoreable.Scoreable, "removePoints").length > 0) alias removePoints = org_allbinary_game_score_Scoreable.Scoreable.removePoints;
     
 
     static NoScoreable getInstance()

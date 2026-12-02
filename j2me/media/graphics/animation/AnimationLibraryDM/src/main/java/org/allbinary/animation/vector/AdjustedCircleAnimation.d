@@ -29,7 +29,7 @@ class AdjustedCircleAnimation : org_allbinary_animation_vector_CircleAnimation.C
     alias CircleAnimation = org_allbinary_animation_vector_CircleAnimation.CircleAnimation;
     private int xAdjustment;
     private int yAdjustment;
-    static if (__traits(hasMember, org_allbinary_animation_vector_CircleAnimation.CircleAnimation, "paintXY")) alias paintXY = org_allbinary_animation_vector_CircleAnimation.CircleAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_vector_CircleAnimation.CircleAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_vector_CircleAnimation.CircleAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_vector_CircleAnimation.CircleAnimation.paintXY;
     
 
     static AdjustedCircleAnimation createAnimation(int width, int height, int xAdjustment, int yAdjustment, BasicColor basicColor)

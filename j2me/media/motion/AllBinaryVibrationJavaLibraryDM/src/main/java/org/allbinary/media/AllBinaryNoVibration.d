@@ -30,7 +30,7 @@ static void jclinit()
     jclinitDone = true;
     jcell_NO_VIBRATION = new AllBinaryNoVibration();
 }
-    static if (__traits(hasMember, org_allbinary_media_AllBinaryVibrationME.AllBinaryVibrationME, "vibrate")) alias vibrate = org_allbinary_media_AllBinaryVibrationME.AllBinaryVibrationME.vibrate;
+    static if (__traits(hasMember, org_allbinary_media_AllBinaryVibrationME.AllBinaryVibrationME, "vibrate") && __traits(getOverloads, org_allbinary_media_AllBinaryVibrationME.AllBinaryVibrationME, "vibrate").length > 0) alias vibrate = org_allbinary_media_AllBinaryVibrationME.AllBinaryVibrationME.vibrate;
     
 
     override void vibrate(int duration, int type, int volume)

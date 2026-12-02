@@ -54,7 +54,7 @@ private void jfields_Log()
 
     JObject getObject()
     {
-        return this.anyType;
+        return jboxAny(this.anyType);
     }
     
 
@@ -66,7 +66,7 @@ private void jfields_Log()
 
     JObject getThrowable()
     {
-        return this.exception;
+        return jboxAny(this.exception);
     }
     
 

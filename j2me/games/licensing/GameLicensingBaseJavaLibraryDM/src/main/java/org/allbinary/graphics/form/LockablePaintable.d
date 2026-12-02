@@ -39,7 +39,7 @@ private void jfields_LockablePaintable()
 {
     this.animation = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance().get(LockedResources.getInstance().LOCKED_DEMO_GAME_FEATURE_RESOURCE).getInstance(0);
 }
-    static if (__traits(hasMember, org_allbinary_graphics_form_ItemPaintable.ItemPaintable, "paint")) alias paint = org_allbinary_graphics_form_ItemPaintable.ItemPaintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ItemPaintable.ItemPaintable, "paint") && __traits(getOverloads, org_allbinary_graphics_form_ItemPaintable.ItemPaintable, "paint").length > 0) alias paint = org_allbinary_graphics_form_ItemPaintable.ItemPaintable.paint;
     
 
     this(int lockedIndex)

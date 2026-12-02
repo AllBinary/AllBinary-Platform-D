@@ -23,7 +23,7 @@ class TextItemVisitor : org_allbinary_logic_util_visitor_Visitor.Visitor
 {
     alias BooleanFactory = org_allbinary_logic_java_bool_BooleanFactory.BooleanFactory;
     alias Visitor = org_allbinary_logic_util_visitor_Visitor.Visitor;
-    static if (__traits(hasMember, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit")) alias visit = org_allbinary_logic_util_visitor_Visitor.Visitor.visit;
+    static if (__traits(hasMember, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit") && __traits(getOverloads, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit").length > 0) alias visit = org_allbinary_logic_util_visitor_Visitor.Visitor.visit;
     
 
     this()
@@ -35,9 +35,9 @@ class TextItemVisitor : org_allbinary_logic_util_visitor_Visitor.Visitor
     {
         string value = jstringOf(anyType);
         if (jlength(value) < 2) {
-            return BooleanFactory.getInstance().TRUE;
+            return jboxAny(BooleanFactory.getInstance().TRUE);
         } else {
-            return BooleanFactory.getInstance().FALSE;
+            return jboxAny(BooleanFactory.getInstance().FALSE);
         }
         return null;
     }

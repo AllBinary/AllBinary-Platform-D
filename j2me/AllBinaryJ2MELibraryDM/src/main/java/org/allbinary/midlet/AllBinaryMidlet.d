@@ -82,9 +82,9 @@ private void jfields_AllBinaryMidlet()
     this.commonStrings = CommonStrings.getInstance();
     this.hashtable = StdUtil.getInstance().createHashtable();
 }
-    static if (__traits(hasMember, javax_microedition_midlet_MIDlet.MIDlet, "startApp")) alias startApp = javax_microedition_midlet_MIDlet.MIDlet.startApp;
-    static if (__traits(hasMember, javax_microedition_midlet_MIDlet.MIDlet, "pauseApp")) alias pauseApp = javax_microedition_midlet_MIDlet.MIDlet.pauseApp;
-    static if (__traits(hasMember, javax_microedition_midlet_MIDlet.MIDlet, "destroyApp")) alias destroyApp = javax_microedition_midlet_MIDlet.MIDlet.destroyApp;
+    static if (__traits(hasMember, javax_microedition_midlet_MIDlet.MIDlet, "startApp") && __traits(getOverloads, javax_microedition_midlet_MIDlet.MIDlet, "startApp").length > 0) alias startApp = javax_microedition_midlet_MIDlet.MIDlet.startApp;
+    static if (__traits(hasMember, javax_microedition_midlet_MIDlet.MIDlet, "pauseApp") && __traits(getOverloads, javax_microedition_midlet_MIDlet.MIDlet, "pauseApp").length > 0) alias pauseApp = javax_microedition_midlet_MIDlet.MIDlet.pauseApp;
+    static if (__traits(hasMember, javax_microedition_midlet_MIDlet.MIDlet, "destroyApp") && __traits(getOverloads, javax_microedition_midlet_MIDlet.MIDlet, "destroyApp").length > 0) alias destroyApp = javax_microedition_midlet_MIDlet.MIDlet.destroyApp;
     
 
     static AllBinaryMidlet getNullInstance()

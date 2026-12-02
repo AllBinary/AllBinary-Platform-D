@@ -24,7 +24,7 @@ class StringLocationPaintable : org_allbinary_graphics_paint_LocationPaintable.L
     alias Graphics = javax_microedition_lcdui_Graphics.Graphics;
     alias LocationPaintable = org_allbinary_graphics_paint_LocationPaintable.LocationPaintable;
     private string value;
-    static if (__traits(hasMember, org_allbinary_graphics_paint_LocationPaintable.LocationPaintable, "paintXY")) alias paintXY = org_allbinary_graphics_paint_LocationPaintable.LocationPaintable.paintXY;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_LocationPaintable.LocationPaintable, "paintXY") && __traits(getOverloads, org_allbinary_graphics_paint_LocationPaintable.LocationPaintable, "paintXY").length > 0) alias paintXY = org_allbinary_graphics_paint_LocationPaintable.LocationPaintable.paintXY;
     
 
     this(string value)

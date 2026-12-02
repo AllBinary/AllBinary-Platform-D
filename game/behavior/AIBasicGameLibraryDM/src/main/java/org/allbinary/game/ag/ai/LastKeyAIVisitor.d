@@ -38,7 +38,7 @@ private void jfields_LastKeyAIVisitor()
     this.logUtil = LogUtil.getInstance();
     this.TRUE = BooleanFactory.getInstance().TRUE;
 }
-    static if (__traits(hasMember, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit")) alias visit = org_allbinary_logic_util_visitor_Visitor.Visitor.visit;
+    static if (__traits(hasMember, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit") && __traits(getOverloads, org_allbinary_logic_util_visitor_Visitor.Visitor, "visit").length > 0) alias visit = org_allbinary_logic_util_visitor_Visitor.Visitor.visit;
     
 
     this()
@@ -59,7 +59,7 @@ private void jfields_LastKeyAIVisitor()
             CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.VISIT, e);
         }
-        return this.TRUE;
+        return jboxAny(this.TRUE);
     }
 }
 

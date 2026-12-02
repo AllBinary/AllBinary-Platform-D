@@ -39,11 +39,11 @@ static void jclinit()
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_PrimitiveLongSingleton()
 {
-    this.UNK = cast(wchar[])[cast(wchar) 'U', cast(wchar) 'n', cast(wchar) 'k'];
-    this.NUMBER_ARRAY = cast(byte[])[0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-    this.NUMBER_CHAR_ARRAY = cast(wchar[])[cast(wchar) '0', cast(wchar) '1', cast(wchar) '2', cast(wchar) '3', cast(wchar) '4', cast(wchar) '5', cast(wchar) '6', cast(wchar) '7', cast(wchar) '8', cast(wchar) '9'];
-    this.NUMBER_CHAR_ARRAYS = cast(wchar[][])[cast(wchar[])[cast(wchar) '0'], cast(wchar[])[cast(wchar) '1'], cast(wchar[])[cast(wchar) '2'], cast(wchar[])[cast(wchar) '3'], cast(wchar[])[cast(wchar) '4'], cast(wchar[])[cast(wchar) '5'], cast(wchar[])[cast(wchar) '6'], cast(wchar[])[cast(wchar) '7'], cast(wchar[])[cast(wchar) '8'], cast(wchar[])[cast(wchar) '9']];
-    this.ZERO = cast(wchar[])[this.NUMBER_CHAR_ARRAY[0]];
+    this.UNK = jtyped(cast(wchar[])[cast(wchar) 'U', cast(wchar) 'n', cast(wchar) 'k']);
+    this.NUMBER_ARRAY = jtyped(cast(byte[])[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    this.NUMBER_CHAR_ARRAY = jtyped(cast(wchar[])[cast(wchar) '0', cast(wchar) '1', cast(wchar) '2', cast(wchar) '3', cast(wchar) '4', cast(wchar) '5', cast(wchar) '6', cast(wchar) '7', cast(wchar) '8', cast(wchar) '9']);
+    this.NUMBER_CHAR_ARRAYS = jtyped(cast(wchar[][])[jtyped(cast(wchar[])[cast(wchar) '0']), jtyped(cast(wchar[])[cast(wchar) '1']), jtyped(cast(wchar[])[cast(wchar) '2']), jtyped(cast(wchar[])[cast(wchar) '3']), jtyped(cast(wchar[])[cast(wchar) '4']), jtyped(cast(wchar[])[cast(wchar) '5']), jtyped(cast(wchar[])[cast(wchar) '6']), jtyped(cast(wchar[])[cast(wchar) '7']), jtyped(cast(wchar[])[cast(wchar) '8']), jtyped(cast(wchar[])[cast(wchar) '9'])]);
+    this.ZERO = jtyped(cast(wchar[])[this.NUMBER_CHAR_ARRAY[0]]);
 }
 
 this()

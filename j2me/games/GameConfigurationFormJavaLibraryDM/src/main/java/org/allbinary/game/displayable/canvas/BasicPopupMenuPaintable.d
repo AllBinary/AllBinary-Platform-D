@@ -82,7 +82,7 @@ private void jfields_BasicPopupMenuPaintable()
     this.drawStringUtil = DrawVerticalStringUtil.getInstance();
     this.myFontProcessor = new UpdateMyFontProcessor(this);
 }
-    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint")) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint") && __traits(getOverloads, org_allbinary_graphics_paint_Paintable.Paintable, "paint").length > 0) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
     
 
     this(Rectangle rectangle, BasicColor backgroundBasicColor, BasicColor foregroundBasicColor)

@@ -38,9 +38,9 @@ this()
 {
     this.jfields_HighScoresHelper();
 }
-    static if (__traits(hasMember, org_allbinary_game_score_HighScoresHelperBase.HighScoresHelperBase, "setHighScoresArray")) alias setHighScoresArray = org_allbinary_game_score_HighScoresHelperBase.HighScoresHelperBase.setHighScoresArray;
-    static if (__traits(hasMember, org_allbinary_game_score_HighScoresHelperBase.HighScoresHelperBase, "getNextHighScores")) alias getNextHighScores = org_allbinary_game_score_HighScoresHelperBase.HighScoresHelperBase.getNextHighScores;
-    static if (__traits(hasMember, org_allbinary_game_score_HighScoresHelperBase.HighScoresHelperBase, "isAnyHighScores")) alias isAnyHighScores = org_allbinary_game_score_HighScoresHelperBase.HighScoresHelperBase.isAnyHighScores;
+    static if (__traits(hasMember, org_allbinary_game_score_HighScoresHelperBase.HighScoresHelperBase, "setHighScoresArray") && __traits(getOverloads, org_allbinary_game_score_HighScoresHelperBase.HighScoresHelperBase, "setHighScoresArray").length > 0) alias setHighScoresArray = org_allbinary_game_score_HighScoresHelperBase.HighScoresHelperBase.setHighScoresArray;
+    static if (__traits(hasMember, org_allbinary_game_score_HighScoresHelperBase.HighScoresHelperBase, "getNextHighScores") && __traits(getOverloads, org_allbinary_game_score_HighScoresHelperBase.HighScoresHelperBase, "getNextHighScores").length > 0) alias getNextHighScores = org_allbinary_game_score_HighScoresHelperBase.HighScoresHelperBase.getNextHighScores;
+    static if (__traits(hasMember, org_allbinary_game_score_HighScoresHelperBase.HighScoresHelperBase, "isAnyHighScores") && __traits(getOverloads, org_allbinary_game_score_HighScoresHelperBase.HighScoresHelperBase, "isAnyHighScores").length > 0) alias isAnyHighScores = org_allbinary_game_score_HighScoresHelperBase.HighScoresHelperBase.isAnyHighScores;
     
 
     override void setHighScoresArray(HighScores[] highScoresArrayP)

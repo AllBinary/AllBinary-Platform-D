@@ -34,7 +34,7 @@ class LurchRotationAI : org_allbinary_game_ag_ai_tactical_LurchAI.LurchAI
     alias AllBinaryLayer = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer;
     alias AngleIncrementInfo = org_allbinary_math_AngleIncrementInfo.AngleIncrementInfo;
     private IndexedAnimation rotationAnimationInterface;
-    static if (__traits(hasMember, org_allbinary_game_ag_ai_tactical_LurchAI.LurchAI, "reverse")) alias reverse = org_allbinary_game_ag_ai_tactical_LurchAI.LurchAI.reverse;
+    static if (__traits(hasMember, org_allbinary_game_ag_ai_tactical_LurchAI.LurchAI, "reverse") && __traits(getOverloads, org_allbinary_game_ag_ai_tactical_LurchAI.LurchAI, "reverse").length > 0) alias reverse = org_allbinary_game_ag_ai_tactical_LurchAI.LurchAI.reverse;
     
 
     this(AllBinaryLayer ownerLayerInterface, GameInput gameInput)

@@ -45,7 +45,7 @@ private void jfields_GameFrameRunnable()
     this.gameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton.getInstance();
     this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_GameRunnable.GameRunnable, "run")) alias run = org_allbinary_game_displayable_canvas_GameRunnable.GameRunnable.run;
+    static if (__traits(hasMember, org_allbinary_game_displayable_canvas_GameRunnable.GameRunnable, "run") && __traits(getOverloads, org_allbinary_game_displayable_canvas_GameRunnable.GameRunnable, "run").length > 0) alias run = org_allbinary_game_displayable_canvas_GameRunnable.GameRunnable.run;
     
 
     this(AllBinaryGameCanvas allBinaryGameCanvas)

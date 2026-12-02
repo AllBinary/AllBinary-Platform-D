@@ -27,7 +27,7 @@ class CollidableAlwaysPickupNeverCollideBehavior : org_allbinary_game_collision_
     alias CollidableNeverCollideBehavior = org_allbinary_game_collision_CollidableNeverCollideBehavior.CollidableNeverCollideBehavior;
     alias CollisionTypeFactory = org_allbinary_game_collision_CollisionTypeFactory.CollisionTypeFactory;
     alias CollisionType = org_allbinary_game_collision_CollisionType.CollisionType;
-    static if (__traits(hasMember, org_allbinary_game_collision_CollidableNeverCollideBehavior.CollidableNeverCollideBehavior, "getCollisionTypeWith")) alias getCollisionTypeWith = org_allbinary_game_collision_CollidableNeverCollideBehavior.CollidableNeverCollideBehavior.getCollisionTypeWith;
+    static if (__traits(hasMember, org_allbinary_game_collision_CollidableNeverCollideBehavior.CollidableNeverCollideBehavior, "getCollisionTypeWith") && __traits(getOverloads, org_allbinary_game_collision_CollidableNeverCollideBehavior.CollidableNeverCollideBehavior, "getCollisionTypeWith").length > 0) alias getCollisionTypeWith = org_allbinary_game_collision_CollidableNeverCollideBehavior.CollidableNeverCollideBehavior.getCollisionTypeWith;
     
 
     this()

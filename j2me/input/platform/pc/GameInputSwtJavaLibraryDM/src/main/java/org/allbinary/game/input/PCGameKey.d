@@ -25,7 +25,7 @@ class PCGameKey : org_allbinary_game_input_Input.Input
     alias StringUtil = org_allbinary_logic_string_StringUtil.StringUtil;
     alias Input = org_allbinary_game_input_Input.Input;
     alias InputFactory = org_allbinary_game_input_InputFactory.InputFactory;
-    static if (__traits(hasMember, org_allbinary_game_input_Input.Input, "toString")) alias toString = org_allbinary_game_input_Input.Input.toString;
+    static if (__traits(hasMember, org_allbinary_game_input_Input.Input, "toString") && __traits(getOverloads, org_allbinary_game_input_Input.Input, "toString").length > 0) alias toString = org_allbinary_game_input_Input.Input.toString;
     
 
     this(int keyCode, string name)

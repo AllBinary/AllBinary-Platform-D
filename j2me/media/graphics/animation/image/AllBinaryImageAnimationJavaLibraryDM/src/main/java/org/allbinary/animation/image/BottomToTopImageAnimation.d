@@ -42,10 +42,10 @@ private void jfields_BottomToTopImageAnimation()
 {
     this.anchor = Anchor.TOP_LEFT;
 }
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation, "nextFrame")) alias nextFrame = org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation.nextFrame;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation, "previousFrame")) alias previousFrame = org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation.previousFrame;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation, "setFrame")) alias setFrame = org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation.setFrame;
-    static if (__traits(hasMember, org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation, "paintXY")) alias paintXY = org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation, "nextFrame") && __traits(getOverloads, org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation, "nextFrame").length > 0) alias nextFrame = org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation.nextFrame;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation, "previousFrame") && __traits(getOverloads, org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation, "previousFrame").length > 0) alias previousFrame = org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation.previousFrame;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation, "setFrame") && __traits(getOverloads, org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation, "setFrame").length > 0) alias setFrame = org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation.setFrame;
+    static if (__traits(hasMember, org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_image_ImageSegmentAnimation.ImageSegmentAnimation.paintXY;
     
 
     this(Image image, AnimationBehavior animationBehavior)

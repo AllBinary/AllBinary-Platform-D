@@ -65,8 +65,8 @@ private void jfields_MineCountedPickedUpLayerInterfaceFactory()
     this.weaponProperties = new WeaponProperties(-1L, -1L, 0, 8000, cast(short) (10));
     this.smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_game_layer_pickup_CountedPickedUpLayerInterfaceFactory.CountedPickedUpLayerInterfaceFactory, "getTotal")) alias getTotal = org_allbinary_game_layer_pickup_CountedPickedUpLayerInterfaceFactory.CountedPickedUpLayerInterfaceFactory.getTotal;
-    static if (__traits(hasMember, org_allbinary_game_layer_pickup_CountedPickedUpLayerInterfaceFactory.CountedPickedUpLayerInterfaceFactory, "getNextInstance")) alias getNextInstance = org_allbinary_game_layer_pickup_CountedPickedUpLayerInterfaceFactory.CountedPickedUpLayerInterfaceFactory.getNextInstance;
+    static if (__traits(hasMember, org_allbinary_game_layer_pickup_CountedPickedUpLayerInterfaceFactory.CountedPickedUpLayerInterfaceFactory, "getTotal") && __traits(getOverloads, org_allbinary_game_layer_pickup_CountedPickedUpLayerInterfaceFactory.CountedPickedUpLayerInterfaceFactory, "getTotal").length > 0) alias getTotal = org_allbinary_game_layer_pickup_CountedPickedUpLayerInterfaceFactory.CountedPickedUpLayerInterfaceFactory.getTotal;
+    static if (__traits(hasMember, org_allbinary_game_layer_pickup_CountedPickedUpLayerInterfaceFactory.CountedPickedUpLayerInterfaceFactory, "getNextInstance") && __traits(getOverloads, org_allbinary_game_layer_pickup_CountedPickedUpLayerInterfaceFactory.CountedPickedUpLayerInterfaceFactory, "getNextInstance").length > 0) alias getNextInstance = org_allbinary_game_layer_pickup_CountedPickedUpLayerInterfaceFactory.CountedPickedUpLayerInterfaceFactory.getNextInstance;
     
 
     static void init_()

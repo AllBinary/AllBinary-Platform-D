@@ -31,7 +31,7 @@ class AllBinaryAdjustedSpriteRotationAnimation : org_allbinary_animation_image_s
     alias AllBinarySpriteRotationAnimation = org_allbinary_animation_image_sprite_AllBinarySpriteRotationAnimation.AllBinarySpriteRotationAnimation;
     private int dx;
     private int dy;
-    static if (__traits(hasMember, org_allbinary_animation_image_sprite_AllBinarySpriteRotationAnimation.AllBinarySpriteRotationAnimation, "paintXY")) alias paintXY = org_allbinary_animation_image_sprite_AllBinarySpriteRotationAnimation.AllBinarySpriteRotationAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_image_sprite_AllBinarySpriteRotationAnimation.AllBinarySpriteRotationAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_image_sprite_AllBinarySpriteRotationAnimation.AllBinarySpriteRotationAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_image_sprite_AllBinarySpriteRotationAnimation.AllBinarySpriteRotationAnimation.paintXY;
     
 
     this(Sprite sprite, Image image, int dx, int dy, AnimationBehavior animationBehavior)

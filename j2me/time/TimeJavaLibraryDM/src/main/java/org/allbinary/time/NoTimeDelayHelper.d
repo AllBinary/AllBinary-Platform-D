@@ -30,10 +30,10 @@ static void jclinit()
     jclinitDone = true;
     jcell_SINGLETON = new NoTimeDelayHelper();
 }
-    static if (__traits(hasMember, org_allbinary_time_TimeDelayHelper.TimeDelayHelper, "isTimeTNT")) alias isTimeTNT = org_allbinary_time_TimeDelayHelper.TimeDelayHelper.isTimeTNT;
-    static if (__traits(hasMember, org_allbinary_time_TimeDelayHelper.TimeDelayHelper, "isTimeSinceTNT")) alias isTimeSinceTNT = org_allbinary_time_TimeDelayHelper.TimeDelayHelper.isTimeSinceTNT;
-    static if (__traits(hasMember, org_allbinary_time_TimeDelayHelper.TimeDelayHelper, "isTime")) alias isTime = org_allbinary_time_TimeDelayHelper.TimeDelayHelper.isTime;
-    static if (__traits(hasMember, org_allbinary_time_TimeDelayHelper.TimeDelayHelper, "isTimeSince")) alias isTimeSince = org_allbinary_time_TimeDelayHelper.TimeDelayHelper.isTimeSince;
+    static if (__traits(hasMember, org_allbinary_time_TimeDelayHelper.TimeDelayHelper, "isTimeTNT") && __traits(getOverloads, org_allbinary_time_TimeDelayHelper.TimeDelayHelper, "isTimeTNT").length > 0) alias isTimeTNT = org_allbinary_time_TimeDelayHelper.TimeDelayHelper.isTimeTNT;
+    static if (__traits(hasMember, org_allbinary_time_TimeDelayHelper.TimeDelayHelper, "isTimeSinceTNT") && __traits(getOverloads, org_allbinary_time_TimeDelayHelper.TimeDelayHelper, "isTimeSinceTNT").length > 0) alias isTimeSinceTNT = org_allbinary_time_TimeDelayHelper.TimeDelayHelper.isTimeSinceTNT;
+    static if (__traits(hasMember, org_allbinary_time_TimeDelayHelper.TimeDelayHelper, "isTime") && __traits(getOverloads, org_allbinary_time_TimeDelayHelper.TimeDelayHelper, "isTime").length > 0) alias isTime = org_allbinary_time_TimeDelayHelper.TimeDelayHelper.isTime;
+    static if (__traits(hasMember, org_allbinary_time_TimeDelayHelper.TimeDelayHelper, "isTimeSince") && __traits(getOverloads, org_allbinary_time_TimeDelayHelper.TimeDelayHelper, "isTimeSince").length > 0) alias isTimeSince = org_allbinary_time_TimeDelayHelper.TimeDelayHelper.isTimeSince;
     
 
     this()

@@ -33,7 +33,7 @@ class RightToLeftImageAnimationFactory : org_allbinary_animation_image_BaseImage
     alias BaseImageAnimationFactory = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory;
     alias RightToLeftImageAnimation = org_allbinary_animation_image_RightToLeftImageAnimation.RightToLeftImageAnimation;
     alias AdjustedRightToLeftImageAnimation = org_allbinary_animation_image_AdjustedRightToLeftImageAnimation.AdjustedRightToLeftImageAnimation;
-    static if (__traits(hasMember, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance")) alias getInstance = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory.getInstance;
+    static if (__traits(hasMember, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance") && __traits(getOverloads, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance").length > 0) alias getInstance = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory.getInstance;
     
 
     this(Image image, int dx, int dy, AnimationBehaviorFactory animationBehaviorFactory)

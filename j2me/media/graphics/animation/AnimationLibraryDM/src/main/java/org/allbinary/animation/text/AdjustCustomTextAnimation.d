@@ -27,11 +27,11 @@ class AdjustCustomTextAnimation : org_allbinary_animation_text_CustomTextAnimati
     alias CustomTextAnimation = org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation;
     private int dx;
     private int dy;
-    static if (__traits(hasMember, org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation, "getDx")) alias getDx = org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation.getDx;
-    static if (__traits(hasMember, org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation, "setDx")) alias setDx = org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation.setDx;
-    static if (__traits(hasMember, org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation, "getDy")) alias getDy = org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation.getDy;
-    static if (__traits(hasMember, org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation, "setDy")) alias setDy = org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation.setDy;
-    static if (__traits(hasMember, org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation, "paintXY")) alias paintXY = org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation, "getDx") && __traits(getOverloads, org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation, "getDx").length > 0) alias getDx = org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation.getDx;
+    static if (__traits(hasMember, org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation, "setDx") && __traits(getOverloads, org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation, "setDx").length > 0) alias setDx = org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation.setDx;
+    static if (__traits(hasMember, org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation, "getDy") && __traits(getOverloads, org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation, "getDy").length > 0) alias getDy = org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation.getDy;
+    static if (__traits(hasMember, org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation, "setDy") && __traits(getOverloads, org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation, "setDy").length > 0) alias setDy = org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation.setDy;
+    static if (__traits(hasMember, org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation, "paintXY") && __traits(getOverloads, org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation.paintXY;
     
 
     this(string text, int fontSize, int dx, int dy, AnimationBehavior animationBehavior)

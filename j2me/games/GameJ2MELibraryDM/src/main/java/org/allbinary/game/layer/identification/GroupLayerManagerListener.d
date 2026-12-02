@@ -67,9 +67,9 @@ private void jfields_GroupLayerManagerListener()
     this.logUtil = LogUtil.getInstance();
     this.list = new BasicArrayListD();
 }
-    static if (__traits(hasMember, org_allbinary_layer_event_LayerManagerEventListener.LayerManagerEventListener, "onEvent")) alias onEvent = org_allbinary_layer_event_LayerManagerEventListener.LayerManagerEventListener.onEvent;
-    static if (__traits(hasMember, org_allbinary_layer_event_LayerManagerEventListener.LayerManagerEventListener, "onCreateLayerManagerEvent")) alias onCreateLayerManagerEvent = org_allbinary_layer_event_LayerManagerEventListener.LayerManagerEventListener.onCreateLayerManagerEvent;
-    static if (__traits(hasMember, org_allbinary_layer_event_LayerManagerEventListener.LayerManagerEventListener, "onDeleteLayerManagerEvent")) alias onDeleteLayerManagerEvent = org_allbinary_layer_event_LayerManagerEventListener.LayerManagerEventListener.onDeleteLayerManagerEvent;
+    static if (__traits(hasMember, org_allbinary_layer_event_LayerManagerEventListener.LayerManagerEventListener, "onEvent") && __traits(getOverloads, org_allbinary_layer_event_LayerManagerEventListener.LayerManagerEventListener, "onEvent").length > 0) alias onEvent = org_allbinary_layer_event_LayerManagerEventListener.LayerManagerEventListener.onEvent;
+    static if (__traits(hasMember, org_allbinary_layer_event_LayerManagerEventListener.LayerManagerEventListener, "onCreateLayerManagerEvent") && __traits(getOverloads, org_allbinary_layer_event_LayerManagerEventListener.LayerManagerEventListener, "onCreateLayerManagerEvent").length > 0) alias onCreateLayerManagerEvent = org_allbinary_layer_event_LayerManagerEventListener.LayerManagerEventListener.onCreateLayerManagerEvent;
+    static if (__traits(hasMember, org_allbinary_layer_event_LayerManagerEventListener.LayerManagerEventListener, "onDeleteLayerManagerEvent") && __traits(getOverloads, org_allbinary_layer_event_LayerManagerEventListener.LayerManagerEventListener, "onDeleteLayerManagerEvent").length > 0) alias onDeleteLayerManagerEvent = org_allbinary_layer_event_LayerManagerEventListener.LayerManagerEventListener.onDeleteLayerManagerEvent;
     
 
     static GroupLayerManagerListener getInstance()

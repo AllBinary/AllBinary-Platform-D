@@ -118,7 +118,7 @@ private void jfields_GameConfigurationCentral()
             keyValuePersistance.loadAll(abeClientInformation);
             BasicArrayList list = keyValuePersistance.getIds();
             if (list.size() > 0) {
-                ABHashtable hashtable = keyValuePersistance.get(0);
+                ABHashtable hashtable = jcast!(ABHashtable)(keyValuePersistance.get(0));
                 JObject anyType = this.SCALE.getName();
                 string value = jstringOf(hashtable.get(anyType));
                 this.SCALE.setValue(smallIntegerSingletonFactory.getAt(Integer.valueOf(value).intValue()));

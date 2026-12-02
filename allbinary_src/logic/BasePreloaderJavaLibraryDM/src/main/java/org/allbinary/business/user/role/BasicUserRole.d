@@ -28,7 +28,7 @@ class BasicUserRole : JObjectBase, java_io_Serializable.Serializable
     private string displayValue;
     private long sessionTimeout;
     private long sessionInactivityTimeout;
-    static if (__traits(hasMember, JObjectBase, "equals")) alias equals = JObjectBase.equals;
+    static if (__traits(hasMember, JObjectBase, "equals") && __traits(getOverloads, JObjectBase, "equals").length > 0) alias equals = JObjectBase.equals;
     
 
     this(string aRole, int a_int_RoleId, long aSessionTimeout, long aSessionInactivityTimeout)

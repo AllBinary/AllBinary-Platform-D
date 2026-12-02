@@ -21,9 +21,9 @@ static import org_allbinary_view_ViewPosition;
 class StaticViewPosition : org_allbinary_view_ViewPosition.ViewPosition
 {
     alias ViewPosition = org_allbinary_view_ViewPosition.ViewPosition;
-    static if (__traits(hasMember, org_allbinary_view_ViewPosition.ViewPosition, "getX")) alias getX = org_allbinary_view_ViewPosition.ViewPosition.getX;
-    static if (__traits(hasMember, org_allbinary_view_ViewPosition.ViewPosition, "getY")) alias getY = org_allbinary_view_ViewPosition.ViewPosition.getY;
-    static if (__traits(hasMember, org_allbinary_view_ViewPosition.ViewPosition, "getZ")) alias getZ = org_allbinary_view_ViewPosition.ViewPosition.getZ;
+    static if (__traits(hasMember, org_allbinary_view_ViewPosition.ViewPosition, "getX") && __traits(getOverloads, org_allbinary_view_ViewPosition.ViewPosition, "getX").length > 0) alias getX = org_allbinary_view_ViewPosition.ViewPosition.getX;
+    static if (__traits(hasMember, org_allbinary_view_ViewPosition.ViewPosition, "getY") && __traits(getOverloads, org_allbinary_view_ViewPosition.ViewPosition, "getY").length > 0) alias getY = org_allbinary_view_ViewPosition.ViewPosition.getY;
+    static if (__traits(hasMember, org_allbinary_view_ViewPosition.ViewPosition, "getZ") && __traits(getOverloads, org_allbinary_view_ViewPosition.ViewPosition, "getZ").length > 0) alias getZ = org_allbinary_view_ViewPosition.ViewPosition.getZ;
     
 
     this(int x, int y, int z)

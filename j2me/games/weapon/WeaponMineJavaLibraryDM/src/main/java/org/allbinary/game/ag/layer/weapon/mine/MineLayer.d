@@ -51,10 +51,10 @@ private void jfields_MineLayer()
 {
     this.viewPositionEventHandler = ViewPositionEventHandler.getInstance();
 }
-    static if (__traits(hasMember, org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer, "initXYZ")) alias initXYZ = org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer.initXYZ;
-    static if (__traits(hasMember, org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer, "damage")) alias damage = org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer.damage;
-    static if (__traits(hasMember, org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer, "getDamage")) alias getDamage = org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer.getDamage;
-    static if (__traits(hasMember, org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer, "setDestroyed")) alias setDestroyed = org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer.setDestroyed;
+    static if (__traits(hasMember, org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer, "initXYZ") && __traits(getOverloads, org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer, "initXYZ").length > 0) alias initXYZ = org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer.initXYZ;
+    static if (__traits(hasMember, org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer, "damage") && __traits(getOverloads, org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer, "damage").length > 0) alias damage = org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer.damage;
+    static if (__traits(hasMember, org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer, "getDamage") && __traits(getOverloads, org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer, "getDamage").length > 0) alias getDamage = org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer.getDamage;
+    static if (__traits(hasMember, org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer, "setDestroyed") && __traits(getOverloads, org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer, "setDestroyed").length > 0) alias setDestroyed = org_allbinary_game_layer_weapon_SimpleWeaponLayer.SimpleWeaponLayer.setDestroyed;
     
 
     this(ViewPositionBase viewPosition)

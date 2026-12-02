@@ -39,7 +39,7 @@ class GameFeatureEvent : org_allbinary_logic_util_event_AllBinaryEventObject.All
 
     JObject getGameOption()
     {
-        return this.getSource();
+        return jbox(this.getSource());
     }
 }
 

@@ -41,8 +41,8 @@ class HealthIncludingLifeBar : org_allbinary_graphics_paint_Paintable.Paintable,
     private Life life;
     private HealthInterface healthInterface;
     AllBinaryLayer allbinaryLayer;
-    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint")) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
-    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paintThreed")) alias paintThreed = org_allbinary_graphics_paint_Paintable.Paintable.paintThreed;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paint") && __traits(getOverloads, org_allbinary_graphics_paint_Paintable.Paintable, "paint").length > 0) alias paint = org_allbinary_graphics_paint_Paintable.Paintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_paint_Paintable.Paintable, "paintThreed") && __traits(getOverloads, org_allbinary_graphics_paint_Paintable.Paintable, "paintThreed").length > 0) alias paintThreed = org_allbinary_graphics_paint_Paintable.Paintable.paintThreed;
     
 
     static HealthIncludingLifeBar createHealthIncludingLifeBar(AllBinaryLayer layerInterface, Life life, Health healthInterface, int location, int direction)

@@ -36,7 +36,7 @@ private void jfields_TimedVectorAnimation()
 {
     this.timeElapsedHelper = new TimeDelayHelper(200);
 }
-    static if (__traits(hasMember, org_allbinary_animation_VectorAnimation.VectorAnimation, "nextFrame")) alias nextFrame = org_allbinary_animation_VectorAnimation.VectorAnimation.nextFrame;
+    static if (__traits(hasMember, org_allbinary_animation_VectorAnimation.VectorAnimation, "nextFrame") && __traits(getOverloads, org_allbinary_animation_VectorAnimation.VectorAnimation, "nextFrame").length > 0) alias nextFrame = org_allbinary_animation_VectorAnimation.VectorAnimation.nextFrame;
     
 
     this(int[][][] currentPoints, BasicColor basicColor, AnimationBehavior animationBehavior)

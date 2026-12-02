@@ -28,7 +28,7 @@ class ScrollSelectionFormTempHorizontalPaintable : org_allbinary_graphics_form_I
     alias ItemIndexPaintable = org_allbinary_graphics_form_ItemIndexPaintable.ItemIndexPaintable;
     alias ScrollSelectionForm = org_allbinary_graphics_form_ScrollSelectionForm.ScrollSelectionForm;
     private ScrollSelectionForm scrollSelectionForm;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ItemIndexPaintable.ItemIndexPaintable, "paint")) alias paint = org_allbinary_graphics_form_ItemIndexPaintable.ItemIndexPaintable.paint;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ItemIndexPaintable.ItemIndexPaintable, "paint") && __traits(getOverloads, org_allbinary_graphics_form_ItemIndexPaintable.ItemIndexPaintable, "paint").length > 0) alias paint = org_allbinary_graphics_form_ItemIndexPaintable.ItemIndexPaintable.paint;
     
 
     this(ScrollSelectionForm scrollSelectionForm)

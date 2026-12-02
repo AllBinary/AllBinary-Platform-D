@@ -106,14 +106,14 @@ private void jfields_DiveAndDirectionalTrackingAI()
     this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
     this.timeDelayHelper = new TimeDelayHelper(500);
     this.list = new BasicArrayListD();
-    this.directionToKeyMap = cast(int[])[Canvas.LEFT, Canvas.DOWN, Canvas.UP, Canvas.RIGHT];
+    this.directionToKeyMap = jtyped(cast(int[])[Canvas.LEFT, Canvas.DOWN, Canvas.UP, Canvas.RIGHT]);
     this.directionOfTarget = Direction.getInstance(0);
     this.lastTrackingLayerInterface = AllBinaryLayer.NULL_ALLBINARY_LAYER;
     this.lastDirection = DirectionFactory.getInstance().NO_DIRECTION;
 }
-    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "processAI")) alias processAI = org_allbinary_game_ai_BasicAI.BasicAI.processAI;
-    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "setLastKey")) alias setLastKey = org_allbinary_game_ai_BasicAI.BasicAI.setLastKey;
-    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "toString")) alias toString = org_allbinary_game_ai_BasicAI.BasicAI.toString;
+    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "processAI") && __traits(getOverloads, org_allbinary_game_ai_BasicAI.BasicAI, "processAI").length > 0) alias processAI = org_allbinary_game_ai_BasicAI.BasicAI.processAI;
+    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "setLastKey") && __traits(getOverloads, org_allbinary_game_ai_BasicAI.BasicAI, "setLastKey").length > 0) alias setLastKey = org_allbinary_game_ai_BasicAI.BasicAI.setLastKey;
+    static if (__traits(hasMember, org_allbinary_game_ai_BasicAI.BasicAI, "toString") && __traits(getOverloads, org_allbinary_game_ai_BasicAI.BasicAI, "toString").length > 0) alias toString = org_allbinary_game_ai_BasicAI.BasicAI.toString;
     
 
     this(AllBinaryLayer ownerLayerInterface, ArtificialIntelligenceInterface artificialIntelligenceInterface, GameInput gameInput, Visitor visitor)

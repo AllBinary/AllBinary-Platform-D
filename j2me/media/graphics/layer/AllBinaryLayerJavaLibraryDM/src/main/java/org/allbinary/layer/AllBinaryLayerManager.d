@@ -44,10 +44,10 @@ private void jfields_AllBinaryLayerManager()
     this.deleteLayerManagerEvent = new LayerManagerEvent(this, this.layerManagerEventHandler.DELETE);
     this.basicLayerProcessorArray = new LayerProcessor[](0);
 }
-    static if (__traits(hasMember, org_allbinary_layer_LayerManager.LayerManager, "append")) alias append = org_allbinary_layer_LayerManager.LayerManager.append;
-    static if (__traits(hasMember, org_allbinary_layer_LayerManager.LayerManager, "appendAt")) alias appendAt = org_allbinary_layer_LayerManager.LayerManager.appendAt;
-    static if (__traits(hasMember, org_allbinary_layer_LayerManager.LayerManager, "remove")) alias remove = org_allbinary_layer_LayerManager.LayerManager.remove;
-    static if (__traits(hasMember, org_allbinary_layer_LayerManager.LayerManager, "cleanup")) alias cleanup = org_allbinary_layer_LayerManager.LayerManager.cleanup;
+    static if (__traits(hasMember, org_allbinary_layer_LayerManager.LayerManager, "append") && __traits(getOverloads, org_allbinary_layer_LayerManager.LayerManager, "append").length > 0) alias append = org_allbinary_layer_LayerManager.LayerManager.append;
+    static if (__traits(hasMember, org_allbinary_layer_LayerManager.LayerManager, "appendAt") && __traits(getOverloads, org_allbinary_layer_LayerManager.LayerManager, "appendAt").length > 0) alias appendAt = org_allbinary_layer_LayerManager.LayerManager.appendAt;
+    static if (__traits(hasMember, org_allbinary_layer_LayerManager.LayerManager, "remove") && __traits(getOverloads, org_allbinary_layer_LayerManager.LayerManager, "remove").length > 0) alias remove = org_allbinary_layer_LayerManager.LayerManager.remove;
+    static if (__traits(hasMember, org_allbinary_layer_LayerManager.LayerManager, "cleanup") && __traits(getOverloads, org_allbinary_layer_LayerManager.LayerManager, "cleanup").length > 0) alias cleanup = org_allbinary_layer_LayerManager.LayerManager.cleanup;
     
 
     this()

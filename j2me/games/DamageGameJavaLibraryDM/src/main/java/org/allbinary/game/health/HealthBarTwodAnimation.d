@@ -25,7 +25,7 @@ class HealthBarTwodAnimation : org_allbinary_game_health_HealthBarAnimation.Heal
     alias Graphics = javax_microedition_lcdui_Graphics.Graphics;
     alias AllBinaryLayer = org_allbinary_layer_AllBinaryLayer.AllBinaryLayer;
     alias HealthBarAnimation = org_allbinary_game_health_HealthBarAnimation.HealthBarAnimation;
-    static if (__traits(hasMember, org_allbinary_game_health_HealthBarAnimation.HealthBarAnimation, "paintXY")) alias paintXY = org_allbinary_game_health_HealthBarAnimation.HealthBarAnimation.paintXY;
+    static if (__traits(hasMember, org_allbinary_game_health_HealthBarAnimation.HealthBarAnimation, "paintXY") && __traits(getOverloads, org_allbinary_game_health_HealthBarAnimation.HealthBarAnimation, "paintXY").length > 0) alias paintXY = org_allbinary_game_health_HealthBarAnimation.HealthBarAnimation.paintXY;
     
 
     this(AllBinaryLayer layerInterface, int location)

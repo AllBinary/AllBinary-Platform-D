@@ -189,7 +189,7 @@ this()
     {
         this.logUtil.putF(jstr(new StringMaker().append(CommonLabels.getInstance().ITEM_LABEL).append(selectedChoiceLabel)), this, "updateExclusive");
         Feature gameFeature = Feature.getInstance(selectedChoiceLabel);
-        ABHashtable hashtable = GameFeatureChoiceGroups.getExclusiveInstance().get();
+        ABHashtable hashtable = jcast!(ABHashtable)(GameFeatureChoiceGroups.getExclusiveInstance().get());
         JObject[] objectArray = HashtableUtil.getInstance().getKeysAsArray(hashtable);
         BasicArrayList basicArrayList;
         JObject anyType;

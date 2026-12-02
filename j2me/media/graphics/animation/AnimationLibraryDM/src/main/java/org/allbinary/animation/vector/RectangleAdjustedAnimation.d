@@ -31,10 +31,10 @@ class RectangleAdjustedAnimation : org_allbinary_animation_Animation.Animation, 
     private int height;
     private int offsetX;
     private int offsetY;
-    static if (__traits(hasMember, org_allbinary_animation_Animation.Animation, "nextFrame")) alias nextFrame = org_allbinary_animation_Animation.Animation.nextFrame;
-    static if (__traits(hasMember, org_allbinary_animation_Animation.Animation, "paintXY")) alias paintXY = org_allbinary_animation_Animation.Animation.paintXY;
-    static if (__traits(hasMember, org_allbinary_animation_Animation.Animation, "getBasicColorP")) alias getBasicColorP = org_allbinary_animation_Animation.Animation.getBasicColorP;
-    static if (__traits(hasMember, org_allbinary_animation_Animation.Animation, "setBasicColorP")) alias setBasicColorP = org_allbinary_animation_Animation.Animation.setBasicColorP;
+    static if (__traits(hasMember, org_allbinary_animation_Animation.Animation, "nextFrame") && __traits(getOverloads, org_allbinary_animation_Animation.Animation, "nextFrame").length > 0) alias nextFrame = org_allbinary_animation_Animation.Animation.nextFrame;
+    static if (__traits(hasMember, org_allbinary_animation_Animation.Animation, "paintXY") && __traits(getOverloads, org_allbinary_animation_Animation.Animation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_Animation.Animation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_Animation.Animation, "getBasicColorP") && __traits(getOverloads, org_allbinary_animation_Animation.Animation, "getBasicColorP").length > 0) alias getBasicColorP = org_allbinary_animation_Animation.Animation.getBasicColorP;
+    static if (__traits(hasMember, org_allbinary_animation_Animation.Animation, "setBasicColorP") && __traits(getOverloads, org_allbinary_animation_Animation.Animation, "setBasicColorP").length > 0) alias setBasicColorP = org_allbinary_animation_Animation.Animation.setBasicColorP;
     
 
     this(int width, int height, int offsetX, int offsetY, BasicColor basicColor)

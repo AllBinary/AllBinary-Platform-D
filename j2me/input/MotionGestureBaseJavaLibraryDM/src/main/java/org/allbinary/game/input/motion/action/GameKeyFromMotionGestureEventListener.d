@@ -55,8 +55,8 @@ this()
 {
     this.jfields_GameKeyFromMotionGestureEventListener();
 }
-    static if (__traits(hasMember, org_allbinary_game_input_CompleteMotionGestureInputEventListener.CompleteMotionGestureInputEventListener, "onEvent")) alias onEvent = org_allbinary_game_input_CompleteMotionGestureInputEventListener.CompleteMotionGestureInputEventListener.onEvent;
-    static if (__traits(hasMember, org_allbinary_game_input_CompleteMotionGestureInputEventListener.CompleteMotionGestureInputEventListener, "onCompleteMotionGestureInputEvent")) alias onCompleteMotionGestureInputEvent = org_allbinary_game_input_CompleteMotionGestureInputEventListener.CompleteMotionGestureInputEventListener.onCompleteMotionGestureInputEvent;
+    static if (__traits(hasMember, org_allbinary_game_input_CompleteMotionGestureInputEventListener.CompleteMotionGestureInputEventListener, "onEvent") && __traits(getOverloads, org_allbinary_game_input_CompleteMotionGestureInputEventListener.CompleteMotionGestureInputEventListener, "onEvent").length > 0) alias onEvent = org_allbinary_game_input_CompleteMotionGestureInputEventListener.CompleteMotionGestureInputEventListener.onEvent;
+    static if (__traits(hasMember, org_allbinary_game_input_CompleteMotionGestureInputEventListener.CompleteMotionGestureInputEventListener, "onCompleteMotionGestureInputEvent") && __traits(getOverloads, org_allbinary_game_input_CompleteMotionGestureInputEventListener.CompleteMotionGestureInputEventListener, "onCompleteMotionGestureInputEvent").length > 0) alias onCompleteMotionGestureInputEvent = org_allbinary_game_input_CompleteMotionGestureInputEventListener.CompleteMotionGestureInputEventListener.onCompleteMotionGestureInputEvent;
     
 
     override void onEvent(AllBinaryEventObject eventObject)

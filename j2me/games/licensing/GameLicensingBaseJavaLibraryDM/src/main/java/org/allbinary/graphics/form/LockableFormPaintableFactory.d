@@ -28,7 +28,7 @@ class LockableFormPaintableFactory : org_allbinary_graphics_form_ItemPaintableFa
     alias ItemPaintable = org_allbinary_graphics_form_ItemPaintable.ItemPaintable;
     alias PaintableForm = org_allbinary_graphics_form_PaintableForm.PaintableForm;
     private int lockedIndex;
-    static if (__traits(hasMember, org_allbinary_graphics_form_ItemPaintableFactory.ItemPaintableFactory, "getInstanceItemPaintable")) alias getInstanceItemPaintable = org_allbinary_graphics_form_ItemPaintableFactory.ItemPaintableFactory.getInstanceItemPaintable;
+    static if (__traits(hasMember, org_allbinary_graphics_form_ItemPaintableFactory.ItemPaintableFactory, "getInstanceItemPaintable") && __traits(getOverloads, org_allbinary_graphics_form_ItemPaintableFactory.ItemPaintableFactory, "getInstanceItemPaintable").length > 0) alias getInstanceItemPaintable = org_allbinary_graphics_form_ItemPaintableFactory.ItemPaintableFactory.getInstanceItemPaintable;
     
 
     this(int lockedIndex)

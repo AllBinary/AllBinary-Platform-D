@@ -29,9 +29,9 @@ class CaptionAnimation : org_allbinary_animation_Animation.Animation
     private int captionDy;
     private int dx;
     private int dy;
-    static if (__traits(hasMember, org_allbinary_animation_Animation.Animation, "nextFrame")) alias nextFrame = org_allbinary_animation_Animation.Animation.nextFrame;
-    static if (__traits(hasMember, org_allbinary_animation_Animation.Animation, "paintXY")) alias paintXY = org_allbinary_animation_Animation.Animation.paintXY;
-    static if (__traits(hasMember, org_allbinary_animation_Animation.Animation, "paintThreedXYZ")) alias paintThreedXYZ = org_allbinary_animation_Animation.Animation.paintThreedXYZ;
+    static if (__traits(hasMember, org_allbinary_animation_Animation.Animation, "nextFrame") && __traits(getOverloads, org_allbinary_animation_Animation.Animation, "nextFrame").length > 0) alias nextFrame = org_allbinary_animation_Animation.Animation.nextFrame;
+    static if (__traits(hasMember, org_allbinary_animation_Animation.Animation, "paintXY") && __traits(getOverloads, org_allbinary_animation_Animation.Animation, "paintXY").length > 0) alias paintXY = org_allbinary_animation_Animation.Animation.paintXY;
+    static if (__traits(hasMember, org_allbinary_animation_Animation.Animation, "paintThreedXYZ") && __traits(getOverloads, org_allbinary_animation_Animation.Animation, "paintThreedXYZ").length > 0) alias paintThreedXYZ = org_allbinary_animation_Animation.Animation.paintThreedXYZ;
     
 
     this(Animation animationInterface, Animation overlayAnimationInterface, int captionDx, int captionDy, int dx, int dy)

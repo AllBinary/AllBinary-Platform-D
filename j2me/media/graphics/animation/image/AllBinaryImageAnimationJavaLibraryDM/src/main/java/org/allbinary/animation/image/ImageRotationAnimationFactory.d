@@ -38,7 +38,7 @@ class ImageRotationAnimationFactory : org_allbinary_animation_image_BaseImageAni
     alias ImageBaseRotationAnimation = org_allbinary_animation_image_ImageBaseRotationAnimation.ImageBaseRotationAnimation;
     alias AdjustedImageBaseRotationAnimation = org_allbinary_animation_image_AdjustedImageBaseRotationAnimation.AdjustedImageBaseRotationAnimation;
     short angleIncrement;
-    static if (__traits(hasMember, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance")) alias getInstance = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory.getInstance;
+    static if (__traits(hasMember, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance") && __traits(getOverloads, org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory, "getInstance").length > 0) alias getInstance = org_allbinary_animation_image_BaseImageAnimationFactory.BaseImageAnimationFactory.getInstance;
     
 
     this(Image image, int width, int height, int dx, int dy, short angleIncrement, AnimationBehaviorFactory animationBehaviorFactory)
